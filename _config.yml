@@ -1,0 +1,62 @@
+# Site settings
+title: Introduction to Digital Humanities
+tagline: Course Website
+description: Reading materials and assignments for the course Introduction to Digital Humanities (HUM 346 / ENG 256 / CDH 346), taught at Princeton University in the Spring of 2027.
+author: Wouter Haverals
+baseurl: '/IntroDH-Spring2027' # must match the GitHub repo name
+url: 'https://whaverals.github.io'
+logo: "/assets/favicon/class-logo.png"            # TODO: replace with Spring 2027 logo
+favicon_ico: "/assets/favicon/class-logo-favicon.ico"
+exclude: ["vendor", "Gemfile", "Gemfile.lock", "LICENSE", "README_SETUP.md"]
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+seo:
+  title: Introduction to Digital Humanities
+  description: Course website for 'Introduction to Digital Humanities' (HUM 346 / ENG 256 / CDH 346) at Princeton University by Wouter Haverals, Spring 2027.
+  keywords: Digital Humanities, Princeton University, Wouter Haverals, Introduction to Digital Humanities, HUM 346, Spring 2027, Course Website
+  author: Wouter Haverals
+  social_image: "/assets/favicon/class-logo.png"
+  og:
+    type: website
+    url: "https://whaverals.github.io/IntroDH-Spring2027"
+    title: Introduction to Digital Humanities | Princeton University
+    description: Explore the resources for the 'Introduction to Digital Humanities' course at Princeton University.
+    image: "/assets/favicon/class-logo.png"
+
+# Theme settings
+remote_theme: just-the-docs/just-the-docs@v0.6.1
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+permalink: pretty
+
+callouts:
+  note:
+    color: purple
+
+collections:
+  staffers:
+  modules:
+  schedules:
+  announcements:
+
+defaults:
+  - scope: {path: '', type: staffers}
+    values: {layout: staffer, height: 300, subpath: '/assets/images/', width: 300}
+  - scope: {path: '', type: modules}
+    values: {layout: module}
+  - scope: {path: '', type: schedules}
+    values: {layout: schedule}
+  - scope: {path: '', type: announcements}
+    values: {layout: announcement}
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  startings: []
+  blanklines: false
+  profile: false
