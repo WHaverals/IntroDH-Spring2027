@@ -7,7 +7,7 @@ baseurl: '/IntroDH-Spring2027' # must match the GitHub repo name
 url: 'https://whaverals.github.io'
 logo: "/assets/favicon/class-logo.png"            # TODO: replace with Spring 2027 logo
 favicon_ico: "/assets/favicon/class-logo-favicon.ico"
-exclude: ["vendor", "Gemfile", "Gemfile.lock", "LICENSE", "README_SETUP.md"]
+exclude: ["vendor", "Gemfile", "Gemfile.lock", "LICENSE", "README_SETUP.md", "CLAUDE.md"]
 
 plugins:
   - jekyll-seo-tag
