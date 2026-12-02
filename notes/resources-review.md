@@ -1,6 +1,6 @@
 # Resources review — 2 December 2026
 
-Link check of `src/content/resources/*.md` (190 links) and a search for datasets missing from the Datasets page, one research agent per group. Every link finding below has been applied, and the recommended candidates (all entries not marked `# maybe`, plus TidyTuesday and the two hubs in the introduction) were added to `datasets.md` on 2 December 2026. Still to decide: the `# maybe` entries and the pruning list. Candidate entries are in the YAML of `src/content/resources/datasets.md`, ready to paste under the right group.
+Link check of `src/content/resources/*.md` (190 links) and a search for datasets missing from the Datasets page, one research agent per group. Every link finding below has been applied, and the recommended candidates (all entries not marked `# maybe`, plus TidyTuesday and the two hubs in the introduction) were added to `datasets.md` on 2 December 2026. Still to decide: the `# maybe` entries (seven from the groups, plus the Rick and Morty API). Candidate entries are in the YAML of `src/content/resources/datasets.md`, ready to paste under the right group.
 
 ## Link check
 
@@ -305,6 +305,47 @@ Added to the site on 2 December 2026, except the entries with a `# maybe` line, 
 - **Nineteenth-Century Data Collective** — https://c19datacollective.com/data/ — see the Princeton group above.
 - **TidyTuesday** — https://github.com/rfordatascience/tidytuesday — one cleaned dataset a week since 2018, each with a readme and data dictionary; CC0.
 
-### Worth pruning
+### Fun, with provenance (added 2 December 2026, except Rick and Morty)
 
-The Kaggle entries have no provenance beyond an uploader's name: The Inaugural Address Corpus (NLTK ships it), The Movies Dataset, The Office dialogue, The Simpsons characters, Superheroes. Doctor Who villains (2010) and the Museum Salary spreadsheet are dated. The Free Music Archive note repeats its sentence, and GeoJSON.io is listed twice under Tools.
+Companions for The Office, The Simpsons and Superheroes: pop-culture data that students enjoy but that has a documented source and a licence. Friends went under Movie and Dialogue Datasets, the rest under Miscellaneous; The Office note now also links `schrute`.
+
+```yaml
+- name: Friends Corpus (ConvoKit)
+  url: https://convokit.cornell.edu/documentation/friends.html
+  note: Every conversation from the ten seasons of Friends, 236 episodes, 3,107 scenes and 67,373 utterances by 700 speakers, loadable as a ConvoKit corpus in Python; built on Emory NLP's Character Mining transcripts, which add annotations for emotion and speaker.
+  # why: Cornell ConvoKit; Chen & Choi, SIGDIAL 2016; Apache 2.0. Could go under Movie and Dialogue Datasets instead.
+- name: Comic Characters (FiveThirtyEight)
+  url: https://github.com/fivethirtyeight/data/tree/master/comic-characters
+  note: About 23,000 Marvel and DC characters from the fan wikis (2014) with alignment, sex, number of appearances and year of first appearance, in two CSV files; the data behind "Comic Books Are Still Made By Men, For Men And About Men".
+  # why: README with data dictionary; CC BY. The documented cousin of the Superheroes set.
+- name: Bob Ross paintings (FiveThirtyEight)
+  url: https://github.com/fivethirtyeight/data/tree/master/bob-ross
+  note: Every episode of The Joy of Painting coded for 67 elements present in the painting (trees, mountains, cabins, clouds), one CSV and a clustering script.
+  # why: README; CC BY; "A Statistical Analysis of the Work of Bob Ross"
+- name: LEGO sets (TidyTuesday)
+  url: https://github.com/rfordatascience/tidytuesday/blob/main/data/2022/2022-09-06/readme.md
+  note: Every official LEGO set in the Rebrickable database, with name, year, theme, number of parts and image, plus the inventory tables, as CSV files with a data dictionary.
+  # why: TidyTuesday readme; the source is Rebrickable's database downloads (their page refused the agent's fetch)
+- name: PokéAPI
+  url: https://pokeapi.co/
+  note: A free REST and GraphQL API for the main-series Pokémon games: Pokémon, moves, items, locations, evolution chains and games, as JSON, with sprites in a separate repository.
+  # why: open-source community project, documented, maintained since 2014; BSD code, Nintendo trademarks
+- name: taylor (R package)
+  url: https://taylor.wjakethompson.com/
+  note: Taylor Swift's discography as an R package: 18 albums and EPs with critic and user scores, and 384 tracks with lyrics and audio characteristics.
+  # why: W. Jake Thompson; documented package site; MIT
+- name: Game of Thrones character networks
+  url: https://github.com/mathbeveridge/gameofthrones
+  note: Character-interaction networks for the HBO series, built from fan-made scripts, with edges weighted by five kinds of interaction (speaking after, speaking about, appearing in a scene together).
+  # why: Andrew Beveridge (Macalester), with an essay; CC BY-NC-SA. A classic first network-analysis exercise.
+- name: The Rick and Morty API
+  url: https://rickandmortyapi.com/documentation
+  note: A REST and GraphQL API with 826 characters, 126 locations and 51 episodes (status, species, origin, appearances), as JSON without a key.
+  # maybe: fan-built, documented, source on GitHub, but no stated licence
+```
+
+Also: The Office has a properly documented home in the R package `schrute` (https://bradlindblad.github.io/schrute/): 55,130 lines with character, director, writer, IMDb rating and air date, MIT, though it does not name its transcript source. Worth adding as a second link in The Office note. No documented home was found for the Simpsons images or the Superheroes data.
+
+### Pruning (done 2 December 2026)
+
+Removed: The Inaugural Address Corpus (NLTK ships it), The Movies Dataset (no provenance), Doctor Who Villain List (2010), Museum Salary Transparency (2019, no longer updated). Kept on purpose, because students find them fun: The Office dialogue, The Simpsons characters, Superheroes. Fixed: the repeated sentence in the Free Music Archive note, the duplicate GeoJSON.io under Tools, the stray `**` in the MALLET note.

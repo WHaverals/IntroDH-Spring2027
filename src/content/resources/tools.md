@@ -22,7 +22,7 @@ groups:
     note: Tool for stylometric analysis, often used in authorship attribution.
   - name: MALLET
     url: "https://mimno.github.io/Mallet/"
-    note: "A Java-based package for statistical natural language processing, document classification, clustering, topic modeling, information extraction, and other machine learning applications to text (see also **[this browser-based topic model](https://mimno.infosci.cornell.edu/jsLDA/jslda.html), great for experimenting)."
+    note: "A Java-based package for statistical natural language processing, document classification, clustering, topic modeling, information extraction, and other machine learning applications to text (see also [this browser-based topic model](https://mimno.infosci.cornell.edu/jsLDA/jslda.html), great for experimenting)."
   - name: Natural Language Toolkit
     url: "https://www.nltk.org/"
     note: A Python library for natural language processing.
@@ -151,9 +151,6 @@ groups:
   - name: Recogito
     url: "https://recogito.pelagios.org/"
     note: A tool for the collaborative annotation of texts and images.
-  - name: GeoJSON.io
-    url: "http://geojson.io/"
-    note: Open-source web visual map editor for GeoJSON files.
   - name: Mapshaper
     url: "https://mapshaper.org/"
     note: A tool for editing Shapefile, GeoJSON, TopoJSON, and CSV files.

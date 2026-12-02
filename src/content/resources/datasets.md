@@ -38,9 +38,6 @@ groups:
   - name: Old Bailey Online
     url: "https://www.oldbaileyonline.org/"
     note: "Detailed accounts of over 197,000 criminal trials at London's central criminal court. The dataset includes the text of the trials, biographical information about the accused, and other details. Take also a look at the website of the [Digital Panopticon](https://www.digitalpanopticon.org/), which brings together various research results on the lives of 90,000 convicts from the Old Bailey."
-  - name: The Inaugural Address Corpus
-    url: "https://www.kaggle.com/datasets/nltkdata/inaugural"
-    note: 57 texts of U.S. presidential inaugural addresses.
   - name: "Feeding America: The Historic American Cookbook Dataset"
     url: "http://digital.lib.msu.edu/projects/cookbooks/"
     note: "76 influential American cookbooks from MSU Libraries' special collections, representing various periods and themes in American cookbook history."
@@ -226,7 +223,7 @@ groups:
     note: A repository of audio features and metadata for a million contemporary popular music tracks.
   - name: The Free Music Archive
     url: "https://freemusicarchive.org/"
-    note: 343 days of Creative Commons-licensed audio from 106,574 tracks from 16,341 artists. 343 days of Creative Commons-licensed audio from 106,574 tracks from 16,341 artists.
+    note: 343 days of Creative Commons-licensed audio from 106,574 tracks from 16,341 artists.
   - name: VoxPopuli Speech Corpus
     url: "https://huggingface.co/datasets/facebook/voxpopuli"
     note: Audio and transcriptions of speeches from European Parliament sessions spanning 2009-2020. It includes data for 18 languages and features 29 hours of non-native English speech.
@@ -268,9 +265,6 @@ groups:
   - name: OpenSubtitles
     url: "https://opus.nlpl.eu/datasets/OpenSubtitles"
     note: Movie and TV subtitles, perfect for textual analysis, language modeling, and translation studies, offering insights into dialogue trends, language use, and cultural references.
-  - name: The Movies Dataset
-    url: "https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset"
-    note: A collection of metadata on over 45,000 movies, including 26 million ratings from over 270,000 users.
   - name: Bechdel Test Film Dataset
     url: "https://github.com/fivethirtyeight/data/tree/master/bechdel"
     note: "An analysis by FiveThirtyEight on gender bias in films. This dataset underpins a [2014 article](https://web.archive.org/web/20241214184607/https://fivethirtyeight.com/features/the-dollar-and-cents-case-against-hollywoods-exclusion-of-women/) that investigates Hollywood's gender disparities through the lens of the Bechdel Test."
@@ -298,6 +292,9 @@ groups:
   - name: Cinemetrics
     url: "https://cinemetrics.uchicago.edu/"
     note: "Shot-length measurements of films contributed by many users, plus Barry Salt's database, for studying editing tempo across film history, with a browser tool for taking your own measurements."
+  - name: Friends Corpus (ConvoKit)
+    url: "https://convokit.cornell.edu/documentation/friends.html"
+    note: "Every conversation from the ten seasons of Friends, 236 episodes, 3,107 scenes and 67,373 utterances by 700 speakers, loadable as a ConvoKit corpus in Python; built on Emory NLP's Character Mining transcripts, which add annotations for emotion and speaker."
 - title: Datasets curated and maintained at Princeton University 🐯
   items:
   - name: "Princeton University's Center for Digital Humanities (CDH)"
@@ -349,16 +346,13 @@ groups:
     note: "A taste of history through the New York Public Library's transcribed menus, accompanied by a [glossary](http://curatingmenus.org/data_dictionary/)."
   - name: The Office (U.S.) Dialogue Dataset
     url: "https://www.kaggle.com/datasets/nehaprabhavalkar/the-office-dataset"
-    note: "Analyze the dialogue from the popular TV show \"The Office\"."
+    note: "Analyze the dialogue from the popular TV show \"The Office\". Also available, with writer, director and IMDb rating per episode, as the R package [schrute](https://bradlindblad.github.io/schrute/)."
   - name: The Simpsons Characters Data
     url: "https://www.kaggle.com/datasets/alexattia/the-simpsons-characters-dataset"
     note: A dataset of ca. 40K images of 20 different Simpsons characters.
   - name: Superheroes Dataset
     url: "https://www.kaggle.com/datasets/claudiodavi/superhero-set"
     note: A dataset containing information on various superheroes and their attributes.
-  - name: Doctor Who Villain List
-    url: "https://www.theguardian.com/news/datablog/2010/jul/16/doctor-who-villains-list"
-    note: "Doctor Who has fought more than 400 villains and monsters. Find out [here](https://docs.google.com/spreadsheets/d/1-wpscGBquVJnI5i9lIygBQWW-OrP_ypDng4ZuQvwLeU/edit?hl=en&hl=en#gid=0) who they are - and which appeared most often."
   - name: Shipwreck Database
     url: "https://docs.google.com/spreadsheets/d/11fk5YeQ4eFOnYSBNpUdHp4TP42gJ7wY5/edit#gid=970169931"
     note: "Based on A.J. Parker's 1992 work *Ancient Shipwrecks of the Mediterranean and the Roman Provinces*, this dataset provides geographic and archaeological details of 1,368 documented shipwrecks."
@@ -368,9 +362,6 @@ groups:
   - name: Western Europe 650 Year Grape Harvest Date Database
     url: "https://www.ncei.noaa.gov/access/paleo-search/study/13194"
     note: A dataset of grape harvest dates from 1354 to 2006, compiled from a variety of sources.
-  - name: Museum Salary Transparency
-    url: "https://docs.google.com/spreadsheets/d/14_cn3afoas7NhKvHWaFKqQGkaZS5rvL6DFxzGqXQa6o/edit#gid=0"
-    note: A crowdsourced spreadsheet that collects information on museum salaries.
   - name: All Places of Worship in the United States
     url: "https://hifld-geoplatform.opendata.arcgis.com/datasets/geoplatform::all-places-of-worship/about"
     note: A dataset of all places of worship in the United States, including their names, addresses, and geographical coordinates.
@@ -413,6 +404,24 @@ groups:
   - name: TidyTuesday
     url: "https://github.com/rfordatascience/tidytuesday"
     note: One cleaned dataset a week since 2018, on topics from food and sport to museums and pop culture, each with a readme, a data dictionary and the cleaning script.
+  - name: Comic Characters (FiveThirtyEight)
+    url: "https://github.com/fivethirtyeight/data/tree/master/comic-characters"
+    note: "About 23,000 Marvel and DC characters from the fan wikis (2014) with alignment, sex, number of appearances and year of first appearance, in two CSV files; the data behind \"Comic Books Are Still Made By Men, For Men And About Men\"."
+  - name: Bob Ross paintings (FiveThirtyEight)
+    url: "https://github.com/fivethirtyeight/data/tree/master/bob-ross"
+    note: Every episode of The Joy of Painting coded for 67 elements present in the painting (trees, mountains, cabins, clouds), one CSV and a clustering script.
+  - name: LEGO sets (TidyTuesday)
+    url: "https://github.com/rfordatascience/tidytuesday/blob/main/data/2022/2022-09-06/readme.md"
+    note: Every official LEGO set in the Rebrickable database, with name, year, theme, number of parts and image, plus the inventory tables, as CSV files with a data dictionary.
+  - name: PokéAPI
+    url: "https://pokeapi.co/"
+    note: "A free REST and GraphQL API for the main-series Pokémon games: Pokémon, moves, items, locations, evolution chains and games, as JSON, with sprites in a separate repository."
+  - name: taylor (R package)
+    url: "https://taylor.wjakethompson.com/"
+    note: "Taylor Swift's discography as an R package: 18 albums and EPs with critic and user scores, and 384 tracks with lyrics and audio characteristics."
+  - name: Game of Thrones character networks
+    url: "https://github.com/mathbeveridge/gameofthrones"
+    note: Character-interaction networks for the HBO series, built from fan-made scripts, with edges weighted by five kinds of interaction (speaking after, speaking about, appearing in a scene together).
 ---
 
 There are some great datasets out there! In this course, we will encounter and play with some of the ones listed here below. It goes without saying that it is impossible for this list to be exhaustive. Look at it as a point of reference, but perhaps more so as a place of inspiration. Should you stumble upon a fascinating dataset or have one to recommend, please bring it to my attention so we can enrich our collection further.
