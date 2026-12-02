@@ -101,6 +101,24 @@ groups:
   - name: PoeTree
     url: "https://versologie.cz/poetree/"
     note: PoeTree is a standardized collection of poetry corpora comprising over 330,000 poems in ten languages (Czech, English, French, German, Hungarian, Italian, Portuguese, Russian, Slovenian, Spanish).
+  - name: OpenITI (Open Islamicate Texts Initiative)
+    url: "https://zenodo.org/records/17767721"
+    note: A machine-readable corpus of about 8,600 mostly premodern Arabic and Persian texts, around 2.3 billion words, released as plain-text files with a metadata table.
+  - name: Deutsches Textarchiv
+    url: "https://www.deutschestextarchiv.de/"
+    note: About 5,500 German works from the early 17th to the early 20th century, transcribed in a documented TEI format and shown next to the page images, with bulk downloads and an API.
+  - name: Sefaria-Export
+    url: "https://github.com/Sefaria/Sefaria-Export"
+    note: The full Sefaria library of Jewish texts (Hebrew Bible, Talmud, Midrash, commentaries) in Hebrew, Aramaic and translation, as about 85,000 JSON and plain-text files plus CSV tables of intertextual links.
+  - name: Schoenberg Database of Manuscripts
+    url: "https://sdbm.library.upenn.edu/"
+    note: A database tracing the sales, ownership and locations of pre-modern manuscripts worldwide, compiled from more than 14,000 auction and sales catalogues and inventories.
+  - name: Oracc (Open Richly Annotated Cuneiform Corpus)
+    url: "https://oracc.museum.upenn.edu/"
+    note: Transliterated, translated and linguistically annotated cuneiform texts in Sumerian, Akkadian and related languages from ancient Mesopotamia, also available as JSON.
+  - name: Institutional Books 1.0
+    url: "https://huggingface.co/datasets/institutional/institutional-books-1.0"
+    note: About 983,000 public-domain volumes (386 million pages, mostly 19th and 20th century, 254 languages) digitized by Harvard Library through Google Books, with OCR text by page and bibliographic metadata. Free Hugging Face sign-in required.
 - title: Newspapers and Magazines
   items:
   - name: Chronicling America
@@ -121,6 +139,21 @@ groups:
   - name: National Geographic Covers
     url: "https://github.com/jwilber/National_Geographic_Covers"
     note: A dataset of National Geographic magazine covers from 1960 to 2018.
+  - name: American Stories
+    url: "https://huggingface.co/datasets/dell-research-harvard/AmericanStories"
+    note: Article-level text from nearly 20 million scans of public-domain U.S. newspapers, 1774–1963, extracted from Chronicling America with a layout-aware OCR pipeline; one JSON file per scan, loadable by year.
+  - name: Delpher newspapers (KB open data)
+    url: "https://www.kb.nl/en/research-find/datasets/delpher-newspapers"
+    note: Dutch historical newspapers from the National Library of the Netherlands; the copyright-free part, 1618–1879, can be downloaded in bulk (OCR text, word coordinates, metadata, page images).
+  - name: Europeana Newspapers (full-text download)
+    url: "https://europeana.atlassian.net/wiki/spaces/EF/pages/2324463617/Dataset+download+and+OAI-PMH+service"
+    note: Full text of historical European newspapers in several languages, mainly 19th century, as eight datasets of more than 11 million pages in ALTO XML or plain text.
+  - name: Impresso
+    url: "https://impresso-project.ch/"
+    note: A semantically enriched corpus of about 200 years of Swiss, Luxembourg and other European newspapers and radio archives in French, German and Luxembourgish, with named entities, topics and text reuse, reachable through a web app and a Datalab with a Python library.
+  - name: Modernist Journals Project
+    url: "https://modjourn.org/"
+    note: "Scans, catalogue metadata and TEI-encoded OCR text of English-language magazines published 1890–1922, such as The New Age, The Crisis, Poetry and Scribner's."
 - title: Art and Image Collections
   items:
   - name: The Met Collection API
@@ -156,6 +189,27 @@ groups:
   - name: USDA Pomological Watercolor Collection
     url: "https://github.com/jwilber/USDA_Pomological_Watercolors"
     note: A collection of 7,584 watercolors, painted between 1886 and 1942 and used by the U.S. Department of Agriculture to document existing fruit and nut cultivars.
+  - name: Art Institute of Chicago API
+    url: "https://api.artic.edu/docs/"
+    note: "A public JSON API covering the museum's whole collection, with IIIF images and a public-domain flag; a full data dump is published on GitHub and updated weekly."
+  - name: Cleveland Museum of Art Open Access
+    url: "https://github.com/ClevelandMuseumArt/openaccess"
+    note: Data on more than 61,000 artworks, about 30,000 with images, as JSON and CSV, also served by an API.
+  - name: National Gallery of Art Open Data
+    url: "https://github.com/NationalGalleryOfArt/opendata"
+    note: CSV tables describing more than 130,000 artworks in the National Gallery of Art, Washington, and the artists who made them, with links to images.
+  - name: Paris Musées Collections
+    url: "https://www.parismuseescollections.paris.fr/en"
+    note: "About 150,000 high-resolution reproductions of paintings, drawings, prints and photographs from the City of Paris's fourteen museums (Carnavalet, Petit Palais, Maison de Victor Hugo), with an API."
+  - name: National Palace Museum Open Data
+    url: "https://digitalarchive.npm.gov.tw/opendata"
+    note: About 410,000 medium-resolution images of Chinese painting, calligraphy, bronzes, ceramics and rare books from the National Palace Museum in Taipei, with basic metadata and XML research datasets.
+  - name: Iconclass AI Test Set
+    url: "https://iconclass.org/testset/"
+    note: 87,749 images of artworks, prints and book illustrations from the Arkyves database, each tagged with Iconclass subject codes in a JSON file.
+  - name: Library of Congress Free to Use and Reuse Sets
+    url: "https://www.loc.gov/free-to-use/"
+    note: More than 100 themed sets of roughly 25 to 50 rights-free historical photographs, posters, maps, prints and films each, every item linked to a full loc.gov record that can also be read as JSON.
 - title: Music and Audio Archives
   items:
   - name: Internet Archive’s Audio Archive
@@ -179,6 +233,27 @@ groups:
   - name: Elders Project
     url: "https://eldersproject.incite.columbia.edu/"
     note: The Baldwin-Emerson Elders Project is a nationwide initiative focused on preserving the histories of Black, Latine, Asian, Indigenous, and queer elders.
+  - name: American Archive of Public Broadcasting
+    url: "https://americanarchive.org/"
+    note: Radio and television programmes from more than 200 U.S. public media stations, 1940s to 2010s; over 7,000 programmes stream online, with catalogue records for about 2.5 million items and speech-to-text transcripts for some.
+  - name: PennSound
+    url: "https://writing.upenn.edu/pennsound/"
+    note: Audio of poets reading and performing their work, from early recordings to the present, organised by author, series and anthology; most recordings are free MP3 downloads.
+  - name: Tobar an Dualchais / Kist o Riches
+    url: "https://www.tobarandualchais.co.uk/"
+    note: About 50,000 oral recordings in Gaelic, Scots and English from the 1930s onwards (songs, music, stories, oral history), each with a catalogue description.
+  - name: Roud Folk Song Index
+    url: "https://www.folkengland.org/vwml"
+    note: "An index of English-language folk songs and broadside ballads in printed, manuscript and sound sources, each song given a Roud number, alongside the Vaughan Williams Memorial Library's digitised manuscripts."
+  - name: RISM Online
+    url: "https://rism.online/"
+    note: "The international catalogue of music manuscripts and early prints held in libraries worldwide, mostly 1600–1850: over 1.1 million source records, with a free API, monthly exports and linked open data."
+  - name: Discogs Data
+    url: "https://data.discogs.com/"
+    note: "Monthly XML dumps of the Discogs database of recorded music: releases, artists, labels and master releases across all formats."
+  - name: PDMX (Public Domain MusicXML)
+    url: "https://zenodo.org/records/15571083"
+    note: About 250,000 public-domain sheet-music scores in MusicXML (some 6,250 hours of music) with genre and licence metadata, collected from MuseScore uploads.
 - title: Movie and Dialogue Datasets
   items:
   - name: Cornell Movie-Dialogs Corpus
@@ -208,6 +283,21 @@ groups:
   - name: Kinolab
     url: "https://kinolab.org/Collections.php"
     note: "The Kinolab platform invites users into the collections via five principal entry points: Films, Series, Directors, Genres, and Tags. The terminus of each of these pathways is the individual clip page, where users can view a clip and its associated film language tags which link to other clips in the collection sharing the same tag."
+  - name: Media History Digital Library
+    url: "https://mediahist.org/about/data.php"
+    note: "Full-text search over some 2 million digitized pages of film, broadcasting and recorded-sound trade papers and fan magazines, mostly 1900s–1960s, with a JSON interface that returns each page's OCR text."
+  - name: Cinema Context
+    url: "https://ssh.datastations.nl/citation?persistentId=doi:10.17026/dans-z9y-c5g6"
+    note: "A database of Dutch film culture from 1896 onward (films, cinemas, programmes, censorship, people and companies), about 51,000 films and 144,000 programmes, deposited as SQL dumps; the live site is [cinemacontext.nl](https://www.cinemacontext.nl/)."
+  - name: Cinema Belgica
+    url: "https://www.cinemabelgica.be/"
+    note: "A database of Belgian cinema history from 1896 onward: about 51,000 films, 3,300 cinemas, 24,000 programmes and 21,000 censorship decisions."
+  - name: MovieSum
+    url: "https://huggingface.co/datasets/rohitsaxena/MovieSum"
+    note: 2,200 film screenplays in structured XML (scenes, stage directions, character, dialogue), each paired with its Wikipedia plot summary and IMDb ID.
+  - name: Cinemetrics
+    url: "https://cinemetrics.uchicago.edu/"
+    note: "Shot-length measurements of films contributed by many users, plus Barry Salt's database, for studying editing tempo across film history, with a browser tool for taking your own measurements."
 - title: Datasets curated and maintained at Princeton University 🐯
   items:
   - name: "Princeton University's Center for Digital Humanities (CDH)"
@@ -234,6 +324,21 @@ groups:
   - name: Papers of Princeton
     url: "https://papersofprinceton.princeton.edu/"
     note: "A collection of digitized Princeton University student newspapers, including *The Daily Princetonian*, *The Woman's Newspaper of Princeton*, and *The Nassau Literary Review*."
+  - name: Princeton Geniza Project data
+    url: "https://github.com/princetongenizalab/pgp-metadata"
+    note: "Tabular exports of the Princeton Geniza Project's database of documents from the Cairo Geniza: about 36,600 documents, 37,100 fragments, 25,700 scholarship records, people and places, as CSV with a data package description."
+  - name: Nineteenth-Century Data Collective
+    url: "https://c19datacollective.com/data/"
+    note: "A peer-reviewed collection of literary and cultural datasets on 1800–1900, each with a DOI and a data essay, deposited in Princeton Data Commons: Victorian pornography sales catalogues, Swinburne's library, nineteenth-century American poets on Twitter, and more."
+  - name: Manuscripts of the Islamic World
+    url: "https://dpul.princeton.edu/islamicmss"
+    note: About 3,550 digitized manuscripts, mostly Arabic with some Persian and Ottoman Turkish, from the largest such collection in North America, viewable page by page and downloadable as TIFF or PDF.
+  - name: Digital Maps and Geospatial Data
+    url: "https://maps.princeton.edu/"
+    note: "PUL's map portal: scanned historic, topographic and nautical maps, Sanborn fire-insurance maps and GIS layers, searchable by drawing on a map."
+  - name: Success and Failure in Cultural Markets (MusicLab)
+    url: "https://datacommons.princeton.edu/discovery/catalog/doi-10-34770-y56c-ym90"
+    note: "Data from the MusicLab experiments (2004–2005), in which thousands of participants rated and downloaded 48 unknown songs in separate \"worlds\", some showing other people's download counts."
 - title: Miscellaneous
   items:
   - name: North American Comics Metadata
@@ -284,6 +389,30 @@ groups:
   - name: Video Game Dialogue Corpus
     url: "https://github.com/seannyD/VideoGameDialogueCorpusPublic"
     note: A dataset of video game dialogue.
+  - name: Lichess Open Database
+    url: "https://database.lichess.org/"
+    note: Every game played on the Lichess chess server since 2013, one compressed PGN file per month, plus 6.2 million tagged puzzles and 418 million engine-evaluated positions.
+  - name: Eurovision Song Contest Dataset
+    url: "https://github.com/Spijkervet/eurovision-dataset"
+    note: Metadata, rankings, lyrics and voting for 1,735 Eurovision entries from 1956 to 2023, including 47,007 country-to-country votes with jury and televote split from 2016.
+  - name: Baby Names from Social Security Card Applications
+    url: "https://catalog.data.gov/dataset/baby-names-from-social-security-card-applications-national-data"
+    note: Annual counts of first names by sex for every U.S. Social Security card application from 1880 to 2025, one file per year; state-level files too.
+  - name: Lahman Baseball Database
+    url: "https://sabr.org/lahman-database/"
+    note: Batting, pitching, fielding, team and postseason statistics for Major League Baseball from 1871 to 2025, plus Negro Leagues data to 1948, as CSV, SQL and Access files.
+  - name: xd crossword corpus
+    url: "https://xd.saul.pw/data/"
+    note: More than 6 million crossword clue/answer pairs grouped by year, plus 5,688 public-domain puzzles from before 1965 in a plain-text format.
+  - name: UFO Sightings (TidyTuesday)
+    url: "https://github.com/rfordatascience/tidytuesday/blob/main/data/2023/2023-06-20/readme.md"
+    note: Reports from the National UFO Reporting Center, cleaned and joined to place data and sunrise/sunset times, as three CSV files with a data dictionary.
+  - name: Geographic Names Information System
+    url: "https://www.usgs.gov/us-board-on-geographic-names/download-gnis-data"
+    note: The official federal list of place names in the United States and its territories, with coordinates and feature classes, as text and GIS files.
+  - name: TidyTuesday
+    url: "https://github.com/rfordatascience/tidytuesday"
+    note: One cleaned dataset a week since 2018, on topics from food and sport to museums and pop culture, each with a readme, a data dictionary and the cleaning script.
 ---
 
 There are some great datasets out there! In this course, we will encounter and play with some of the ones listed here below. It goes without saying that it is impossible for this list to be exhaustive. Look at it as a point of reference, but perhaps more so as a place of inspiration. Should you stumble upon a fascinating dataset or have one to recommend, please bring it to my attention so we can enrich our collection further.
@@ -296,3 +425,5 @@ In the spirit of John Donne's insight that ["No man is an island,"](https://allp
 - **Melanie Walsh** offers an extensive [compilation of datasets](https://melaniewalsh.github.io/Intro-Cultural-Analytics/00-Datasets/00-Datasets.html) that includes everything from Nobel Laureate data to Game of Thrones character networks.
 - **Miriam Posner** curates a [selection tailored for her graduate students](http://miriamposner.com/classes/dh201w21/final-project/datasets/), and it's a goldmine for anyone in the humanities.
 - **Alan Liu's DH Toychest**: This is a veritable digital toolbox containing a [variety of data collections](http://dhresourcesforprojectbuilding.pbworks.com/w/page/69244469/Data%20Collections%20and%20Datasets), from smaller text corpora to extensive archives that span documents and images.
+- **The Post45 Data Collective** peer-reviews and hosts [literary and cultural datasets from 1945 to the present](https://data.post45.org/), each published with a data essay: bestseller lists, literary prizes, the Iowa Writers' Workshop and more.
+- **Responsible Datasets in Context** (Melanie Walsh, Os Keyes, Anna Preus, Miriam Posner) publishes [datasets with a data essay and teaching materials](https://www.responsible-datasets-in-context.com/), from National Park visits to African American periodical poetry.

@@ -1,6 +1,6 @@
 # Resources review — 2 December 2026
 
-Link check of `src/content/resources/*.md` (190 links) and a search for datasets missing from the Datasets page, one research agent per group. Every link finding below has been applied; the candidates and the pruning list are still to decide. Candidate entries are in the YAML of `src/content/resources/datasets.md`, ready to paste under the right group.
+Link check of `src/content/resources/*.md` (190 links) and a search for datasets missing from the Datasets page, one research agent per group. Every link finding below has been applied, and the recommended candidates (all entries not marked `# maybe`, plus TidyTuesday and the two hubs in the introduction) were added to `datasets.md` on 2 December 2026. Still to decide: the `# maybe` entries and the pruning list. Candidate entries are in the YAML of `src/content/resources/datasets.md`, ready to paste under the right group.
 
 ## Link check
 
@@ -61,7 +61,7 @@ Project Gutenberg showed a "Temporarily Down for Maintenance" page; grouplens.or
 
 ## Candidates
 
-Order within each group is my recommendation; a `# maybe` line marks the weaker ones. Notes are written in the register of the existing ones. Every URL was fetched by the agent that found it.
+Added to the site on 2 December 2026, except the entries with a `# maybe` line, which are still to decide. Notes are written in the register of the existing ones. Every URL was fetched by the agent that found it.
 
 ### Historical Texts and Documents
 
