@@ -39,13 +39,13 @@ groups:
     url: "https://www.oldbaileyonline.org/"
     note: "Detailed accounts of over 197,000 criminal trials at London's central criminal court. The dataset includes the text of the trials, biographical information about the accused, and other details. Take also a look at the website of the [Digital Panopticon](https://www.digitalpanopticon.org/), which brings together various research results on the lives of 90,000 convicts from the Old Bailey."
   - name: The Inaugural Address Corpus
-    url: "https://www.kaggle.com/nltkdata/inaugural"
+    url: "https://www.kaggle.com/datasets/nltkdata/inaugural"
     note: 57 texts of U.S. presidential inaugural addresses.
   - name: "Feeding America: The Historic American Cookbook Dataset"
     url: "http://digital.lib.msu.edu/projects/cookbooks/"
     note: "76 influential American cookbooks from MSU Libraries' special collections, representing various periods and themes in American cookbook history."
   - name: REED Online (Records of Early English Drama)
-    url: "https://ereed.library.utoronto.ca/"
+    url: "https://ereed.org/"
     note: A collection of the surviving records of drama, secular music, and other popular entertainment in England before 1642.
   - name: DocSouth Data
     url: "https://docsouth.unc.edu/docsouthdata/"
@@ -69,13 +69,13 @@ groups:
     url: "https://copticscriptorium.org/"
     note: A digital library of texts and tools for the study of Coptic literature. Over 1,278,500 tokens of searchable, linguistically analyzed Coptic data from dozens of ancient Coptic works.
   - name: The Digital Library of the Middle East
-    url: "https://dlme.clir.org/"
+    url: "https://dlmenetwork.org/library"
     note: Large collection of digital texts, images, and other media from the Middle East, including manuscripts, maps, and photographs.
   - name: The Digital Library of the Caribbean
     url: "https://www.dloc.com/"
     note: A cooperative digital library for resources from and about the Caribbean and circum-Caribbean.
   - name: French Revolution Digital Archive
-    url: "https://frda.stanford.edu/"
+    url: "https://exhibits.stanford.edu/frenchrevolution"
     note: "A collection of primary source documents from the French Revolution, including the [Parliamentary archives](https://sul-philologic.stanford.edu/philologic/archparl/) and images of the [French Revolution](https://exhibits.stanford.edu/frenchrevolution)."
   - name: Victorian Women Writers Project
     url: "https://webapp1.dlib.indiana.edu/vwwp/"
@@ -90,10 +90,10 @@ groups:
     url: "https://wdl.mcdaniel.edu/"
     note: "A collection of hundreds of detective stories, all printed before 1891 (i.e. pre-Sherlock Holmes!)."
   - name: The First World War Poetry Digital Archive
-    url: "https://oxford.omeka.net/s/ww1lit/page/home"
+    url: "https://war.site.ox.ac.uk/fwwpda"
     note: A repository of over 7,000 items of text, images, audio, and video for teaching, learning, and research.
   - name: Broadside Ballads Online from the Bodleian Libraries
-    url: "http://ballads.bodleian.ox.ac.uk/"
+    url: "https://solo.bodleian.ox.ac.uk/discovery/search?query=holdings_information,contains,Bodleian%20Broadside%20Ballads,AND&tab=Everything&search_scope=MyInst_and_CI&sortby=rank&vid=44OXF_INST:SOLO&lang=en&mode=advanced&offset=0"
     note: Digital collection of English printed ballad-sheets from between the 16th and 20th centuries, linked to other resources for the study of the English ballad tradition.
   - name: European Literary Text Collection
     url: "https://www.distant-reading.net/eltec/"
@@ -107,7 +107,7 @@ groups:
     url: "https://chroniclingamerica.loc.gov/"
     note: Historic American newspapers.
   - name: British Newspaper Archive
-    url: "https://www.britishnewspaperarchive.co.uk/"
+    url: "https://www.britishnewspaperarchive.com/"
     note: Digital archive of British historical newspapers.
   - name: Trove - Australian Newspapers
     url: "https://trove.nla.gov.au/newspaper/"
@@ -130,7 +130,7 @@ groups:
     url: "https://github.com/MuseumofModernArt/collection"
     note: This research dataset contains 140,848 records, representing all of the works that have been accessioned into MoMA’s collection and cataloged in its database. It includes basic metadata for each work, including title, artist, date made, medium, dimensions, and date acquired by the museum.
   - name: The Rijksmuseum API
-    url: "https://data.rijksmuseum.nl/object-metadata/api/"
+    url: "https://data.rijksmuseum.nl/"
     note: Access art from the  Rijksmuseum in Amsterdam.
   - name: Europeana Collections
     url: "https://www.europeana.eu/en"
@@ -150,9 +150,6 @@ groups:
   - name: "The British Library's Flickr Commons"
     url: "https://www.flickr.com/photos/britishlibrary/albums"
     note: A collection of over a million public domain images from the British Library.
-  - name: Graphic Novel Corpus
-    url: "https://groups.uni-paderborn.de/graphic-literature/gncorpus/corpus.php"
-    note: 253 graphic narratives written in English and published in the United States, Great Britain, Canada, and India.
   - name: The New Yorker Cartoon Caption Contest Dataset
     url: "https://nextml.github.io/caption-contest-data/"
     note: "A dataset of New Yorker cartoons and the captions that were submitted to the magazine's weekly caption contest."
@@ -165,7 +162,7 @@ groups:
     url: "https://archive.org/details/audio"
     note: Access to music recordings, audiobooks, podcasts, and radio programs.
   - name: BBC Sound Effects
-    url: "http://bbcsfx.acropolis.org.uk/"
+    url: "https://sound-effects.bbcrewind.co.uk/"
     note: Over 16,000 sound effects from the BBC.
   - name: Billboard Hot 100 Lyrics
     url: "https://github.com/walkerkq/musiclyrics"
@@ -191,17 +188,17 @@ groups:
     url: "https://grouplens.org/datasets/movielens/"
     note: A collection of movie ratings and metadata, perfect for those interested in recommender systems and collaborative filtering.
   - name: IMDb Non-Commercial Datasets
-    url: "https://www.imdb.com/interfaces/"
+    url: "https://data.imdb.com/non-commercial-datasets/"
     note: These datasets from IMDb offer detailed information on movies, TV shows, cast, crew, ratings, and more.
   - name: OpenSubtitles
-    url: "http://opus.nlpl.eu/OpenSubtitles.php"
+    url: "https://opus.nlpl.eu/datasets/OpenSubtitles"
     note: Movie and TV subtitles, perfect for textual analysis, language modeling, and translation studies, offering insights into dialogue trends, language use, and cultural references.
   - name: The Movies Dataset
-    url: "https://www.kaggle.com/rounakbanik/the-movies-dataset"
+    url: "https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset"
     note: A collection of metadata on over 45,000 movies, including 26 million ratings from over 270,000 users.
   - name: Bechdel Test Film Dataset
-    url: "https://fivethirtyeight.com/features/the-dollar-and-cents-case-against-hollywoods-exclusion-of-women/"
-    note: "An analysis by FiveThirtyEight on gender bias in films. This dataset underpins a 2014 article that investigates Hollywood's gender disparities through the lens of the Bechdel Test."
+    url: "https://github.com/fivethirtyeight/data/tree/master/bechdel"
+    note: "An analysis by FiveThirtyEight on gender bias in films. This dataset underpins a [2014 article](https://web.archive.org/web/20241214184607/https://fivethirtyeight.com/features/the-dollar-and-cents-case-against-hollywoods-exclusion-of-women/) that investigates Hollywood's gender disparities through the lens of the Bechdel Test."
   - name: Early African-American Film Database, 1909–1930
     url: "https://openhumanitiesdata.metajnl.com/articles/10.5334/johd.7"
     note: "This dataset focuses on silent \"race films\" created before 1930 featuring African-Americans for primarily African-American audiences. It compiles records on films, actors, production companies, and other elements of the early race film industry."
@@ -215,18 +212,18 @@ groups:
   items:
   - name: "Princeton University's Center for Digital Humanities (CDH)"
     url: "https://cdh.princeton.edu/"
-    note: "The CDH is a hub for digital humanities research, teaching, and learning at Princeton University. Check out their [datasets](https://cdh.princeton.edu/datasets/) and [projects](https://cdh.princeton.edu/projects/)!"
+    note: "The CDH is a hub for digital humanities research, teaching, and learning at Princeton University. Check out their [datasets](https://cdh.princeton.edu/programs/humanities-data-new/) and [projects](https://cdh.princeton.edu/projects/)!"
   - name: "Princeton University's Special Collections"
-    url: "https://library.princeton.edu/special-collections/projects"
-    note: "Portal to Digital Humanities projects carried out at Princeton Univeristy, taking full advantages of some wonderful materials housed at [Special Collections](https://library.princeton.edu/special-collections/projects). Also check out [this overarching search tool](https://library.princeton.edu/special-collections/catalogs-databases) for Princeton University's databases."
+    url: "https://dpul.princeton.edu/"
+    note: "Portal to Digital Humanities projects carried out at Princeton Univeristy, taking full advantages of some wonderful materials housed at [Special Collections](https://dpul.princeton.edu/). Also check out [this overarching search tool](https://libguides.princeton.edu/az/databases) for Princeton University's databases."
   - name: Princeton Prosody Archive
     url: "https://prosody.princeton.edu/"
     note: A collection of digitized texts for the study of prosody.
   - name: "Derrida's Library Annotations"
-    url: "https://dataspace.princeton.edu/handle/88435/dsp01gf06g579z"
+    url: "https://datacommons.princeton.edu/discovery/catalog/doi-10-34770-2ezk-1104"
     note: "An intimate look into the margins of Jacques Derrida's personal library, where the philosopher's handwritten notes offer a unique perspective on his thoughts and work."
   - name: Virgin Mary Tales
-    url: "https://zenodo.org/record/6909569"
+    url: "https://zenodo.org/records/6909569"
     note: A narrative compilation that spans centuries, documenting tales of the Virgin Mary within Ethiopia, Eritrea, and Egypt from 1300 to the present.
   - name: "Shakespeare & Company Lending Library Records"
     url: "https://shakespeareandco.princeton.edu/about/data/"
@@ -235,7 +232,7 @@ groups:
     url: "https://artmuseum.princeton.edu/"
     note: "The Princeton University Art Museum collection includes over 113,000 works of art that range from ancient to contemporary art and span the globe. The museum's [API](https://github.com/Princeton-University-Art-Museum/puam-api-docs) offers digital access to detailed collection data. This includes information about each artwork, like the creator, creation date, physical dimensions, medium used, and analytical insights from curators or scholars. For more information, see also [this excellent blog post](https://artmuseum.princeton.edu/story/exploration-and-innovation-new-digital-tools-increase-engagement)."
   - name: Papers of Princeton
-    url: "https://theprince.princeton.edu/princetonperiodicals/"
+    url: "https://papersofprinceton.princeton.edu/"
     note: "A collection of digitized Princeton University student newspapers, including *The Daily Princetonian*, *The Woman's Newspaper of Princeton*, and *The Nassau Literary Review*."
 - title: Miscellaneous
   items:
@@ -246,13 +243,13 @@ groups:
     url: "https://github.com/sceckert/IntroDHFall2022/tree/main/_datasets/NYPL-Menu-Dataset.zip?raw=true"
     note: "A taste of history through the New York Public Library's transcribed menus, accompanied by a [glossary](http://curatingmenus.org/data_dictionary/)."
   - name: The Office (U.S.) Dialogue Dataset
-    url: "https://www.kaggle.com/nehaprabhavalkar/the-office-dataset"
+    url: "https://www.kaggle.com/datasets/nehaprabhavalkar/the-office-dataset"
     note: "Analyze the dialogue from the popular TV show \"The Office\"."
   - name: The Simpsons Characters Data
     url: "https://www.kaggle.com/datasets/alexattia/the-simpsons-characters-dataset"
     note: A dataset of ca. 40K images of 20 different Simpsons characters.
   - name: Superheroes Dataset
-    url: "https://www.kaggle.com/claudiodavi/superhero-set"
+    url: "https://www.kaggle.com/datasets/claudiodavi/superhero-set"
     note: A dataset containing information on various superheroes and their attributes.
   - name: Doctor Who Villain List
     url: "https://www.theguardian.com/news/datablog/2010/jul/16/doctor-who-villains-list"
@@ -262,7 +259,7 @@ groups:
     note: "Based on A.J. Parker's 1992 work *Ancient Shipwrecks of the Mediterranean and the Roman Provinces*, this dataset provides geographic and archaeological details of 1,368 documented shipwrecks."
   - name: Dog Names in New York City
     url: "https://a816-dohbesp.nyc.gov/IndicatorPublic/dognames/"
-    note: "A [dataset](https://github.com/Kaz-A/dog_names/) of dog names registered in New York City (what did you expect?)."
+    note: "A [dataset](https://data.cityofnewyork.us/Health/NYC-Dog-Licensing-Dataset/nu7n-tubp) of dog names registered in New York City (what did you expect?)."
   - name: Western Europe 650 Year Grape Harvest Date Database
     url: "https://www.ncei.noaa.gov/access/paleo-search/study/13194"
     note: A dataset of grape harvest dates from 1354 to 2006, compiled from a variety of sources.
@@ -276,7 +273,7 @@ groups:
     url: "https://covidtracking.com/data"
     note: A volunteer organization launched from The Atlantic that collects and publishes the most complete testing data available for U.S. states and territories.
   - name: COVID-19 Open Research Dataset (CORD-19)
-    url: "https://www.semanticscholar.org/cord19"
+    url: "https://github.com/allenai/cord19"
     note: Corpus of academic papers about COVID-19 and related coronavirus research, curated and maintained by the Semantic Scholar team at the Allen Institute for AI to support text mining and NLP research.
   - name: International Database and Gallery of Structures
     url: "https://structurae.net/en/structures/"
@@ -296,6 +293,6 @@ One way to find datasets is to use a dedicated search engine like the [Google Da
 In the spirit of John Donne's insight that ["No man is an island,"](https://allpoetry.com/No-man-is-an-island) the field of Digital Humanities thrives on collaborative curation of resources. With this in mind, here are some excellent compilations of datasets put together by other scholars:
 
 - **Sierra Eckert** provides a [curated list for an earlier iteration of this course](https://github.com/sceckert/IntroDHFall2022/blob/main/_datasets/datasets.md), which is perfect for humanities-centric explorations.
-- **Melanie Walsh** offers an extensive [compilation of datasets](https://github.com/melaniewalsh/Intro-Cultural-Analytics/blob/master/book/Datasets/Datasets.ipynb) that includes everything from Nobel Laureate data to Game of Thrones character networks.
+- **Melanie Walsh** offers an extensive [compilation of datasets](https://melaniewalsh.github.io/Intro-Cultural-Analytics/00-Datasets/00-Datasets.html) that includes everything from Nobel Laureate data to Game of Thrones character networks.
 - **Miriam Posner** curates a [selection tailored for her graduate students](http://miriamposner.com/classes/dh201w21/final-project/datasets/), and it's a goldmine for anyone in the humanities.
 - **Alan Liu's DH Toychest**: This is a veritable digital toolbox containing a [variety of data collections](http://dhresourcesforprojectbuilding.pbworks.com/w/page/69244469/Data%20Collections%20and%20Datasets), from smaller text corpora to extensive archives that span documents and images.

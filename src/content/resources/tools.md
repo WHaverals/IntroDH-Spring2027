@@ -18,10 +18,10 @@ groups:
     url: "https://www.laurenceanthony.net/software/antconc/"
     note: A text analysis toolkit, especially for concordancing
   - name: Stylo
-    url: "https://sites.google.com/site/computationalstylistics/"
+    url: "https://computationalstylistics.github.io/"
     note: Tool for stylometric analysis, often used in authorship attribution.
   - name: MALLET
-    url: "http://mallet.cs.umass.edu/"
+    url: "https://mimno.github.io/Mallet/"
     note: "A Java-based package for statistical natural language processing, document classification, clustering, topic modeling, information extraction, and other machine learning applications to text (see also **[this browser-based topic model](https://mimno.infosci.cornell.edu/jsLDA/jslda.html), great for experimenting)."
   - name: Natural Language Toolkit
     url: "https://www.nltk.org/"
@@ -84,7 +84,7 @@ groups:
 - title: Data Visualization
   items:
   - name: Tableau Public
-    url: "https://public.tableau.com/en-us/s/"
+    url: "https://public.tableau.com/app"
     note: Create interactive data visualizations.
   - name: Gephi
     url: "https://gephi.org/"
@@ -99,7 +99,7 @@ groups:
     url: "http://hdlab.stanford.edu/palladio/"
     note: A web-based platform for the visualization of complex, multi-dimensional data.
   - name: NetworkX
-    url: "https://networkx.github.io/"
+    url: "https://networkx.org/"
     note: A Python library for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks.
   - name: Network Navigator
     url: "https://networknavigator.jrladd.com/"
@@ -108,7 +108,7 @@ groups:
     url: "https://cytoscape.org/"
     note: An open source software platform for visualizing complex networks and integrating these with any type of attribute data.
   - name: WTFcsv
-    url: "https://wtfcsv.com/"
+    url: "https://databasic.io/en/wtfcsv/"
     note: Tells you WTF is going on with your .csv file.
   - name: Kumu
     url: "https://kumu.io/"
@@ -125,7 +125,7 @@ groups:
 - title: Mapping and Spatial Analysis
   items:
   - name: QGIS
-    url: "https://qgis.org/en/site/"
+    url: "https://qgis.org/"
     note: A free and open-source geographic information system.
   - name: Leaflet
     url: "https://leafletjs.com/"
@@ -137,7 +137,7 @@ groups:
     url: "https://www.arcgis.com/index.html"
     note: Create interactive maps and apps.
   - name: GeoPandas
-    url: "https://geopandas.org/"
+    url: "https://geopandas.org/en/stable/"
     note: A Python library for working with geospatial data.
   - name: GeoJSON.io
     url: "https://geojson.io/"
@@ -161,7 +161,7 @@ groups:
     url: "https://histogis.acdh.oeaw.ac.at/shapes/shapes/"
     note: Historical Central European borders as GeoJSON.
   - name: Neatline
-    url: "https://neatline.org/"
+    url: "https://www.neatline.org/"
     note: A geotemporal exhibit builder.
 - title: Image Analysis
   items:
