@@ -19,7 +19,7 @@ const hasDescription = week.body?.trim().length;
 
 <section class="week" id={`week-${week.data.week}`} aria-current={current ? 'date' : undefined}>
   <h2>
-    <span class="muted">Week {week.data.week} · {formatRange(first, last)}</span>
+    <span class="muted">Week {week.data.week} · {formatRange(first, last)}</span>{' '}
     <span class="name">{week.data.title}</span>
   </h2>
   {

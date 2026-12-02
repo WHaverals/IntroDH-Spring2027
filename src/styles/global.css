@@ -24,19 +24,20 @@
   /* Twoism's paper and ink */
   --color-sky: #e6effb;
   --color-sky-medium: #d4e1f3;
-  --color-sky-gray: #526077;
+  --color-sky-gray: #4a586e; /* Twoism's #526077, one step darker: Lc 75 at 15 px */
   --color-sky-ink: #142033;
   --color-klein: #0a2675;
   --color-klein-medium: #163488;
   --color-klein-light: #1f3fa3;
-  --color-klein-gray: #9da6b7;
+  --color-klein-gray: #b4bccb; /* Twoism's #9da6b7, lighter: Lc 61 on Klein */
   --color-klein-white: #ddd8cc;
 
-  /* The four inks of the hands image: -700 tones on light paper, pale duotone tints on Klein */
-  --hue-gold: light-dark(#6e5120, #c09f5e);
-  --hue-blue: light-dark(#2b4a7c, #98b0d3);
-  --hue-red: light-dark(#8a2b20, #db9d8b);
-  --hue-teal: light-dark(#1c696b, #79b4b0);
+  /* The four inks of the hands image as text colours. Light: -700/-800 tones on sky, dark: pale
+     tints on Klein. All pairs ≥ 6:1 WCAG and ≥ Lc 60 APCA (≥ 75 in light) for 15 px labels. */
+  --hue-gold: light-dark(#6e5120, #d4b983);
+  --hue-blue: light-dark(#2b4a7c, #a8bedc);
+  --hue-red: light-dark(#8a2b20, #e3ad9d);
+  --hue-teal: light-dark(#17595b, #8cc3bf);
 }
 
 :root {
@@ -107,8 +108,9 @@ code ::selection {
 body {
   background: var(--theme-bg);
 
-  /* 44em of text (≈ 72 characters) inside a 56em box */
-  font-size: 15px;
+  /* 44em of text (≈ 72 characters) inside a 56em box; 15 px at the browser default,
+     in rem so a reader's own font-size setting still applies */
+  font-size: 0.9375rem;
   max-width: 56em;
   padding: 5em 6em 4em;
 }
@@ -327,11 +329,29 @@ hr {
     display: block;
   }
 
+  /* keep the marker's grid cell, only blank it; display:none would shift the columns */
   details > summary .marker {
-    display: none;
+    visibility: hidden;
   }
 
   section.week {
     break-inside: avoid-page;
+  }
+}
+
+/* Skip link: off-screen until it has keyboard focus */
+.skip {
+  position: absolute;
+  inset-inline-start: -200vw;
+  top: 1em;
+  padding: 0.25em 0.75em;
+  background: var(--theme-text);
+  color: var(--theme-bg);
+  text-decoration: none;
+
+  &:focus-visible {
+    inset-inline-start: 1em;
+    outline: 2px solid var(--theme-bg);
+    outline-offset: -4px;
   }
 }

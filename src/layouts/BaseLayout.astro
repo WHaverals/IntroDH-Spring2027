@@ -17,9 +17,10 @@ const { title, description, image, home = false } = Astro.props;
   <Head {title} {description} {image} />
 
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <Header {home} />
 
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
