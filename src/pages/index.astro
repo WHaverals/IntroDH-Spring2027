@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+
+import Banner from '@/components/Banner.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Content as Intro } from '@/content/intro.mdx';
+import { CITATION, COURSE, SESSION_TYPES, SITE_TITLE, SITE_URL, BASE } from '@/consts';
+import { formatMonthDay, formatSession } from '@/lib/date';
+import { getWeeks, sessionId, upcoming } from '@/lib/schedule';
+import { url } from '@/lib/url';
+
+const weeks = await getWeeks();
+const next = upcoming(weeks, 2);
+
+const announcements = (await getCollection('announcements'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const staff = (await getCollection('staff')).sort((a, b) => a.data.order - b.data.order);
+const instructor = staff.find((s) => s.data.role === 'Instructor');
+const siteUrl = `${SITE_URL}${BASE}/`;
+---
+
+<BaseLayout home>
+  <section class="intro prose">
+    <Intro />
+  </section>
+
+  <Banner />
+
+  <dl class="rows">
+    <dt>Meets</dt>
+    <dd>{COURSE.meets}</dd>
+    <dt>Where</dt>
+    <dd>{COURSE.room}</dd>
+    <dt>Instructor</dt>
+    <dd>
+      {
+        instructor ? (
+          <>
+            <a href={url('/staff/')}>{instructor.data.name}</a>
+            {instructor.data.officeHours && <span class="muted"> · office hours {instructor.data.officeHours}</span>}
+          </>
+        ) : (
+          COURSE.instructor
+        )
+      }
+    </dd>
+    <dt>Counts as</dt>
+    <dd>{COURSE.distribution}</dd>
+  </dl>
+
+  <h2 class="label">Up next:</h2>
+  <ul class="rows next">
+    {
+      next.map(({ session }) => (
+        <li>
+          <span class="key">{formatSession(session.date)}</span>
+          <span>
+            <span class={`type-${SESSION_TYPES[session.type].hue}`}>{SESSION_TYPES[session.type].label}</span>
+            {' '}
+            <a href={url(`/schedule/#${sessionId(session)}`)}>{session.title}</a>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="muted more"><a href={url('/schedule/')}>Full schedule →</a></p>
+
+  {
+    announcements.length > 0 && (
+      <>
+        <h2 class="label">Announcements:</h2>
+        <ul class="rows">
+          {announcements.map((a) => (
+            <li>
+              <span class="key">{formatMonthDay(a.data.date)}</span>
+              <a href={url(`/announcements/#${a.id}`)}>{a.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <h2 class="label" id="cite">Cite this course:</h2>
+  <p class="cite">
+    {CITATION.author}. <em>{SITE_TITLE} – {COURSE.term}</em>. {COURSE.university}, {CITATION.year}.{' '}
+    <a href={`https://doi.org/${CITATION.doi}`}>doi:{CITATION.doi}</a>.{' '}
+    <a href={siteUrl}>{siteUrl}</a>
+  </p>
+</BaseLayout>
+
+<style>
+  .intro :global(p) {
+    margin-block: 0 1em;
+  }
+
+  .rows li {
+    display: contents;
+  }
+
+  .more {
+    margin-block-start: 0.75em;
+  }
+
+  .cite {
+    hyphens: manual;
+    overflow-wrap: anywhere;
+  }
+</style>

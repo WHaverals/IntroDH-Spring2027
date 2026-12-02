@@ -1,0 +1,52 @@
+---
+import Mark from '@/components/Mark.astro';
+import Nav from '@/components/Nav.astro';
+import { COURSE, SITE_TITLE } from '@/consts';
+import { url } from '@/lib/url';
+
+export interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const Title = home ? 'h1' : 'p';
+---
+
+<header>
+  <Mark />
+  <div class="title">
+    <Title class="site-title">{home ? SITE_TITLE : <a href={url('/')}>{SITE_TITLE}</a>}</Title>
+    <p class="muted">
+      {COURSE.codes.join(' · ')} — {COURSE.university}, {COURSE.term}
+    </p>
+  </div>
+  <Nav />
+</header>
+
+<style>
+  header {
+    display: grid;
+    row-gap: 1.25em;
+  }
+
+  header > :global(*) {
+    min-width: 0;
+  }
+
+  .title {
+    margin-block-start: 0.75em;
+  }
+
+  .site-title {
+    font-size: 1em;
+    font-weight: 600;
+  }
+
+  .site-title a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+</style>

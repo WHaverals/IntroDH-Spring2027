@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Week from '@/components/Week.astro';
+import { SESSION_TYPES } from '@/consts';
+import { currentWeek, getWeeks } from '@/lib/schedule';
+
+const weeks = await getWeeks();
+const current = currentWeek(weeks);
+const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TYPES[t]);
+---
+
+<BaseLayout title="Schedule" description="Week by week: sessions, readings and what is due.">
+  <h1>Schedule</h1>
+  <p class="muted lede">
+    Two sessions a week: {legend.map(({ label, hue }, i) => (
+      <>{i > 0 && ', '}<span class={`type-${hue}`}>{label}</span></>
+    ))}. Open a session for its readings and preparation; readings are due before class.
+  </p>
+  <p class="muted weeks-index no-print">
+    Weeks: {weeks.map((w) => (
+      <a href={`#week-${w.data.week}`} aria-current={w.id === current?.id ? 'date' : undefined}>{w.data.week}</a>
+    ))}
+  </p>
+
+  {weeks.map((week) => <Week {week} current={week.id === current?.id} />)}
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-block-end: 0.75em;
+  }
+
+  .lede {
+    margin-block-end: 1em;
+  }
+
+  .weeks-index a {
+    color: var(--theme-sub-text);
+    text-decoration: none;
+    margin-inline-end: 1ch;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--theme-text);
+      text-decoration: underline;
+    }
+  }
+</style>

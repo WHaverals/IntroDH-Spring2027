@@ -1,0 +1,160 @@
+---
+import { SESSION_TYPES } from '@/consts';
+import { formatSession } from '@/lib/date';
+import { inline } from '@/lib/inline';
+import { sessionId, type Session } from '@/lib/schedule';
+
+export interface Props {
+  session: Session;
+  open?: boolean;
+}
+
+const { session, open = false } = Astro.props;
+const { label, hue } = SESSION_TYPES[session.type];
+const id = sessionId(session);
+const empty = !session.slides && !session.readings.length && !session.prep.length && !session.due && !session.notes.length && !session.location;
+
+// Link the title of a citation (the part in quotation marks, else the italic part), not the whole line.
+const readingHtml = (r: Session['readings'][number]) => {
+  const html = inline(r.cite);
+  if (!r.url || html.includes('<a ')) return html;
+  const link = (s: string) => `<a href="${r.url}">${s}</a>`;
+  const quoted = html.match(/[“"]([^”"]+)[”"]/);
+  if (quoted) return html.replace(quoted[0], link(quoted[0]));
+  const italic = html.match(/<em>.+?<\/em>/);
+  if (italic) return html.replace(italic[0], link(italic[0]));
+  return link(html);
+};
+---
+
+<details class="session" {id} {open}>
+  <summary>
+    <span class="marker" aria-hidden="true">▸</span>
+    <span class="when">
+      <span class="date muted">{formatSession(session.date)}</span>
+      <span class:list={['type', `type-${hue}`]}>{label}</span>
+    </span>
+    <span class:list={['title', { cancelled: session.cancelled }]}>
+      {session.title}{session.cancelled && <span class="muted"> (cancelled)</span>}
+    </span>
+  </summary>
+  <div class="body">
+    {session.location && <p><span class="muted">Where:</span> <span set:html={inline(session.location)} /></p>}
+    {session.slides && <p><a href={session.slides}>Slides</a></p>}
+    {
+      session.readings.length > 0 && (
+        <>
+          <p class="muted">Read:</p>
+          <ul>
+            {session.readings.map((r) => (
+              <li>
+                <span set:html={readingHtml(r)} />
+                {r.optional && <span class="muted"> (optional)</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+    {
+      session.prep.length > 0 && (
+        <>
+          <p class="muted">Prepare:</p>
+          <ul>
+            {session.prep.map((p) => (
+              <li set:html={inline(p)} />
+            ))}
+          </ul>
+        </>
+      )
+    }
+    {session.notes.map((n) => <p set:html={inline(n)} />)}
+    {session.due && <p class="due" set:html={`Due: ${inline(session.due)}`} />}
+    {empty && <p class="muted">Materials to come.</p>}
+  </div>
+</details>
+
+<style>
+  details {
+    margin-block: 0.25em;
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 2ch 24ch 1fr;
+    column-gap: 1ch;
+    align-items: baseline;
+
+    cursor: pointer;
+    list-style: none;
+    hyphens: manual;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--theme-text);
+      outline-offset: 4px;
+    }
+  }
+
+  .marker {
+    color: var(--theme-sub-text);
+    transition: transform 0.12s;
+  }
+
+  details[open] .marker {
+    transform: rotate(90deg);
+  }
+
+  .when {
+    display: grid;
+    grid-template-columns: 12ch 1fr;
+    column-gap: 1ch;
+  }
+
+  .cancelled {
+    text-decoration: line-through;
+    text-decoration-color: var(--theme-sub-text);
+  }
+
+  .body {
+    margin: 0.5em 0 1.5em 3ch;
+    display: grid;
+    row-gap: 0.4em;
+  }
+
+  .body ul {
+    margin: 0;
+    padding-inline-start: 3ch;
+  }
+
+  .body li + li {
+    margin-block-start: 0.3em;
+  }
+
+  @media (width <= 640px) {
+    summary {
+      grid-template-columns: 2ch 1fr;
+    }
+
+    .when {
+      display: flex;
+      gap: 1.5ch;
+    }
+
+    .title {
+      grid-column: 2;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover .title {
+      text-decoration: underline;
+      text-decoration-color: var(--theme-sub-text);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+  }
+</style>

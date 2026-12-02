@@ -1,25 +1,62 @@
----
-layout: home
-title: Introduction to Digital Humanities
-nav_exclude: true
-permalink: /:path/
-seo:
-  type: Course
-  name: Introduction to Digital Humanities
----
+# Introduction to Digital Humanities — Spring 2027 (site)
 
-{% include course-info.jsonld.html %}
+Course website for HUM 346 / ENG 256 / CDH 346, Princeton University. An [Astro](https://astro.build) site, static output, hosted on GitHub Pages at `whaverals.github.io/IntroDH-Spring2027`.
 
-# Introduction to Digital Humanities -- Spring 2027
+Design after [Twoism](https://github.com/esafev/twoism) by Vlad Esafev (MIT): IBM Plex Mono, sky paper / Klein blue dark mode via `light-dark()`, two-tone Atkinson-dithered pictures, no chrome.
 
-**HUM 346 / ENG 256 / CDH 346** · Princeton University
-**Meetings:** Tuesdays & Thursdays, 10:40 am – 12:00 pm · Room TBD
-**Distribution:** LA or QCR
+## Run
 
-## Description
+```sh
+npm install
+npm run dev        # http://localhost:4321/IntroDH-Spring2027/
+npm run build      # type-check + static build into dist/
+```
 
-_Course description to come._
+Node 22+. Astro is pinned by `package-lock.json`; upgrade once a year, before the semester, with `npx @astrojs/upgrade`.
 
-## License <img src="assets/ccheart_red.svg" alt="Creative Commons License Heart" style="height: 24px; vertical-align: middle;"/>
+## Where things live
 
-The course material is freely shared under a [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/). You are welcome to use and adapt these resources non-commercially, provided you give appropriate credit.
+| What | Where |
+| --- | --- |
+| Course facts, nav, links, citation, session types | `src/consts.ts` |
+| Course description (home page) | `src/content/intro.mdx` |
+| Weeks and sessions | `src/content/weeks/week-NN.md` (front matter = sessions, body = week description) |
+| Staff | `src/content/staff/*.md` |
+| Announcements (also the RSS feed) | `src/content/announcements/*.md` |
+| Assignments, Policies, Resources | `src/pages/*.mdx` |
+| Typography, colours, print | `src/styles/global.css` |
+| Dithered pictures (mark, banner, portraits) | `public/*.webp`, made by `scripts/dither.py` |
+
+A session is front matter, never HTML:
+
+```yaml
+sessions:
+  - date: 2027-02-09
+    type: lab            # discussion | lab | present | guest | field-trip | no-class
+    title: Data cleaning with OpenRefine
+    slides: https://...
+    readings:
+      - cite: 'Author. "Title." In *Book*, 1–20. City: Press, 2019.'   # *italics*, [text](url)
+        url: https://app.perusall.com/...                               # links the title
+        optional: true
+    prep:
+      - 'Install [OpenRefine](https://openrefine.org/).'
+    due: 'Annotations and a reflection in #reflections by Mon Feb 8, 11:59 pm'
+    location: 'Firestone Library, C-level'
+```
+
+A typo in `type:` or a malformed date fails the build and names the file. The week whose dates include today opens by default; `recessAfter: true` on a week inserts the recess line after it (dates in `src/consts.ts`).
+
+## Pictures
+
+`scripts/dither.py` (Python 3, Pillow, NumPy) turns the four-panel HUM image into the 2×2 mark and the 1×4 banner, one ink per panel, and a photo into a single-ink portrait; each has a light and a dark version. Files are dithered at 2× the CSS size and saved 3× nearest-upscaled, so they are crisp at 1×, 2× and 3× screens (Twoism's trick).
+
+```sh
+python3 -I scripts/dither.py public [path/to/portrait.jpg]
+```
+
+## Deploy
+
+Every push to `main` runs `.github/workflows/deploy.yml`: `withastro/action` installs from the lockfile, builds `dist/` and deploys it to GitHub Pages (Settings → Pages → Source: GitHub Actions). Wouter pushes; nothing here pushes.
+
+Licences: site code MIT (derived from Twoism), content CC BY-NC 4.0, IBM Plex Mono SIL OFL — see `LICENSE`. Developer notes and the to-do list are in `README_SETUP.md`.

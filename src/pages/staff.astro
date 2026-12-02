@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DitheredImage from '@/components/DitheredImage.astro';
+import { url } from '@/lib/url';
+
+const staff = (await getCollection('staff')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(staff.map(async (s) => ({ s, Content: (await render(s)).Content })));
+---
+
+<BaseLayout title="Staff" description="Instructor, contact and office hours.">
+  <h1>Staff</h1>
+  {
+    rendered.map(({ s, Content }) => (
+      <article class="person">
+        {s.data.portrait && (
+          <DitheredImage
+            light={url(s.data.portrait.light)}
+            dark={s.data.portrait.dark && url(s.data.portrait.dark)}
+            alt=""
+            width={96}
+            height={96}
+          />
+        )}
+        <div>
+          <h2>{s.data.name}</h2>
+          <dl class="rows">
+            <dt>Role</dt>
+            <dd>{s.data.role}</dd>
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${s.data.email}`}>{s.data.email}</a>
+            </dd>
+            {s.data.officeHours && (
+              <>
+                <dt>Office hours</dt>
+                <dd>{s.data.officeHours}</dd>
+              </>
+            )}
+            {s.data.location && (
+              <>
+                <dt>Where</dt>
+                <dd set:html={s.data.location} />
+              </>
+            )}
+          </dl>
+          <div class="prose">
+            <Content />
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-block-end: 1.5em;
+  }
+
+  .person {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    column-gap: 3ch;
+    margin-block-end: 3em;
+  }
+
+  .person h2 {
+    margin-block-end: 0.75em;
+  }
+
+  @media (width <= 640px) {
+    .person {
+      grid-template-columns: 1fr;
+      row-gap: 1em;
+    }
+  }
+</style>

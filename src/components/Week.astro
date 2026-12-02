@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+
+import Session from '@/components/Session.astro';
+import { COURSE } from '@/consts';
+import { formatRange } from '@/lib/date';
+import { weekRange, type Week } from '@/lib/schedule';
+
+export interface Props {
+  week: Week;
+  current?: boolean;
+}
+
+const { week, current = false } = Astro.props;
+const [first, last] = weekRange(week);
+const { Content } = await render(week);
+const hasDescription = week.body?.trim().length;
+---
+
+<section class="week" id={`week-${week.data.week}`} aria-current={current ? 'date' : undefined}>
+  <h2>
+    <span class="muted">Week {week.data.week} · {formatRange(first, last)}</span>
+    <span class="name">{week.data.title}</span>
+  </h2>
+  {
+    hasDescription ? (
+      <div class="prose description">
+        <Content />
+      </div>
+    ) : null
+  }
+  <div class="sessions">
+    {week.data.sessions.map((session) => <Session {session} open={current} />)}
+  </div>
+</section>
+{
+  week.data.recessAfter && (
+    <p class="recess">
+      <span class="due">{COURSE.recess.label}</span>
+      <span class="muted">
+        {' '}
+        · {formatRange(new Date(COURSE.recess.from), new Date(COURSE.recess.to))} · no class
+      </span>
+    </p>
+  )
+}
+
+<style>
+  section {
+    margin-block: 3em;
+  }
+
+  h2 {
+    display: grid;
+    row-gap: 0.25em;
+    margin-block-end: 0.75em;
+    font-weight: 400;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .description {
+    margin-block-end: 1em;
+  }
+
+  .description :global(p) {
+    margin-block: 0.5em;
+  }
+
+  .recess {
+    margin-block: 3em;
+    padding-inline-start: 3ch;
+  }
+</style>

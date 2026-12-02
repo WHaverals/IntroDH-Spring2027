@@ -1,6 +1,13 @@
-MIT License
+Introduction to Digital Humanities (Spring 2027) — course website
+=================================================================
 
-Copyright (c) 2019 Kevin Lin
+1. Site code: MIT License
+-------------------------
+
+Copyright (c) 2027 Wouter Haverals
+
+Derived from Twoism, https://github.com/esafev/twoism
+Copyright (c) 2026 Vlad Esafev
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +26,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+2. Fonts
+--------
+
+IBM Plex Mono, copyright IBM Corp., SIL Open Font License 1.1:
+see src/styles/fonts/OFL.txt.
+
+3. Course content: CC BY-NC 4.0
+-------------------------------
+
+The course content (syllabus, week descriptions, reading lists, assignments,
+policies, resources and the publicity image) is licensed under the Creative
+Commons Attribution-NonCommercial 4.0 International License:
+https://creativecommons.org/licenses/by-nc/4.0/
+
+If you use this course material in your own teaching or research, please cite:
+
+Haverals, Wouter. Introduction to Digital Humanities – Spring 2027. Princeton
+University, 2027. https://whaverals.github.io/IntroDH-Spring2027/

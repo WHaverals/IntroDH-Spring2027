@@ -1,0 +1,47 @@
+---
+import { NAV } from '@/consts';
+import { isCurrent, url } from '@/lib/url';
+
+const { pathname } = Astro.url;
+---
+
+<nav aria-label="Main">
+  {
+    NAV.map(({ label, href }, i) => (
+      <>
+        {i > 0 && <span class="sep" aria-hidden="true">{' · '}</span>}
+        <a href={url(href)} aria-current={isCurrent(pathname, href) ? 'page' : undefined}>
+          {label}
+        </a>
+      </>
+    ))
+  }
+</nav>
+
+<style>
+  nav {
+    color: var(--theme-sub-text);
+    hyphens: manual;
+    line-height: 1.8;
+  }
+
+  a {
+    color: var(--theme-sub-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--theme-text);
+    }
+
+    &:focus-visible {
+      color: var(--theme-bg);
+    }
+  }
+
+  a[aria-current='page'] {
+    color: var(--theme-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+</style>

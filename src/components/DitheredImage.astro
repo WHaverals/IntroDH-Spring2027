@@ -1,0 +1,20 @@
+---
+// A two-tone dithered picture with a dark-mode twin. Files are 3x the CSS size,
+// nearest-neighbour upscaled, so they stay crisp at 1x, 2x and 3x (see scripts/dither.py).
+export interface Props {
+  light: string;
+  dark?: string;
+  alt: string;
+  width: number;
+  height: number;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const { light, dark, alt, width, height, loading = 'lazy', class: className } = Astro.props;
+---
+
+<picture class:list={['dithered', className]}>
+  {dark && <source srcset={dark} media="(prefers-color-scheme: dark)" />}
+  <img src={light} {alt} {width} {height} {loading} decoding="async" />
+</picture>

@@ -1,10 +1,19 @@
-*.gem
-.bundle/
-.DS_Store
-.jekyll-cache/
-.jekyll-metadata
-.sass-cache/
-Gemfile.lock
-_site/
+# build output
+dist/
+.astro/
+
+# dependencies
 node_modules/
-vendor/
+npm-debug.log*
+
+# environment
+.env
+.env.*
+
+# macOS, editors
+.DS_Store
+.idea
+.vscode
+
+# Claude Desktop: local permissions (launch.json is shared)
+.claude/settings.local.json
