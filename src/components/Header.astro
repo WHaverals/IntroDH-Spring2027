@@ -1,4 +1,5 @@
 ---
+import Banner from '@/components/Banner.astro';
 import Mark from '@/components/Mark.astro';
 import Nav from '@/components/Nav.astro';
 import { COURSE, SITE_TITLE } from '@/consts';
@@ -8,12 +9,13 @@ export interface Props {
   home?: boolean;
 }
 
+// The home page opens with the full four-panel banner; every other page with the small 2×2 mark.
 const { home = false } = Astro.props;
 const Title = home ? 'h1' : 'p';
 ---
 
 <header>
-  <Mark />
+  {home ? <Banner /> : <Mark />}
   <div class="title">
     <Title class="site-title">{home ? SITE_TITLE : <a href={url('/')}>{SITE_TITLE}</a>}</Title>
     <p class="muted">
@@ -31,6 +33,10 @@ const Title = home ? 'h1' : 'p';
 
   header > :global(*) {
     min-width: 0;
+  }
+
+  header :global(figure) {
+    margin-block: 0 0.75em;
   }
 
   .title {

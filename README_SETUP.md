@@ -36,6 +36,15 @@ Upgrading: once a year, before the semester, `npx @astrojs/upgrade`, then `npm r
 - `.github/workflows/deploy.yml` builds with `withastro/action` and deploys on every push to `main`. Settings → Pages → Source must be **GitHub Actions** (it already was for the Jekyll workflow).
 - `astro.config.ts` sets `site` and `base`; `base` must match the repo name.
 
+Connect the remote (once per clone), then push with upstream tracking the first time:
+
+```bash
+cd ~/gitrepos/IntroDH-Spring2027 && git remote add origin https://github.com/WHaverals/IntroDH-Spring2027.git
+```
+```bash
+cd ~/gitrepos/IntroDH-Spring2027 && git push -u origin main
+```
+
 ## To do
 
 - [ ] Verify class dates in `src/content/weeks/` against the Spring 2027 academic calendar. Placeholders: first class Tue Jan 26, recess after week 6 (Mar 9/11 skipped), last class Apr 22; recess dates in `src/consts.ts`.

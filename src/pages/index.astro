@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 
-import Banner from '@/components/Banner.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Content as Intro } from '@/content/intro.mdx';
 import { CITATION, COURSE, SESSION_TYPES, SITE_TITLE, SITE_URL, BASE } from '@/consts';
@@ -25,8 +24,6 @@ const siteUrl = `${SITE_URL}${BASE}/`;
   <section class="intro prose">
     <Intro />
   </section>
-
-  <Banner />
 
   <dl class="rows">
     <dt>Meets</dt>
@@ -92,6 +89,10 @@ const siteUrl = `${SITE_URL}${BASE}/`;
 </BaseLayout>
 
 <style>
+  .intro {
+    margin-block-end: 2.5em;
+  }
+
   .intro :global(p) {
     margin-block: 0 1em;
   }
