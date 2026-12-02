@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+
+import { url } from '@/lib/url';
+
+// The sections of the Resources page: one row each, with a muted preview of its groups.
+const sections = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<dl class="rows index">
+  {
+    sections.map((section) => {
+      const count = section.data.groups.reduce((n, g) => n + g.items.length, 0);
+      const titles = section.data.groups.map((g) => g.title).filter(Boolean);
+      return (
+        <>
+          <dt>
+            <a href={url(`/resources/${section.id}/`)}>{section.data.title}</a>
+          </dt>
+          <dd class="muted">
+            {count} {section.data.title.toLowerCase()}
+            {titles.length > 0 && `: ${titles.join(' · ')}`}
+          </dd>
+        </>
+      );
+    })
+  }
+</dl>
+
+<style>
+  .index {
+    margin-block-start: 1.5em;
+    row-gap: 0.75em;
+  }
+</style>

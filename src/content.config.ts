@@ -47,6 +47,24 @@ const staff = defineCollection({
   }),
 });
 
+const resource = z.object({
+  name: z.string(),
+  url: z.url(),
+  note: z.string().optional(), // inline Markdown
+});
+
+// One file per section of the Resources page (datasets, tools, tutorials), listed in `order`;
+// the front matter holds the grouped lists, the Markdown body the section's introduction.
+const resources = defineCollection({
+  loader: glob({ base: './src/content/resources', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number().default(0),
+    description: z.string().optional(),
+    groups: z.array(z.object({ title: z.string().optional(), items: z.array(resource).min(1) })).min(1),
+  }),
+});
+
 const announcements = defineCollection({
   loader: glob({ base: './src/content/announcements', pattern: '**/*.md' }),
   schema: z.object({
@@ -55,4 +73,4 @@ const announcements = defineCollection({
   }),
 });
 
-export const collections = { weeks, staff, announcements };
+export const collections = { weeks, staff, resources, announcements };

@@ -1,0 +1,157 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { inline } from '@/lib/inline';
+import { url } from '@/lib/url';
+
+export async function getStaticPaths() {
+  const sections = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+  return sections.map((entry) => ({ params: { slug: entry.id }, props: { entry, sections } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'resources'>;
+  sections: CollectionEntry<'resources'>[];
+}
+
+const { entry, sections } = Astro.props;
+const { Content } = await render(entry);
+const hasIntro = entry.body?.trim().length;
+const anchor = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} image="/og/resources.png">
+  <h1>{entry.data.title}</h1>
+  <p class="muted sections no-print">
+    <a href={url('/resources/')}>Resources</a>:{' '}
+    {
+      sections.map((s, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={url(`/resources/${s.id}/`)} aria-current={s.id === entry.id ? 'page' : undefined}>
+            {s.data.title}
+          </a>
+        </>
+      ))
+    }
+  </p>
+
+  {
+    hasIntro ? (
+      <div class="prose intro">
+        <Content />
+      </div>
+    ) : null
+  }
+
+  {
+    entry.data.groups.map((group) => (
+      <section class="group" id={group.title ? anchor(group.title) : undefined}>
+        {group.title && <h2>{group.title}</h2>}
+        <ul class="resources">
+          {group.items.map((item) => (
+            <li class="item">
+              <a href={item.url}>{item.name}</a>
+              {item.note && (
+                <details>
+                  <summary aria-label={`About ${item.name}`}>▸</summary>
+                  <p set:html={inline(item.note)} />
+                </details>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-block-end: 0.75em;
+  }
+
+  .sections {
+    margin-block-end: 2em;
+  }
+
+  .sections a {
+    color: var(--theme-sub-text);
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--theme-text);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .intro {
+    margin-block-end: 2.5em;
+  }
+
+  .group + .group {
+    margin-block-start: 2.5em;
+  }
+
+  h2 {
+    margin-block-end: 0.75em;
+  }
+
+  /* One line per resource, like a session row: the ▸ in the gutter opens the note beneath,
+     the underlined name goes to the source. The link sits outside the details element, so a
+     click on it never toggles and a click on the glyph never navigates. */
+  .resources {
+    padding: 0;
+    list-style: none;
+    hyphens: manual;
+  }
+
+  .item {
+    position: relative;
+    padding-inline-start: 3ch;
+    margin-block: 0.25em;
+  }
+
+  summary {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    width: 3ch; /* the whole gutter, ≥ 24 px, is the target */
+    color: var(--theme-sub-text);
+    cursor: pointer;
+    list-style: none;
+    transition: transform 0.12s;
+    transform-origin: 0.5ch 50%;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--theme-text);
+      outline-offset: 2px;
+    }
+  }
+
+  details[open] summary {
+    transform: rotate(90deg);
+  }
+
+  details p {
+    margin: 0.25em 0 1em;
+  }
+
+  @media print {
+    summary {
+      visibility: hidden;
+    }
+  }
+</style>

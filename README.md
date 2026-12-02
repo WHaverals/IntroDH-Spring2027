@@ -23,7 +23,8 @@ Node 22+. Astro is pinned by `package-lock.json`; upgrade once a year, before th
 | Weeks and sessions | `src/content/weeks/week-NN.md` (front matter = sessions, body = week description) |
 | Staff | `src/content/staff/*.md` |
 | Announcements (also the RSS feed) | `src/content/announcements/*.md` |
-| Assignments, Policies, Resources | `src/pages/*.mdx` |
+| Assignments, Policies | `src/pages/*.mdx` |
+| Resources | `src/pages/resources/index.mdx` (introduction) and `src/content/resources/*.md` (one sub-page each: front matter = grouped lists, body = introduction) |
 | Typography, colours, print | `src/styles/global.css` |
 | Dithered pictures (mark, banner, portraits) | `public/*.webp`, made by `scripts/dither.py` |
 
@@ -46,6 +47,19 @@ sessions:
 ```
 
 A typo in `type:` or a malformed date fails the build and names the file. The week whose dates include today opens by default; `recessAfter: true` on a week inserts the recess line after it (dates in `src/consts.ts`).
+
+A resource list is front matter too; each file in `src/content/resources/` becomes `/resources/<file name>/` and is listed on `/resources/` in `order`:
+
+```yaml
+title: Tools
+order: 2
+groups:
+  - title: Text Analysis        # optional; a group without a title is a plain list
+    items:
+      - name: Voyant Tools
+        url: https://voyant-tools.org/
+        note: 'Web-based text analysis environment.'   # inline Markdown, optional
+```
 
 ## Pictures
 
