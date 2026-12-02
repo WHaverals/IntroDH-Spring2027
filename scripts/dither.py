@@ -2,7 +2,7 @@
 pixels only, dithered at 2x the CSS size and saved 3x nearest-upscaled as
 lossless WebP (same trick as Twoism's portrait: exact at 1x, 2x and 3x).
 
-usage: python3 -I make_assets.py <out_dir> [instructor_photo]
+usage: python3 -I scripts/dither.py <out_dir> [instructor_photo]
 """
 import sys
 import numpy as np
@@ -45,7 +45,10 @@ def atkinson(amount):
 
 def dither_panel(img, mode):
     b = brightness(np.asarray(img.convert("L"), dtype=np.float64))
-    amount = 0.08 + 0.92 * (1 - b) ** 0.8 if mode == "light" else 0.08 + 0.55 * b
+    # light: ink where the photo is dark; dark: pale ink where it is bright, with a near-zero
+    # floor so the shadows stay plain Klein (pale speckle on dark ground reads far denser than
+    # the same share of dark pixels on paper: 12% ink here looks like 70% there)
+    amount = 0.08 + 0.92 * (1 - b) ** 0.8 if mode == "light" else 0.02 + 0.45 * b
     return atkinson(amount)
 
 
