@@ -1,6 +1,6 @@
 # Resources review — 2 December 2026
 
-Link check of `src/content/resources/*.md` (190 links) and a search for datasets missing from the Datasets page, one research agent per group. The moved URLs and four of the six dead entries have been fixed; two dead entries and the candidates are still to decide. Candidate entries are in the YAML of `src/content/resources/datasets.md`, ready to paste under the right group.
+Link check of `src/content/resources/*.md` (190 links) and a search for datasets missing from the Datasets page, one research agent per group. Every link finding below has been applied; the candidates and the pruning list are still to decide. Candidate entries are in the YAML of `src/content/resources/datasets.md`, ready to paste under the right group.
 
 ## Link check
 
@@ -8,7 +8,7 @@ Link check of `src/content/resources/*.md` (190 links) and a search for datasets
 
 ### Dead or retired
 
-Applied on 2 December 2026: the WW1 Poetry Archive, the French Revolution archive (main link now the Stanford images exhibit; the Archives parlementaires link stays in the note), the Bechdel data (GitHub, with the archived article linked from the note) and the NYC dog-licensing data. Still to decide: the Graphic Novel Corpus and the Bodleian ballads.
+Applied on 2 December 2026: the WW1 Poetry Archive, the French Revolution archive (main link now the Stanford images exhibit; the Archives parlementaires link stays in the note), the Bechdel data (GitHub, with the archived article linked from the note) and the NYC dog-licensing data. The Graphic Novel Corpus was dropped and the ballads now link to the SOLO collection search (both 2 December 2026). Nothing in this table is open.
 
 | Entry | What happened | Options |
 | --- | --- | --- |
