@@ -25,6 +25,44 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
   {weeks.map((week) => <Week {week} current={week.id === current?.id} />)}
 </BaseLayout>
 
+<script>
+  // The build marks the week that was current when the site was built; a static site may be
+  // weeks old by the time it is read, so pick the real current week here (same rule as
+  // currentWeek() in src/lib/schedule.ts: from the Sunday before to the Sunday after).
+  const DAY = 86400000;
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+
+  const weeks = [...document.querySelectorAll<HTMLElement>('section.week')];
+  const range = (week: HTMLElement) => {
+    const times = [...week.querySelectorAll<HTMLElement>('details.session[id]')].map((d) => Date.parse(d.id));
+    return [Math.min(...times), Math.max(...times)] as const;
+  };
+  const current =
+    weeks.find((w) => {
+      const [first, last] = range(w);
+      return today >= first - 2 * DAY && today <= last + 3 * DAY;
+    }) ??
+    weeks.find((w) => range(w)[0] > today) ??
+    weeks.at(-1);
+
+  const built = document.querySelector<HTMLElement>('section.week[aria-current]');
+  if (current && current !== built) {
+    built?.removeAttribute('aria-current');
+    built?.querySelectorAll('details').forEach((d) => (d.open = false));
+    current.setAttribute('aria-current', 'date');
+    current.querySelectorAll('details').forEach((d) => (d.open = true));
+    document.querySelectorAll<HTMLAnchorElement>('.weeks-index a').forEach((a) => {
+      if (a.getAttribute('href') === `#${current.id}`) a.setAttribute('aria-current', 'date');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  // A link straight to a session (…/schedule/#2027-02-09) opens it.
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+</script>
+
 <style>
   h1 {
     margin-block-end: 0.75em;

@@ -9,7 +9,10 @@ import { getWeeks, sessionId, upcoming } from '@/lib/schedule';
 import { url } from '@/lib/url';
 
 const weeks = await getWeeks();
-const next = upcoming(weeks, 2);
+// Every session goes into the page; the build shows the two after the build date,
+// and the script below re-picks the two after the real date when the page is read.
+const sessions = weeks.flatMap((week) => week.data.sessions.filter((s) => !s.cancelled));
+const next = new Set(upcoming(weeks, 2).map(({ session }) => sessionId(session)));
 
 const announcements = (await getCollection('announcements'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
@@ -50,8 +53,8 @@ const siteUrl = `${SITE_URL}${BASE}/`;
   <h2 class="label">Up next:</h2>
   <ul class="rows next">
     {
-      next.map(({ session }) => (
-        <li>
+      sessions.map((session) => (
+        <li data-date={sessionId(session)} hidden={!next.has(sessionId(session))}>
           <span class="key">{formatSession(session.date)}</span>
           <span>
             <span class={`type-${SESSION_TYPES[session.type].hue}`}>{SESSION_TYPES[session.type].label}</span>
@@ -61,6 +64,9 @@ const siteUrl = `${SITE_URL}${BASE}/`;
         </li>
       ))
     }
+    <li class="none muted" hidden={next.size > 0}>
+      <span>No sessions left this term.</span>
+    </li>
   </ul>
   <p class="muted more"><a href={url('/schedule/')}>Full schedule →</a></p>
 
@@ -101,6 +107,14 @@ const siteUrl = `${SITE_URL}${BASE}/`;
     display: contents;
   }
 
+  .rows li[hidden] {
+    display: none;
+  }
+
+  .none span {
+    grid-column: 1 / -1;
+  }
+
   .more {
     margin-block-start: 0.75em;
   }
@@ -110,3 +124,16 @@ const siteUrl = `${SITE_URL}${BASE}/`;
     overflow-wrap: anywhere;
   }
 </style>
+
+<script>
+  // "Up next" relative to the day the page is read, not the day the site was built.
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+
+  const items = [...document.querySelectorAll<HTMLElement>('.next li[data-date]')];
+  const next = items.filter((li) => li.dataset.date! >= today).slice(0, 2);
+  items.forEach((li) => (li.hidden = !next.includes(li)));
+
+  const none = document.querySelector<HTMLElement>('.next .none');
+  if (none) none.hidden = next.length > 0;
+</script>
