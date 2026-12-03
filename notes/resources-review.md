@@ -349,3 +349,97 @@ Also: The Office has a properly documented home in the R package `schrute` (http
 ### Pruning (done 2 December 2026)
 
 Removed: The Inaugural Address Corpus (NLTK ships it), The Movies Dataset (no provenance), Doctor Who Villain List (2010), Museum Salary Transparency (2019, no longer updated). Kept on purpose, because students find them fun: The Office dialogue, The Simpsons characters, Superheroes. Fixed: the repeated sentence in the Free Music Archive note, the duplicate GeoJSON.io under Tools, the stray `**` in the MALLET note.
+
+## Tools (proposal of 2 December 2026, applied 3 December 2026)
+
+Eight research agents checked the 55 entries of `tools.md` and looked for what is missing, one per area, plus one for what Princeton provides. I fetched every URL again afterwards (all answer; FromThePage and the princeton.edu pages sit behind a Cloudflare bot check and were confirmed in the browser). The result was a complete draft of the page (`notes/tools-proposal.md`, deleted after it was applied): 13 groups, 108 entries (trimmed from 122 to 96 the same day, then 12 restored on Wouter's annotations, see below). Applied to `src/content/resources/tools.md` on 3 December 2026; the open maybes and the trimmed entries are listed below with their URLs.
+
+### Groups
+
+Old: Text Analysis · Content Management Systems · Text Digitization · Data Visualization · Mapping and Spatial Analysis · Image Analysis · Bibliographic Tools (7).
+
+Proposed, in the order of a project: Digitizing and Collecting Sources (11) · Cleaning and Structuring Data (5) · Encoding and Annotation (6) · Text Analysis (12) · Networks (6) · Mapping and Spatial Analysis (12) · Images, Sound and Video (12) · Charts and Timelines (6) · Machine Learning and Language Models (5) · Publishing and Exhibits (10) · Managing and Citing Research (4) · Working Environment (9) · Software and support at Princeton University 🐯 (10).
+
+Why: the course teaches OpenRefine, jsLDA, Flourish, Colab, Markdown and GitHub, none of which were on the page; Networks has its own week; "Content Management Systems" held static site generators, which are not CMSs; "Bibliographic Tools" held Tropy, which is not; web archiving, annotation, sound and video, and the LLM session had no home. The Princeton group mirrors the one on the Datasets page.
+
+### What happens to the 55 current entries
+
+| Entry | Proposal |
+| --- | --- |
+| Transkribus | New URL https://www.transkribus.org/ (readcoop.eu is the co-op). Free plan: 50 credits a month, no student tier. |
+| Kraken, CERberus | Kept. |
+| daiR | Dropped to maybe: needs R and a Google Cloud billing account. |
+| Voyant, AntConc, MALLET, NLTK, spaCy, Gensim | Kept; notes sharpened (Voyant links Spyral; Gensim says it includes Word2Vec). jsLDA becomes its own entry (it was taught). |
+| Google Books Ngram Viewer | New URL https://books.google.com/ngrams/ |
+| Stylo | New URL (CRAN page); the old one was the research group's homepage. |
+| Stanford CoreNLP | Replaced by Stanza, Stanford's own Python successor. |
+| TextBlob | Dropped to maybe: a thin wrapper over NLTK. |
+| Word2Vec | Dropped: the 2013 Google Code archive; Gensim is what students would use. |
+| TAPoR | Move to the Tutorials page: it is a directory of tools, not a tool (new URL https://tapor.ca/home). |
+| WordNet | Move to the Datasets page, Princeton group: a lexical database, not a tool. |
+| Omeka | Kept, note now tells Classic, S (Mapping module) and omeka.net apart. |
+| WordPress | New URL https://wordpress.org/ (the software, not the hosting company). |
+| Drupal | Dropped: no intro student builds in it; the site now only serves a JavaScript challenge. |
+| Jekyll, Hugo | Kept; Astro and GitHub Pages join them. |
+| AVAnnotate | Moved to Encoding and Annotation. |
+| LEAF | Replaced by LEAF-Writer, the browser-based TEI editor students would actually open (LEAF linked from the note). |
+| Tableau Public, Datawrapper, RAWGraphs, TimelineJS | Kept (RAWGraphs typo fixed). ClioVis trimmed: terms unclear, TimelineJS covers it. |
+| Gephi, Network Navigator, NetworkX | Moved to Networks. Kumu trimmed: free only for public projects, Flourish does the same. |
+| Palladio | https URL; note says it is no longer developed (last commit 2020) but works. |
+| Cytoscape | Dropped to maybe: built for biology, overlaps with Gephi. |
+| WTFcsv | Becomes DataBasic (WTFcsv, WordCounter, SameDiff, ConnectTheDots) under Cleaning. |
+| Tiki-Toki | Dropped: free tier is one timeline of 200 events, no embedding. |
+| QGIS, StoryMap JS, GeoPandas, GeoJSON.io, OpenStreetMap | Kept; notes added where there was none. Mapshaper (technical) and HistoGIS (narrow, and data rather than a tool) trimmed; Leaflet trimmed, then kept at Wouter's request. |
+| ArcGIS | Becomes ArcGIS StoryMaps https://storymaps.arcgis.com/, the part students use. |
+| Mapbox | Dropped: developer platform with billing; uMap, Kepler.gl and My Maps cover the use. |
+| Recogito | Moved to Encoding and Annotation (old URL still the free one; Recogito Studio is self-hosted or paid). |
+| Neatline | Dropped: Omeka Classic only, last release 2021; Omeka S Mapping named in the Omeka note. |
+| ImageJ | Replaced by Fiji, which is ImageJ with the plugins bundled. |
+| Collection Space Navigator, Zotero, Tropy | Kept. |
+| Mendeley, EndNote | Dropped: commercial, and Princeton gives Zotero unlimited storage. |
+
+### Trimmed on request (2 December 2026)
+
+Cut from the draft (URLs in the list below, so they can come back): Tesseract, Zooniverse, oTranscribe, 4CAT (now a link in the Zeeschuimer note), Datasette, Lexos, #LancsBox X, Stanza, Kumu, igraph, Google My Maps, Mapshaper, HistoGIS, Leaflet, World Historical Gazetteer, VIKUS Viewer, PySceneDetect, ClioVis, Vega-Altair, LM Studio, Wax, Hugo, Thonny, Zettlr, Adroit and MyAdroit, Using Zotero at Princeton (now a link in the Zotero note). The rule: one tool per job, point-and-click before code, one Python library per area, nothing that needs a server or a terminal when a browser tool does the same.
+
+Wouter's annotations in the draft (same day, applied): added back or in: OCRmyPDF, Orange (note explains the drag-and-drop canvas and whom it is for), Pleiades, PixPlot, Manifold, Zettlr, HackMD, and Teachable Machine (his "keep, no??"; placed first in the Machine Learning group as the five-minute demonstration of what a classifier is). Folded into notes: noScribe (in Buzz), the Zotero guide (in Zotero). Rejected for good: OCR4all, daiR, csvkit, DuckDB, Cytoscape, Mapshaper. His other "keep, no??" questions I had answered no: Leaflet (JavaScript, which the course does not teach; uMap and Kepler.gl make the web maps, GeoPandas is the code route), PySceneDetect (command line; the Distant Viewing Toolkit covers film), VGG Image Annotator (region labelling for machine-learning training sets, not a job in this course), Praat (phonetics; Sonic Visualiser covers audio). He kept all four anyway (same day): the page may list tools worth knowing even when the class does not reach them. The 24 maybes he did not mark stay open, listed below.
+
+If it should be shorter still, the next cut is the code libraries (pandas, BERTopic, NLTK, spaCy, BookNLP, Gensim, NetworkX, GeoPandas, Matplotlib, Sentence Transformers, scikit-learn, Git): 12 entries, which would leave 96.
+
+### Open maybes (24) and trimmed entries, by group
+
+Carried over from the draft when it was applied on 3 December 2026, with the URLs, so that any of them can go on the page with a copy of the line.
+
+- **Digitizing and Collecting Sources.** Trimmed: Tesseract https://tesseract-ocr.github.io/; Zooniverse https://www.zooniverse.org/; oTranscribe https://otranscribe.com/; 4CAT https://4cat.nl/.
+- **Cleaning and Structuring Data.** Trimmed: Datasette https://datasette.io/.
+- **Encoding and Annotation.** Maybe: TEI Publisher https://tei-publisher.org/ (builds digital editions from TEI files; 11.0.2, November 2026); Oxygen XML Editor https://www.oxygenxml.com/ (the editor most TEI projects use; commercial, academic licences); INCEpTION https://eclipse-inception.github.io/ (corpus annotation with machine-learning suggestions; needs a server).
+- **Text Analysis.** Maybe: Topic Modeling Tool https://github.com/senderle/topic-modeling-tool (point-and-click MALLET; last commit 2021); quanteda https://quanteda.io/ (R package for quantitative text analysis); Distant Reader https://distantreader.org/ (study carrels from collections of texts; one-person project); HTRC Analytics http://analytics.hathitrust.org/ (redirects to a staging host at the moment); TextBlob https://textblob.readthedocs.io/en/dev/ (currently listed; thin wrapper over NLTK). Trimmed: Lexos http://lexos.wheatoncollege.edu/upload; #LancsBox X https://lancsbox.lancs.ac.uk/; Stanza https://stanfordnlp.github.io/stanza/.
+- **Networks.** Trimmed: Kumu https://kumu.io/; igraph https://igraph.org/.
+- **Mapping and Spatial Analysis.** Maybe: Felt https://felt.com/ (browser GIS, free classroom plan; commercial and now sold as "AI-native"); Overpass Turbo https://overpass-turbo.eu/ (query OpenStreetMap for features and export them; needs query syntax); MapLibre https://maplibre.org/ (open-source vector-map library, the alternative to Mapbox). Trimmed: Google My Maps https://www.google.com/maps/about/mymaps/; World Historical Gazetteer https://whgazetteer.org/; HistoGIS https://histogis.acdh.oeaw.ac.at/.
+- **Images, Sound and Video.** Maybe: Have I Been Trained? https://haveibeentrained.com/ (are your images in AI training sets; "under maintenance" today). Trimmed: VIKUS Viewer https://vikusviewer.fh-potsdam.de/.
+- **Charts and Timelines.** Maybe: Plotly https://plotly.com/python/ (interactive charts from Python); ggplot2 https://ggplot2.tidyverse.org/ (the R charting package); Histropedia https://histropedia.com/ (timelines built from Wikidata); Observable Plot https://github.com/observablehq/plot and D3 https://d3js.org/ (JavaScript; steep). Trimmed: ClioVis https://cliovis.com/; Vega-Altair https://altair-viz.github.io/.
+- **Machine Learning and Language Models.** Trimmed: LM Studio https://lmstudio.ai/.
+- **Publishing and Exhibits.** Maybe: Ed. https://minicomp.github.io/ed/ (Jekyll theme for minimal editions; last commit 2023); Eleventy https://www.11ty.dev/ and Quarto https://quarto.org/ (more static site generators). Trimmed: Wax https://minicomp.github.io/wax/; Hugo https://gohugo.io/.
+- **Managing and Citing Research.** Maybe: Better BibTeX https://retorque.re/zotero-better-bibtex/ (Zotero plugin for citing from Markdown and LaTeX); ResearchRabbit https://www.researchrabbit.ai/ (related literature by following citations; freemium); OpenAlex https://openalex.org/ (open catalogue of scholarly works; a dataset more than a tool).
+- **Working Environment.** Maybe: Quarto https://quarto.org/ (notebooks and Markdown to web pages, PDFs or slides); Posit Cloud https://posit.cloud/ (RStudio in the browser; limited free tier). Trimmed: Thonny https://thonny.org/.
+- **Software and support at Princeton University 🐯.** Maybe: CDH Transcribe Lab https://cdh.princeton.edu/projects/transcribe-lab/ (CDH's open infrastructure for handwritten text recognition). Trimmed: Adroit and MyAdroit https://researchcomputing.princeton.edu/systems/adroit.
+
+### Flags for you
+
+- **Transkribus has been offline since 1 December 2026** ("security incident", per readcoop.eu and status.transkribus.org). Worth watching before the HTR weeks; eScriptorium and PERO OCR are the free fallbacks.
+- **Constellate (JSTOR) was sunset on 1 July 2025.** Not on the page, and not in the Fall 2024 modules either.
+- **Princeton AI tools:** students currently get only Microsoft 365 Copilot Chat; ChatGPT, Gemini, Claude, GitHub Copilot and the AI Sandbox are faculty and staff only (OIT page, 2 December 2026). Relevant for an LLM session; Ollama and LM Studio run open models locally.
+- **Lexos** answers only on http, not https.
+- **HTRC Analytics** redirects to a staging host (analytics.stage.htrc.indiana.edu); left as maybe.
+- **Spotify's audio-features API** has been closed to new apps since November 2024 (checked because of the Music group; it is not listed anywhere).
+- The Princeton pages block link checkers (Cloudflare 403); recheck them by hand once per term. Several deeper OIT and library links already 404, so the draft links overview pages only.
+- CERberus has no LICENSE file.
+
+### Also, on other pages (applied 3 December 2026)
+
+- Datasets, Princeton group: WordNet (https://wordnet.princeton.edu/) added after the Prosody Archive.
+- Tutorials: TAPoR (https://tapor.ca/home, directory of text tools) added after The Programming Historian, and Text Mining with R (https://www.tidytextmining.com/, free book on tidytext) after the NLTK book.
+
+### Checked and left out
+
+Breve (dead), RegExr (offline), Conifer (discontinued June 2026), Charticulator (archived 2024), Onodo (closed 2024), ImagePlot (404), Juxta Commons (domain lost), Peripleo (archived 2021), Humap (no response), Nomic Atlas (company pivoted), Videogrep, HiPSTAS, Soundcite, brat, CollateX, Versioning Machine (all stale), PubPub (journals), Sketch Engine, Paperpile, Obsidian, Typora, Overleaf (commercial or off-topic), olmOCR, Mistral OCR, MacWhisper, Docling, Marker (programmer or paid), Beautiful Soup and Scrapy (belong in the Python week), vendor AI consoles (accounts, billing, churn), Excel and Google Sheets (nothing to say).

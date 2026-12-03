@@ -306,6 +306,9 @@ groups:
   - name: Princeton Prosody Archive
     url: "https://prosody.princeton.edu/"
     note: A collection of digitized texts for the study of prosody.
+  - name: WordNet
+    url: "https://wordnet.princeton.edu/"
+    note: "Princeton's lexical database of English: nouns, verbs, adjectives and adverbs grouped into sets of synonyms and linked by meaning. NLTK ships a copy."
   - name: "Derrida's Library Annotations"
     url: "https://datacommons.princeton.edu/discovery/catalog/doi-10-34770-2ezk-1104"
     note: "An intimate look into the margins of Jacques Derrida's personal library, where the philosopher's handwritten notes offer a unique perspective on his thoughts and work."

@@ -7,6 +7,9 @@ groups:
   - name: The Programming Historian
     url: "https://programminghistorian.org/"
     note: Open-access tutorials that teach digital humanities skills.
+  - name: TAPoR
+    url: "https://tapor.ca/home"
+    note: "A directory of text-analysis tools, with descriptions, reviews and recipes that say which tool fits which research question."
   - name: FlowingData
     url: "https://flowingdata.com/category/tutorials/"
     note: A blog that explores how statisticians, designers, data scientists, and others use analysis, visualization, and exploration to understand data and ourselves. Their tutorials are a great resource for learning how to visualize data.
@@ -28,6 +31,9 @@ groups:
   - name: Natural Language Processing with Python
     url: "https://www.nltk.org/book/"
     note: A book that introduces the field of natural language processing using the Python programming language and the Natural Language Toolkit (NLTK).
+  - name: Text Mining with R
+    url: "https://www.tidytextmining.com/"
+    note: "Silge and Robinson's free book on text analysis in R with the tidytext package: word frequencies, sentiment, tf-idf, topic models."
   - name: "#dariahTeach"
     url: "https://teach.dariah.eu/"
     note: Platform for Open Educational Resources (OER) for Digital Arts and Humanities educators and students. It is a place for people to publish their teaching material and for others to use it in their own teaching.
