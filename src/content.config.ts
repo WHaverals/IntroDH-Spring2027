@@ -61,7 +61,15 @@ const resources = defineCollection({
     title: z.string(),
     order: z.number().default(0),
     description: z.string().optional(),
-    groups: z.array(z.object({ title: z.string().optional(), items: z.array(resource).min(1) })).min(1),
+    groups: z
+      .array(
+        z.object({
+          title: z.string().optional(),
+          short: z.string().optional(), // short label for the groups line and the index, when the title is long
+          items: z.array(resource).min(1),
+        }),
+      )
+      .min(1),
   }),
 });
 

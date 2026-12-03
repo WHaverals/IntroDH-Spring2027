@@ -1,9 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 
-import { url } from '@/lib/url';
+import { fragment, url } from '@/lib/url';
 
-// The sections of the Resources page: one row each, with a muted preview of its groups.
+// The sections of the Resources page: one row each, with its groups as muted links.
 const sections = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
 ---
 
@@ -11,7 +11,7 @@ const sections = (await getCollection('resources')).sort((a, b) => a.data.order 
   {
     sections.map((section) => {
       const count = section.data.groups.reduce((n, g) => n + g.items.length, 0);
-      const titles = section.data.groups.map((g) => g.title).filter(Boolean);
+      const titled = section.data.groups.filter((g) => g.title);
       return (
         <>
           <dt>
@@ -19,7 +19,17 @@ const sections = (await getCollection('resources')).sort((a, b) => a.data.order 
           </dt>
           <dd class="muted">
             {count} {section.data.title.toLowerCase()}
-            {titles.length > 0 && `: ${titles.join(' · ')}`}
+            {titled.length > 0 && (
+              <>
+                :{' '}
+                {titled.map((g, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={url(`/resources/${section.id}/#${fragment(g.title!)}`)}>{g.short ?? g.title}</a>
+                  </>
+                ))}
+              </>
+            )}
           </dd>
         </>
       );
@@ -31,5 +41,17 @@ const sections = (await getCollection('resources')).sort((a, b) => a.data.order 
   .index {
     margin-block-start: 1.5em;
     row-gap: 0.75em;
+  }
+
+  dd a {
+    color: var(--theme-sub-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--theme-text);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
   }
 </style>

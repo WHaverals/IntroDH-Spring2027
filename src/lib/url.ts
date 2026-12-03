@@ -9,3 +9,11 @@ export function isCurrent(pathname: string, href: string): boolean {
   const target = url(href);
   return target === url('/') ? pathname === target : pathname.startsWith(target);
 }
+
+// Fragment id for a heading: "Mapping and Spatial Analysis" → "mapping-and-spatial-analysis".
+export function fragment(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}

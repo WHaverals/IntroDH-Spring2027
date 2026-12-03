@@ -55,11 +55,14 @@ title: Tools
 order: 2
 groups:
   - title: Text Analysis        # optional; a group without a title is a plain list
+    short: Text                 # optional; stands in for the title in the groups line and on /resources/
     items:
       - name: Voyant Tools
         url: https://voyant-tools.org/
-        note: 'Web-based text analysis environment.'   # inline Markdown, optional
+        note: 'Web-based text analysis environment.'   # inline Markdown, optional; shown beside the name
 ```
+
+Each item is a row: the name links to the source, the note beside it says what it is. A page with two or more titled groups gets a "Groups:" line under its title that jumps to each group.
 
 ## Pictures
 

@@ -4,6 +4,7 @@ order: 2
 description: Tools for digitizing, cleaning, encoding, analyzing, mapping, visualizing and publishing, and what Princeton gives you to do it with.
 groups:
 - title: Digitizing and Collecting Sources
+  short: Digitizing
   items:
   - name: Transkribus
     url: "https://www.transkribus.org/"
@@ -13,7 +14,7 @@ groups:
     note: "Open-source web application for segmenting, transcribing and training handwriting recognition models; built on Kraken, and the free alternative to Transkribus."
   - name: Kraken
     url: "https://kraken.re/main/index.html"
-    note: "Open-source OCR and HTR engine that specializes in non-Latin alphabets, including right-to-left and top-to-bottom scripts; Python-based, run from the command line or through eScriptorium."
+    note: "Open-source OCR and HTR engine that specializes in non-Latin alphabets, including right-to-left and vertical scripts; command line, or through eScriptorium."
   - name: PERO OCR
     url: "https://pero-ocr.fit.vutbr.cz/"
     note: "Free web application from Brno University of Technology for OCR and handwriting recognition of historical documents."
@@ -22,13 +23,13 @@ groups:
     note: "Adds a searchable text layer to scanned PDFs with Tesseract, the standard open-source OCR engine; command line only."
   - name: CERberus
     url: "https://github.com/WHaverals/CERberus"
-    note: "Great tool for string comparison and error detection in HTR'd or OCR'd text. The tool provides an implementation of Character Error Rate calculation between a reference string and a hypothesis string, with various customization options."
+    note: "Great tool for checking HTR'd or OCR'd text: it computes the Character Error Rate between a reference and a hypothesis string, with various options for what to count."
   - name: FromThePage
     url: "https://fromthepage.com/"
     note: "Platform for the collaborative transcription and indexing of manuscripts, letters and diaries, used by many libraries and archives."
   - name: Buzz
     url: "https://buzzcaptions.com/"
-    note: "Desktop application that transcribes and translates audio and video offline with OpenAI's Whisper models, so your recordings never leave your computer; [noScribe](https://github.com/kaixxx/noScribe) does the same for interviews, with speaker identification."
+    note: "Transcribes and translates audio and video offline with Whisper models, so recordings never leave your computer; [noScribe](https://github.com/kaixxx/noScribe) does the same for interviews, with speaker identification."
   - name: "Wayback Machine: Save Page Now"
     url: "https://web.archive.org/save"
     note: "Captures a web page on request and gives it a permanent, citable Wayback Machine address."
@@ -37,8 +38,9 @@ groups:
     note: "Browser extension from Webrecorder that records the pages you browse, scrolling and clicking included, into a web archive file that [ReplayWeb.page](https://replayweb.page/) opens offline."
   - name: Zeeschuimer
     url: "https://github.com/digitalmethodsinitiative/zeeschuimer"
-    note: "Firefox extension from the Digital Methods Initiative (Amsterdam) that collects the social-media posts you scroll past (TikTok, Instagram, X, LinkedIn and others) for research; its companion [4CAT](https://4cat.nl/) analyzes them without code, on a server run by your institution."
+    note: "Firefox extension from the Digital Methods Initiative that collects the TikTok, Instagram, X and LinkedIn posts you scroll past, for research; [4CAT](https://4cat.nl/) analyzes them without code."
 - title: Cleaning and Structuring Data
+  short: Cleaning
   items:
   - name: OpenRefine
     url: "https://openrefine.org/"
@@ -56,6 +58,7 @@ groups:
     url: "https://pandas.pydata.org/"
     note: "Python library for loading, cleaning, reshaping and summarizing tables."
 - title: Encoding and Annotation
+  short: Encoding
   items:
   - name: Hypothesis
     url: "https://web.hypothes.is/"
@@ -76,6 +79,7 @@ groups:
     url: "https://leaf-writer.leaf-vre.org/"
     note: "Browser-based editor for TEI and other XML from the [LEAF](https://www.leaf-vre.org/) virtual research environment; nothing to install."
 - title: Text Analysis
+  short: Text
   items:
   - name: Voyant Tools
     url: "https://voyant-tools.org/"
@@ -91,7 +95,7 @@ groups:
     note: "Topic modeling in the browser: upload a corpus and watch the topics form; great for experimenting."
   - name: Orange
     url: "https://orangedatamining.com/"
-    note: "Drag-and-drop data mining: you connect widgets for loading, cleaning, modeling and charting on a canvas, without writing code; the Text Mining add-on does preprocessing, topic models and embeddings. For those who want the analysis without the programming."
+    note: "Data mining by connecting widgets on a canvas, no code, with a Text Mining add-on for preprocessing, topic models and embeddings. For those who want the analysis without the programming."
   - name: MALLET
     url: "https://mimno.github.io/Mallet/"
     note: "Java-based package for topic modeling, document classification and other machine learning on text; the engine behind many DH topic models."
@@ -114,6 +118,7 @@ groups:
     url: "https://radimrehurek.com/gensim/"
     note: "Python library for topic modeling, document similarity and word embeddings (it includes Word2Vec)."
 - title: Networks
+  short: Networks
   items:
   - name: Gephi
     url: "https://gephi.org/"
@@ -134,6 +139,7 @@ groups:
     url: "https://networkx.org/"
     note: "Python library for creating, analyzing and drawing networks."
 - title: Mapping and Spatial Analysis
+  short: Mapping
   items:
   - name: uMap
     url: "https://umap.openstreetmap.fr/en/"
@@ -172,13 +178,14 @@ groups:
     url: "https://leafletjs.com/"
     note: "The JavaScript library behind most interactive web maps, uMap included; for those who want to write the map themselves."
 - title: Images, Sound and Video
+  short: Images and sound
   items:
   - name: Fiji
     url: "https://fiji.sc/"
     note: "ImageJ with its plugins bundled: the scientific image-processing program, for measuring and comparing scans."
   - name: Collection Space Navigator
     url: "https://collection-space-navigator.github.io/"
-    note: "A browser-based visualization tool to explore, research, and curate large collections of visual digital artifacts that are associated with multidimensional data, such as vector embeddings or tables of metadata."
+    note: "Browser tool to explore and curate large image collections, laid out by their metadata or vector embeddings."
   - name: PixPlot
     url: "https://github.com/pleonard212/pix-plot"
     note: "Yale DHLab tool that arranges thousands of images in a browser view by visual similarity; on maintenance only, and the install takes patience."
@@ -210,6 +217,7 @@ groups:
     url: "https://www.scenedetect.com/"
     note: "Python tool and command-line program that finds the cuts in a video and splits it into shots, the first step of a film analysis."
 - title: Charts and Timelines
+  short: Charts
   items:
   - name: Flourish
     url: "https://flourish.studio/"
@@ -230,6 +238,7 @@ groups:
     url: "https://matplotlib.org/"
     note: "The standard Python library for static charts and figures."
 - title: Machine Learning and Language Models
+  short: Machine learning
   items:
   - name: Teachable Machine
     url: "https://teachablemachine.withgoogle.com/"
@@ -247,10 +256,11 @@ groups:
     url: "https://scikit-learn.org/stable/"
     note: "Python library for classification, clustering and other standard machine-learning methods."
 - title: Publishing and Exhibits
+  short: Publishing
   items:
   - name: Omeka
     url: "https://omeka.org/"
-    note: "Free, open-source web publishing for library, museum and archival collections and exhibitions: Omeka Classic for a single exhibit site, Omeka S for linked data and several sites (its Mapping module replaces Neatline), and the hosted [omeka.net](https://www.omeka.net/) with a free plan."
+    note: "Free, open-source publishing for collections and exhibitions: Omeka Classic for a single exhibit site, Omeka S for linked data and several sites, or the hosted [omeka.net](https://www.omeka.net/) with a free plan."
   - name: CollectionBuilder
     url: "https://collectionbuilder.github.io/"
     note: "Templates for digital collection and exhibit websites built from a spreadsheet of metadata, hosted free on GitHub Pages."
@@ -279,6 +289,7 @@ groups:
     url: "https://twinery.org/"
     note: "Open-source tool for writing interactive, non-linear stories that publish as a single web page."
 - title: Managing and Citing Research
+  short: Citing
   items:
   - name: Zotero
     url: "https://www.zotero.org/"
@@ -293,6 +304,7 @@ groups:
     url: "https://creativecommons.org/chooser/"
     note: "Walks you through picking a Creative Commons licence for your own work."
 - title: Working Environment
+  short: Working environment
   items:
   - name: Google Colab
     url: "https://colab.research.google.com/"
@@ -322,6 +334,7 @@ groups:
     url: "https://hackmd.io/"
     note: "Shared online Markdown editor for notes written together in real time."
 - title: Software and support at Princeton University 🐯
+  short: Princeton 🐯
   items:
   - name: Princeton Software Center
     url: "https://oit.princeton.edu/services/software-licenses"
@@ -355,8 +368,4 @@ groups:
     note: "Request a consultation on a digital humanities project."
 ---
 
-This page provides a curated list of tools that can be used for Digital Humanities projects. Whether you're interested in text analysis, data visualization, mapping, or any other area, the following resources can be incredibly useful.
-
 The groups follow the life of a project, from digitizing sources to publishing results. Within each group, point-and-click tools come first and code libraries last; a note says so when a tool needs Python or R. Everything is free, or free for students, unless the note says otherwise.
-
-Remember to explore each tool and dataset to see how they can best fit into your project or research!

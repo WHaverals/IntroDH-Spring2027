@@ -8,6 +8,7 @@ Course website for **Introduction to Digital Humanities** (HUM 346 / ENG 256 / C
 
 - 2026-11-23: scaffolded as a Jekyll site on the Just the Class template from the Fall 2024 edition (`~/gitrepos/IntroDH-Fall2024`, live at whaverals.github.io/IntroDH-Fall2024), content removed.
 - 2026-12-02: rebuilt as an **Astro** site after a redesign research round (report "Keep Jekyll, Shed the Docs Look", then Wouter's choice of the Twoism aesthetic). The Jekyll files, Ruby toolchain and Just the Class template are gone; the content model (weeks, sessions with a type label and collapsible materials, announcements, staff, assignments, policies, resources, licence, citation) is the same, now as front matter and Markdown. Earlier editions for content reference: `~/gitrepos/IntroDH2024` (Spring 2024), `~/gitrepos/IntroDH-Fall2024` (Fall 2024; never copy its `_text/`).
+- 2026-12-03: resources pages rebuilt as name | note rows (notes were behind a ▸ drawer per item), with a "Groups:" jump line under the title, optional `short` group labels, and group links on `/resources/`. Tools redrafted (13 groups, 108 entries). Datasets regrouped into 12 groups: the 37-entry "Historical Texts and Documents" split into Libraries / Literature / History, "Miscellaneous" split into "Games and Popular Culture" / "People, Places and Records", and the intro's search engines and other people's lists made into two groups at the end.
 
 ## Stack
 

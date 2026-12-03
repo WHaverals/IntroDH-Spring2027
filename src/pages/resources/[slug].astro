@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { inline } from '@/lib/inline';
-import { url } from '@/lib/url';
+import { fragment, url } from '@/lib/url';
 
 export async function getStaticPaths() {
   const sections = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
@@ -18,16 +18,12 @@ interface Props {
 const { entry, sections } = Astro.props;
 const { Content } = await render(entry);
 const hasIntro = entry.body?.trim().length;
-const anchor = (title: string) =>
-  title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+const titled = entry.data.groups.filter((g) => g.title);
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description} image="/og/resources.png">
   <h1>{entry.data.title}</h1>
-  <p class="muted sections no-print">
+  <p class="muted index no-print">
     <a href={url('/resources/')}>Resources</a>:{' '}
     {
       sections.map((s, i) => (
@@ -40,6 +36,19 @@ const anchor = (title: string) =>
       ))
     }
   </p>
+  {
+    titled.length > 1 && (
+      <p class="muted index no-print">
+        Groups:{' '}
+        {titled.map((g, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={`#${fragment(g.title!)}`}>{g.short ?? g.title}</a>
+          </>
+        ))}
+      </p>
+    )
+  }
 
   {
     hasIntro ? (
@@ -51,21 +60,18 @@ const anchor = (title: string) =>
 
   {
     entry.data.groups.map((group) => (
-      <section class="group" id={group.title ? anchor(group.title) : undefined}>
+      <section class="group" id={group.title ? fragment(group.title) : undefined}>
         {group.title && <h2>{group.title}</h2>}
-        <ul class="resources">
+        <dl class="rows resources">
           {group.items.map((item) => (
-            <li class="item">
-              <a href={item.url}>{item.name}</a>
-              {item.note && (
-                <details>
-                  <summary aria-label={`About ${item.name}`}>▸</summary>
-                  <p set:html={inline(item.note)} />
-                </details>
-              )}
-            </li>
+            <>
+              <dt>
+                <a href={item.url}>{item.name}</a>
+              </dt>
+              {item.note ? <dd set:html={inline(item.note)} /> : <dd />}
+            </>
           ))}
-        </ul>
+        </dl>
       </section>
     ))
   }
@@ -76,11 +82,12 @@ const anchor = (title: string) =>
     margin-block-end: 0.75em;
   }
 
-  .sections {
-    margin-block-end: 2em;
+  /* Two index lines under the title: the sections of Resources, and this page's groups */
+  .index {
+    margin-block-end: 0.5em;
   }
 
-  .sections a {
+  .index a {
     color: var(--theme-sub-text);
     text-decoration: none;
 
@@ -94,7 +101,11 @@ const anchor = (title: string) =>
   }
 
   .intro {
-    margin-block-end: 2.5em;
+    margin-block: 1.5em 2.5em;
+  }
+
+  .index + .group {
+    margin-block-start: 2em;
   }
 
   .group + .group {
@@ -105,53 +116,26 @@ const anchor = (title: string) =>
     margin-block-end: 0.75em;
   }
 
-  /* One line per resource, like a session row: the ▸ in the gutter opens the note beneath,
-     the underlined name goes to the source. The link sits outside the details element, so a
-     click on it never toggles and a click on the glyph never navigates. */
+  /* name | note rows, like Twoism's year list: the name links to the source, the note says
+     what it is. A fixed name column keeps every group aligned; long names wrap inside it. */
   .resources {
-    padding: 0;
-    list-style: none;
-    hyphens: manual;
+    grid-template-columns: 22ch 1fr;
+    row-gap: 0.75em;
   }
 
-  .item {
-    position: relative;
-    padding-inline-start: 3ch;
-    margin-block: 0.25em;
+  .resources > dt {
+    overflow-wrap: break-word;
   }
 
-  summary {
-    position: absolute;
-    inset-inline-start: 0;
-    top: 0;
-    width: 3ch; /* the whole gutter, ≥ 24 px, is the target */
-    color: var(--theme-sub-text);
-    cursor: pointer;
-    list-style: none;
-    transition: transform 0.12s;
-    transform-origin: 0.5ch 50%;
-
-    &::-webkit-details-marker {
-      display: none;
+  @media (width <= 640px) {
+    .resources {
+      grid-template-columns: 1fr;
+      row-gap: 0;
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--theme-text);
-      outline-offset: 2px;
-    }
-  }
-
-  details[open] summary {
-    transform: rotate(90deg);
-  }
-
-  details p {
-    margin: 0.25em 0 1em;
-  }
-
-  @media print {
-    summary {
-      visibility: hidden;
+    .resources > dd {
+      margin-block-end: 0.75em;
+      padding-inline-start: 2ch;
     }
   }
 </style>
