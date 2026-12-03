@@ -4,6 +4,8 @@ Course website for HUM 346 / ENG 256 / CDH 346, Princeton University. An [Astro]
 
 Design after [Twoism](https://github.com/esafev/twoism) by Vlad Esafev (MIT): IBM Plex Mono, sky paper / Klein blue dark mode via `light-dark()`, two-tone Atkinson-dithered pictures, no chrome.
 
+The text column is left-anchored and 44em wide. On screens of 1200px and wider the right margin carries the page's index as a tree (`Weeks/` on the schedule, `Groups/` on the resources pages), and on the schedule an open session shows its materials in a ruled box there, one at a time, instead of inline; a gold "today" line marks the day in the week in progress. Narrower screens and print keep the inline index line and the inline drawers. On the schedule, `j` and `k` move between sessions, Enter opens one, Escape closes it and `?` shows that line. Every page's footer links the Markdown file it is written in (`sourceFor()` in `src/lib/url.ts`). The styles are one block each in `src/styles/global.css` (rail, today line) and `src/components/Session.astro` (box); the logic is the script in `src/pages/schedule.astro`.
+
 ## Run
 
 ```sh

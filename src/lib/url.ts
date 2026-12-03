@@ -17,3 +17,21 @@ export function fragment(title: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
+
+// The file in the repository that a page is written in, for the footer's source link.
+// A path ending in "/" is a folder of files (the weeks, the staff).
+const SOURCES: Record<string, string> = {
+  '/': 'src/content/intro.mdx',
+  '/schedule/': 'src/content/weeks/',
+  '/assignments/': 'src/pages/assignments.mdx',
+  '/policies/': 'src/pages/policies.mdx',
+  '/resources/': 'src/pages/resources/index.mdx',
+  '/staff/': 'src/content/staff/',
+  '/announcements/': 'src/content/announcements/',
+};
+
+export function sourceFor(pathname: string): string | undefined {
+  const path = pathname.startsWith(base) ? pathname.slice(base.length) || '/' : pathname;
+  const resource = path.match(/^\/resources\/([^/]+)\/$/);
+  return resource ? `src/content/resources/${resource[1]}.md` : SOURCES[path];
+}

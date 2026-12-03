@@ -16,10 +16,20 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
       <>{i > 0 && ', '}<span class={`type-${hue}`}>{label}</span></>
     ))}. Open a session for its readings and preparation; readings are due before class.
   </p>
-  <p class="muted weeks-index no-print">
-    Weeks: {weeks.map((w) => (
-      <a href={`#week-${w.data.week}`} aria-current={w.id === current?.id ? 'date' : undefined}>{w.data.week}</a>
+  <p class="muted rail weeks-index no-print">
+    <span class="label">Weeks</span>{' '}
+    {weeks.map((w, i) => (
+      <>
+        {i > 0 && ' '}
+        <a href={`#week-${w.data.week}`} aria-current={w.id === current?.id ? 'date' : undefined}>
+          <span class="n">{w.data.week}</span><span class="t"> · {w.data.title}</span>
+        </a>
+      </>
     ))}
+  </p>
+
+  <p class="muted keys no-print" hidden>
+    Keys: <kbd>j</kbd> next session, <kbd>k</kbd> previous, <kbd>Enter</kbd> open or close, <kbd>Esc</kbd> close, <kbd>?</kbd> this line.
   </p>
 
   {weeks.map((week) => <Week {week} current={week.id === current?.id} />)}
@@ -34,17 +44,16 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 
   const weeks = [...document.querySelectorAll<HTMLElement>('section.week')];
+  const sessionsOf = (el: ParentNode) => [...el.querySelectorAll<HTMLDetailsElement>('details.session[id]')];
   const range = (week: HTMLElement) => {
-    const times = [...week.querySelectorAll<HTMLElement>('details.session[id]')].map((d) => Date.parse(d.id));
+    const times = sessionsOf(week).map((d) => Date.parse(d.id));
     return [Math.min(...times), Math.max(...times)] as const;
   };
-  const current =
-    weeks.find((w) => {
-      const [first, last] = range(w);
-      return today >= first - 2 * DAY && today <= last + 3 * DAY;
-    }) ??
-    weeks.find((w) => range(w)[0] > today) ??
-    weeks.at(-1);
+  const inRange = (week: HTMLElement) => {
+    const [first, last] = range(week);
+    return today >= first - 2 * DAY && today <= last + 3 * DAY;
+  };
+  const current = weeks.find(inRange) ?? weeks.find((w) => range(w)[0] > today) ?? weeks.at(-1);
 
   const built = document.querySelector<HTMLElement>('section.week[aria-current]');
   if (current && current !== built) {
@@ -58,9 +67,64 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     });
   }
 
+  // A "today" line between the sessions of the week in progress (not in recess or before term).
+  if (current && inRange(current)) {
+    const line = document.createElement('p');
+    line.className = 'today';
+    line.innerHTML = '<span>today</span>';
+    const sessions = sessionsOf(current);
+    const next = sessions.find((d) => Date.parse(d.id) >= today);
+    if (next) next.before(line);
+    else sessions.at(-1)?.after(line);
+  }
+
+  // Wide screens show the open session in the right margin, so only one is open at a time:
+  // the next one of the current week by default, the one just opened otherwise. Escape closes it.
+  const wide = matchMedia('(width >= 1200px)');
+  const settle = (keep?: HTMLDetailsElement) => {
+    if (!wide.matches) return;
+    const open = sessionsOf(document).filter((d) => d.open);
+    const keeper = keep ?? open.find((d) => Date.parse(d.id) >= today) ?? open.at(-1);
+    open.forEach((d) => d !== keeper && (d.open = false));
+  };
+  sessionsOf(document).forEach((d) => d.addEventListener('toggle', () => d.open && settle(d)));
+  // Keys: j and k move between sessions, Enter opens or closes the focused one (the browser's
+  // own behaviour on a summary), Escape closes, ? shows the line that says so.
+  const keys = document.querySelector<HTMLElement>('.keys');
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || (e.target as Element | null)?.closest?.('input, textarea, select')) return;
+    if (e.key === 'Escape') {
+      if (wide.matches) sessionsOf(document).forEach((d) => (d.open = false));
+      if (keys) keys.hidden = true;
+    } else if (e.key === '?') {
+      if (keys) keys.hidden = !keys.hidden;
+    } else if (e.key === 'j' || e.key === 'k') {
+      const all = sessionsOf(document);
+      const from = document.activeElement?.closest('details.session');
+      const at = from ? all.indexOf(from as HTMLDetailsElement) : all.findIndex((d) => d.open);
+      const step = e.key === 'j' ? 1 : -1;
+      const to = at < 0 ? (step > 0 ? 0 : all.length - 1) : Math.min(all.length - 1, Math.max(0, at + step));
+      all[to]?.querySelector('summary')?.focus();
+      all[to]?.scrollIntoView({ block: 'center' });
+      e.preventDefault();
+    }
+  });
+  wide.addEventListener('change', () => settle());
+
+  // The panel sits just below the weeks rail, whatever its height.
+  const rail = document.querySelector<HTMLElement>('.weeks-index');
+  const place = () => {
+    if (rail && wide.matches) document.body.style.setProperty('--panel-top', `${Math.round(rail.getBoundingClientRect().bottom) + 24}px`);
+  };
+  place();
+  addEventListener('resize', place);
+
   // A link straight to a session (…/schedule/#2027-02-09) opens it.
   const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target instanceof HTMLDetailsElement) target.open = true;
+  if (target instanceof HTMLDetailsElement) {
+    target.open = true;
+    settle(target);
+  } else settle();
 </script>
 
 <style>
@@ -72,15 +136,12 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     margin-block-end: 1em;
   }
 
-  .weeks-index a {
-    color: var(--theme-sub-text);
-    text-decoration: none;
-    margin-inline-end: 1ch;
+  .keys {
+    margin-block-start: 1em;
+  }
 
-    &:hover,
-    &[aria-current] {
-      color: var(--theme-text);
-      text-decoration: underline;
-    }
+  kbd {
+    font-family: inherit;
+    color: var(--theme-text);
   }
 </style>

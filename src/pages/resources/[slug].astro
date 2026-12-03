@@ -38,11 +38,11 @@ const titled = entry.data.groups.filter((g) => g.title);
   </p>
   {
     titled.length > 1 && (
-      <p class="muted index no-print">
-        Groups:{' '}
+      <p class="muted index rail no-print">
+        <span class="label">Groups</span>{' '}
         {titled.map((g, i) => (
           <>
-            {i > 0 && ' · '}
+            {i > 0 && <span class="sep"> · </span>}
             <a href={`#${fragment(g.title!)}`}>{g.short ?? g.title}</a>
           </>
         ))}
@@ -82,7 +82,8 @@ const titled = entry.data.groups.filter((g) => g.title);
     margin-block-end: 0.75em;
   }
 
-  /* Two index lines under the title: the sections of Resources, and this page's groups */
+  /* Two index lines under the title: the sections of Resources, and this page's groups (a rail
+     in the right margin on wide screens, see global.css) */
   .index {
     margin-block-end: 0.5em;
   }

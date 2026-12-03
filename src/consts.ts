@@ -26,9 +26,11 @@ export const NAV = [
   { label: 'Staff', href: '/staff/' },
 ];
 
+export const REPO = 'https://github.com/WHaverals/IntroDH-Spring2027';
+
 export const LINKS = [
   { label: 'Email', href: `mailto:${COURSE.email}` },
-  { label: 'GitHub', href: 'https://github.com/WHaverals/IntroDH-Spring2027' },
+  { label: 'GitHub', href: REPO },
 ];
 
 export const CITATION = {

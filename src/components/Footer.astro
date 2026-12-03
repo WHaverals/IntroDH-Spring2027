@@ -1,6 +1,10 @@
 ---
-import { LINKS } from '@/consts';
-import { url } from '@/lib/url';
+import { LINKS, REPO } from '@/consts';
+import { sourceFor, url } from '@/lib/url';
+
+// The site practises what the course teaches: every page is Markdown under version control.
+const source = sourceFor(Astro.url.pathname);
+const folder = source?.endsWith('/');
 ---
 
 <footer>
@@ -14,6 +18,14 @@ import { url } from '@/lib/url';
       >CC BY-NC 4.0</a
     >. <a href={url('/#cite')}>Cite this course</a>.
   </p>
+  {
+    source && (
+      <p class="small">
+        {folder ? 'This page is built from the Markdown files in' : 'This page is a Markdown file:'}{' '}
+        <a href={`${REPO}/${folder ? 'tree' : 'blob'}/main/${source}`}>{source}</a>.
+      </p>
+    )
+  }
 </footer>
 
 <style>

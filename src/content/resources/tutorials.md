@@ -17,7 +17,7 @@ groups:
     note: "The European digital humanities infrastructure's catalogue of courses, videos and webinars, from TEI to text recognition; it absorbed the older #dariahTeach courses."
   - name: DHRIFT
     url: "https://dhrift.org/"
-    note: "Self-paced workshops from the CUNY Digital Humanities Research Institute, with code that runs in the browser: command line, Git, Python, pandas, text analysis, mapping, data literacy."
+    note: "Self-paced workshops from the CUNY Digital Humanities Research Institute, with code that runs in the browser: command line, Git, Python, text analysis, mapping."
   - name: TAPoR
     url: "https://tapor.ca/home"
     note: "A directory of text-analysis tools, with descriptions, reviews and recipes that say which tool fits which research question."
@@ -29,7 +29,7 @@ groups:
     note: "Google's own starter notebook: cells, running code, Markdown text, loading and plotting data. Needs a Google account."
   - name: Introduction to Cultural Analytics & Python
     url: "https://melaniewalsh.github.io/Intro-Cultural-Analytics/"
-    note: "Melanie Walsh's open textbook teaches Python from zero through humanities examples, with chapters on text analysis, networks, maps and, since 2026, language models; every chapter runs in the browser."
+    note: "Melanie Walsh's open textbook teaches Python from zero through humanities examples: text analysis, networks, maps and language models, every chapter runnable in the browser."
   - name: Think Python
     url: "https://allendowney.github.io/ThinkPython/"
     note: "Allen Downey's careful introduction to programming, third edition (2023); every chapter is a notebook with a \"run on Colab\" link."
@@ -44,7 +44,7 @@ groups:
     note: "William Mattingly's free textbook with matching YouTube videos: Python basics, pandas, spaCy, topic modeling and networks, all with humanities examples."
   - name: Humanities Data Analysis
     url: "https://www.humanitiesdataanalysis.org/"
-    note: "In depth: Karsdorp, Kestemont and Riddell's open-access book (Princeton University Press, 2021) teaches data analysis in Python through humanities case studies, from parsing texts to stylometry and topic models. The natural next step after the course."
+    note: "In depth: Karsdorp, Kestemont and Riddell's open-access book (Princeton University Press, 2021) on data analysis in Python through humanities case studies, up to stylometry and topic models."
   - name: Python for Data Analysis
     url: "https://wesmckinney.com/book/"
     note: "In depth: the full pandas book by the library's creator, third edition, free online; written for pandas 2, but the explanations hold."
@@ -104,15 +104,15 @@ groups:
     note: "A Programming Historian lesson that walks through preparing texts, loading a corpus, reading frequencies and distinctive words, and exporting results; in English since 2025."
   - name: "Introduction to Text Analysis: A Coursebook"
     url: "https://walshbr.com/textanalysiscoursebook/"
-    note: "Walsh and Horowitz's short, no-code introduction to the ideas of text analysis, close and distant reading, cleaning, topic modeling, sentiment, with Voyant exercises; from 2018 and still sound."
+    note: "Walsh and Horowitz's short, no-code introduction to the ideas of text analysis, from distant reading to topic modeling, with Voyant exercises; 2018, still sound."
   - name: Topic Modeling Made Just Simple Enough
     url: "https://tedunderwood.com/2012/04/07/topic-modeling-made-just-simple-enough/"
-    note: "Ted Underwood's plain-language explanation of how a topic model assigns words to topics, and how literary scholars should read the results; from 2012 and still the clearest short account."
+    note: "Ted Underwood's plain-language explanation of how a topic model assigns words to topics and how to read the results; from 2012 and still the clearest short account."
   - name: Introduction to Stylometry with Python
     url: "https://programminghistorian.org/en/lessons/introduction-to-stylometry-with-python"
     note: "A Programming Historian lesson on the Federalist Papers that explains three authorship methods step by step, including Burrows's Delta, the method behind Stylo. Python."
   - name: Stylo how-to
-    url: "https://github.com/computationalstylistics/stylo_howto"
+    url: "https://github.com/computationalstylistics/stylo_howto/blob/master/stylo_howto.pdf"
     note: "The Computational Stylistics Group's step-by-step guide to the Stylo interface (PDF, 2018), still accurate; their [site](https://computationalstylistics.github.io/) links introductory videos."
   - name: Understanding and Creating Word Embeddings
     url: "https://programminghistorian.org/en/lessons/understanding-creating-word-embeddings"
@@ -131,13 +131,13 @@ groups:
   items:
   - name: "3Blue1Brown: Neural Networks"
     url: "https://www.3blue1brown.com/topics/neural-networks"
-    note: "Animated video lessons on what a neural network is, how it learns, and how transformers and language models work; start with \"Large Language Models explained briefly\", eight minutes."
+    note: "Animated video lessons on what a neural network is, how it learns, and how transformers and language models work; start with the eight-minute explainer on LLMs."
   - name: Transformer Explainer
     url: "https://poloclub.github.io/transformer-explainer/"
     note: "A page that runs a small GPT-2 in your browser: type a sentence and watch tokens, attention and next-word probabilities."
   - name: Deep Dive into LLMs like ChatGPT
     url: "https://www.youtube.com/watch?v=7xTGNNLPyMI"
-    note: "Andrej Karpathy's three-and-a-half-hour lecture for a general audience on everything behind a chatbot: training data, tokens, post-training, hallucinations, reasoning (2025). His [How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw) is the practical companion."
+    note: "Andrej Karpathy's long lecture for a general audience on everything behind a chatbot, from training data to hallucinations (2025). [How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw) is the practical companion."
   - name: A Visual Introduction to Machine Learning
     url: "https://r2d3.us/visual-intro-to-machine-learning-part-1/"
     note: "A scrolling, animated explanation of what a model learns from data, using houses in New York and San Francisco; ten minutes, and [part two](https://r2d3.us/visual-intro-to-machine-learning-part-2/) covers overfitting."
@@ -146,7 +146,7 @@ groups:
     note: "Google's structured course on the basics, redesigned in 2024 with a module on large language models; the explanations work without code, the exercises are Colab notebooks."
   - name: AI for Humanists
     url: "https://aiforhumanists.com/"
-    note: "Guides on which model to choose and what language models are good for in humanities research, a glossary, and Colab tutorials on prompting, local models and embeddings; the same tutorials are [chapter 8 of Walsh's textbook](https://melaniewalsh.github.io/Intro-Cultural-Analytics/08-LLMs-and-AI/00-LLMs-and-AI.html). Python."
+    note: "Guides on what language models are good for in humanities research, a glossary, and Colab tutorials on prompting, local models and embeddings, also in [Walsh's chapter 8](https://melaniewalsh.github.io/Intro-Cultural-Analytics/08-LLMs-and-AI/00-LLMs-and-AI.html). Python."
   - name: Student Guide to Critical AI Literacies
     url: "https://criticalai.org/2026/01/29/student-guide-to-critical-ai-literacies/"
     note: "A short guide from the Critical AI initiative at Rutgers on approaching generative AI as a researcher rather than a user; revised for fall 2026."
@@ -218,13 +218,13 @@ groups:
     note: "Scott Weingart's plain-language essay on nodes, edges and network measures, and on when networks are the wrong model for humanities data; from 2011 and still the best primer."
   - name: Gephi introduction
     url: "https://www.martingrandjean.ch/gephi-introduction/"
-    note: "Martin Grandjean's screenshot-by-screenshot Gephi walkthrough with two humanities datasets: import, layout, centrality, communities; from 2015, with a 2022 video, and still valid."
+    note: "Martin Grandjean's screenshot-by-screenshot Gephi walkthrough with two humanities datasets: import, layout, centrality, communities; from 2015 and still valid."
   - name: Gephi Quick Start
     url: "https://gephi.org/quickstart/"
     note: "Gephi's own install-and-first-graph guide, covering the desktop program and Gephi Lite in the browser."
   - name: Exploring and Analyzing Network Data with Python
     url: "https://programminghistorian.org/en/lessons/exploring-and-analyzing-network-data-with-python"
-    note: "In depth: a Programming Historian lesson that computes density, degree, betweenness and communities on a Quaker correspondence network with NetworkX; the concept sections read well without the code. Python."
+    note: "In depth: a Programming Historian lesson that computes density, centrality and communities on a Quaker correspondence network; the concept sections read well without the code. Python."
 - title: Encoding, Transcribing and Publishing
   short: Encoding and publishing
   items:
@@ -236,7 +236,7 @@ groups:
     note: "Eight tutorial modules on TEI, from the header to poetry, drama and primary sources, each with examples, quizzes and exercises; last revised 2020 and still correct."
   - name: "Transkribus: Getting started"
     url: "https://help.transkribus.org/getting-started"
-    note: "The official beginner's guide to the current Transkribus web app: collections, uploading, manual transcription, then text recognition and model training. The free plan gives about fifty pages a month."
+    note: "The official beginner's guide to the Transkribus web app, from uploading and transcribing to text recognition and model training. The free plan gives about fifty pages a month."
   - name: Automatic Text Recognition Made Easy
     url: "https://campus.dariah.eu/resources/hosted/automatic-text-recognition-atr-video-1-getting-started"
     note: "A DARIAH-Campus course (2024), text and short videos, on the whole OCR and handwriting-recognition workflow, shown in eScriptorium but written to carry over to Transkribus."
@@ -245,7 +245,7 @@ groups:
     note: "GitHub's own short guide to publishing a website from a repository, entirely in the browser. Needs a GitHub account."
   - name: Building a Digital Exhibition with CollectionBuilder
     url: "https://programminghistorian.org/en/lessons/digital-exhibition-collectionbuilder"
-    note: "A Programming Historian lesson, in English since 2026, that builds an online exhibit from a CSV of metadata, items on the Internet Archive and GitHub Pages; Markdown and a GitHub account, no code."
+    note: "A Programming Historian lesson that builds an online exhibit from a CSV of metadata, items on the Internet Archive and GitHub Pages; Markdown and a GitHub account, no code."
   - name: "Women Writers Project: TEI primers"
     url: "https://wwp.northeastern.edu/outreach/resources/tutorial_main.html"
     note: "In depth: self-guided primers from XML basics to advanced TEI, with a parallel track for manuscripts."
@@ -290,7 +290,7 @@ groups:
     note: "D'Ignazio and Klein's open-access book (MIT Press, 2020) on who collects, classifies and visualizes data, and for whom; the standard way into data ethics for humanists."
   - name: Calling Bullshit
     url: "https://callingbullshit.org/"
-    note: "Bergstrom and West's University of Washington course on spotting misleading statistics, causal traps and bad charts, with a syllabus, case studies and short lecture videos from 2017 that have aged well."
+    note: "Bergstrom and West's University of Washington course on spotting misleading statistics, causal traps and bad charts, with case studies and short lecture videos (2017) that have aged well."
   - name: Responsible Datasets in Context
     url: "https://www.responsible-datasets-in-context.com/"
     note: "Humanities datasets each published with an essay on how it was made, discussion questions and exercises in Python and R; by Melanie Walsh and colleagues."

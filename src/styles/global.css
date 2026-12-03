@@ -355,3 +355,96 @@ hr {
     outline-offset: -4px;
   }
 }
+
+/* ===== The right margin, on wide screens: a rail for the page's index, and on the schedule a
+   box for the open session. The text column stays where it is; narrower screens and print keep
+   the inline index line and the inline drawers. ===== */
+body {
+  --rail-start: 53em; /* 6em page padding + 44em text column + 3em gap */
+  --margin-top: 5em;
+}
+
+/* An index line ("Weeks: 1 2 3 …", "Groups: Start · Python …") that becomes a tree in the margin */
+.rail a {
+  color: var(--theme-sub-text);
+  text-decoration: none;
+}
+
+.rail a:hover,
+.rail a[aria-current] {
+  color: var(--theme-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.rail .label::after {
+  content: ':';
+}
+
+/* titles beside the numbers: in the margin only */
+.rail .t {
+  display: none;
+}
+
+@media screen and (width >= 1200px) {
+  .rail {
+    position: fixed;
+    top: var(--margin-top);
+    inset-inline: var(--rail-start) 3em;
+    margin: 0;
+    max-height: calc(100vh - var(--margin-top) - 2em);
+    overflow: auto;
+  }
+
+  .rail .label {
+    display: block;
+  }
+
+  .rail .label::after {
+    content: '/';
+  }
+
+  .rail .sep {
+    display: none;
+  }
+
+  .rail a {
+    display: block;
+    padding-inline-start: 4ch;
+    text-indent: -4ch;
+  }
+
+  /* the branch, drawn like the output of `tree`; inline-block keeps it out of the underline */
+  .rail a::before {
+    content: '├──\00a0'; /* no-break space: an inline-block drops a trailing space */
+    display: inline-block;
+    text-indent: 0;
+    color: var(--theme-sub-text);
+  }
+
+  .rail a:last-child::before {
+    content: '└──\00a0';
+  }
+
+  .rail .t {
+    display: inline;
+  }
+}
+
+/* The schedule's "today" line, placed by the page script */
+.today {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 1ch;
+  margin: 0.75em 0 0.75em 3ch;
+  color: var(--theme-attention);
+}
+
+.today::after {
+  content: '';
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}

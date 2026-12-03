@@ -3,14 +3,13 @@ import { getCollection } from 'astro:content';
 
 import { fragment, url } from '@/lib/url';
 
-// The sections of the Resources page: one row each, with its groups as muted links.
+// The sections of the Resources page: one row each, its groups as muted links into the page.
 const sections = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <dl class="rows index">
   {
     sections.map((section) => {
-      const count = section.data.groups.reduce((n, g) => n + g.items.length, 0);
       const titled = section.data.groups.filter((g) => g.title);
       return (
         <>
@@ -18,18 +17,12 @@ const sections = (await getCollection('resources')).sort((a, b) => a.data.order 
             <a href={url(`/resources/${section.id}/`)}>{section.data.title}</a>
           </dt>
           <dd class="muted">
-            {count} {section.data.title.toLowerCase()}
-            {titled.length > 0 && (
+            {titled.map((g, i) => (
               <>
-                :{' '}
-                {titled.map((g, i) => (
-                  <>
-                    {i > 0 && ' · '}
-                    <a href={url(`/resources/${section.id}/#${fragment(g.title!)}`)}>{g.short ?? g.title}</a>
-                  </>
-                ))}
+                {i > 0 && ' · '}
+                <a href={url(`/resources/${section.id}/#${fragment(g.title!)}`)}>{g.short ?? g.title}</a>
               </>
-            )}
+            ))}
           </dd>
         </>
       );
