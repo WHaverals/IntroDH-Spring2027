@@ -2,13 +2,13 @@
 
 Course website for **Introduction to Digital Humanities** (HUM 346 / ENG 256 / CDH 346), Princeton University, Spring 2027. Instructor: Wouter Haverals. Meetings: Tue/Thu 10:40 am–12:00 pm, room TBD, 15 seats, LA or QCR.
 
-`README.md` documents the site itself (stack, where content lives, how a session is written, pictures). These notes cover history, deploy and the to-do list.
+`README.md` documents the site itself (stack, where content lives, how a session is written, pictures). These notes cover history, deploy and the to-do list. `notes/design-notes.md` records the design decisions, the taste behind them and what is not on the table; read it before changing the look.
 
 ## History
 
 - 2026-11-23: scaffolded as a Jekyll site on the Just the Class template from the Fall 2024 edition (`~/gitrepos/IntroDH-Fall2024`, live at whaverals.github.io/IntroDH-Fall2024), content removed.
 - 2026-12-02: rebuilt as an **Astro** site after a redesign research round (report "Keep Jekyll, Shed the Docs Look", then Wouter's choice of the Twoism aesthetic). The Jekyll files, Ruby toolchain and Just the Class template are gone; the content model (weeks, sessions with a type label and collapsible materials, announcements, staff, assignments, policies, resources, licence, citation) is the same, now as front matter and Markdown. Earlier editions for content reference: `~/gitrepos/IntroDH2024` (Spring 2024), `~/gitrepos/IntroDH-Fall2024` (Fall 2024; never copy its `_text/`).
-- 2026-12-03 (later): wide screens (≥ 1200px) use the right margin: the weeks and groups index lines become a `tree`-style rail there, the schedule shows the open session in a ruled box in the margin (one at a time, Escape closes), and a "today" line marks the day in the current week. Chosen from a mock of three treatments (second paper tone, ruled box, dithered frame). Also: j/k/Enter/Esc/? keys on the schedule, and a footer link from every page to its Markdown source on GitHub.
+- 2026-12-03 (later): wide screens (≥ 1200px) use the right margin: the weeks and groups index lines become a `tree`-style rail there, the schedule shows the open session in a ruled box in the margin (one at a time, Escape closes), and a "today" line marks the day in the current week. Chosen from a mock of three treatments (second paper tone, ruled box, dithered frame). Also: j/k/Enter/Esc/? keys on the schedule, and a footer link from every page to its Markdown source on GitHub. Later the same day: the header became the four-hands strip (660×96) on every page, replacing the tall home banner and the 2×2 mark; session labels bold, light inks one step brighter (-650) after a contrast check.
 - 2026-12-03: resources pages rebuilt as name | note rows (notes were behind a ▸ drawer per item), with a "Groups:" jump line under the title, optional `short` group labels, and group links on `/resources/`. Tools redrafted (13 groups, 108 entries). Datasets regrouped into 12 groups: the 37-entry "Historical Texts and Documents" split into Libraries / Literature / History, "Miscellaneous" split into "Games and Popular Culture" / "People, Places and Records", and the intro's search engines and other people's lists made into two groups at the end.
 
 ## Stack
@@ -16,7 +16,7 @@ Course website for **Introduction to Digital Humanities** (HUM 346 / ENG 256 / C
 - Astro 7 (static), `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`; `satori` + `sharp` generate the Open Graph images at build time. Node 22+, npm. No client-side framework; one 6-line script for printing.
 - Design after [Twoism](https://github.com/esafev/twoism) (MIT): IBM Plex Mono (self-hosted, OFL), sky paper `#e6effb` / Klein blue `#0a2675` dark mode via CSS `light-dark()`, two-tone Atkinson-dithered pictures, no header bar, text nav line.
 - The four hues of the HUM publicity image are the accent inks: blue = Discussion, red = Lab, teal = Present, gold = guests, field trips, due dates and the recess. Tokens in `src/styles/global.css`.
-- Source image for the mark and banner: `~/Desktop/intro-dh-course-images/dh-course-images/_for-HUM-publicity/` (not in the repo). Regenerate with `python3 -I scripts/dither.py public src/assets/wouter.jpg`.
+- Source image for the strip and mark: `~/Desktop/intro-dh-course-images/dh-course-images/_for-HUM-publicity/` (not in the repo). Regenerate with `python3 -I scripts/dither.py public src/assets/wouter.jpg`.
 
 ## Local preview
 

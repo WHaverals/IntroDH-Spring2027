@@ -69,20 +69,23 @@ def save(out, name):
     print(f"{name}.webp {im.size}")
 
 
-def banner(mode, css_width=660, gutter_css=12):
-    """1x4 strip at 2x: panels keep the 3:4 ratio."""
+def strip(mode, css_width=660, css_height=96, gutter_css=12):
+    """1x4 strip at 2x, the width of the text column: each panel a centred landscape band of
+    its 3:4 source panel. The header of every page."""
     s = 2
     gutter = gutter_css * s
     panel_w = (css_width * s - 3 * gutter) // 4
-    panel_h = round(panel_w * 1400 / 1050)
+    panel_h = css_height * s
+    band = round(1050 * panel_h / panel_w)  # source rows that keep the panel's aspect
     src = Image.open(SRC + "Intro-to-Digital-Humanities_banner.jpg")
     out = canvas(panel_w * 4 + gutter * 3, panel_h)
     inks = INK_LIGHT if mode == "light" else INK_DARK
     for i in range(4):
         x0 = 40 + i * (1050 + 40)
-        crop = src.crop((x0, 40, x0 + 1050, 40 + 1400)).resize((panel_w, panel_h), Image.LANCZOS)
+        y0 = 40 + (1400 - band) // 2
+        crop = src.crop((x0, y0, x0 + 1050, y0 + band)).resize((panel_w, panel_h), Image.LANCZOS)
         paint(out, dither_panel(crop, mode), inks[i], i * (panel_w + gutter), 0)
-    save(out, f"hands-banner-{mode}")
+    save(out, f"hands-strip-{mode}")
 
 
 def mark(mode, css_size=96, gutter_css=8):
@@ -118,7 +121,7 @@ def portrait(mode, css_size=96):
 
 
 for mode in ("light", "dark"):
-    banner(mode)
+    strip(mode)
     mark(mode)
     if PHOTO:
         portrait(mode)

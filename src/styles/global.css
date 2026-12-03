@@ -32,12 +32,13 @@
   --color-klein-gray: #b4bccb; /* Twoism's #9da6b7, lighter: Lc 61 on Klein */
   --color-klein-white: #ddd8cc;
 
-  /* The four inks of the hands image as text colours. Light: -700/-800 tones on sky, dark: pale
-     tints on Klein. All pairs ≥ 6:1 WCAG and ≥ Lc 60 APCA (≥ 75 in light) for 15 px labels. */
-  --hue-gold: light-dark(#6e5120, #d4b983);
-  --hue-blue: light-dark(#2b4a7c, #a8bedc);
-  --hue-red: light-dark(#8a2b20, #e3ad9d);
-  --hue-teal: light-dark(#17595b, #8cc3bf);
+  /* The four inks of the hands image as text colours. Light: -650 tones on sky (the pictures
+     use the darker -700 tones), dark: pale tints on Klein. All pairs ≥ 5.2:1 WCAG and ≥ Lc 69
+     APCA (≥ Lc 59 in dark); the session labels that carry them are bold. */
+  --hue-gold: light-dark(#7f5d24, #d4b983);
+  --hue-blue: light-dark(#1d55a3, #a8bedc);
+  --hue-red: light-dark(#a3301f, #e3ad9d);
+  --hue-teal: light-dark(#196e70, #8cc3bf);
 }
 
 :root {

@@ -1,0 +1,45 @@
+---
+import DitheredImage from '@/components/DitheredImage.astro';
+import { SITE_TITLE } from '@/consts';
+import { url } from '@/lib/url';
+
+// The four hands as a strip the width of the text column, at the top of every page.
+// On inner pages it is the link home; on the home page it is just the picture.
+export interface Props {
+  link?: boolean;
+}
+
+const { link = true } = Astro.props;
+const alt = 'Four hands at work, each in one ink: drafting with dividers, punching a card, keying a keypunch, resting on an old street map.';
+---
+
+{
+  link ? (
+    <a href={url('/')} class="strip" aria-label={`${SITE_TITLE}: home`}>
+      <DitheredImage light={url('/hands-strip-light.webp')} dark={url('/hands-strip-dark.webp')} alt="" width={660} height={96} loading="eager" />
+    </a>
+  ) : (
+    <figure class="strip">
+      <DitheredImage light={url('/hands-strip-light.webp')} dark={url('/hands-strip-dark.webp')} {alt} width={660} height={96} loading="eager" />
+    </figure>
+  )
+}
+
+<style>
+  .strip {
+    display: block;
+    margin: 0;
+  }
+
+  .strip :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  a:focus-visible {
+    background: none;
+    box-shadow: none;
+    outline: 2px solid var(--theme-text);
+    outline-offset: 4px;
+  }
+</style>

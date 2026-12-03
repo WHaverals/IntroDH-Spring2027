@@ -1,7 +1,6 @@
 ---
-import Banner from '@/components/Banner.astro';
-import Mark from '@/components/Mark.astro';
 import Nav from '@/components/Nav.astro';
+import Strip from '@/components/Strip.astro';
 import { COURSE, SITE_TITLE } from '@/consts';
 import { url } from '@/lib/url';
 
@@ -9,13 +8,13 @@ export interface Props {
   home?: boolean;
 }
 
-// The home page opens with the full four-panel banner; every other page with the small 2×2 mark.
+// Every page opens with the four-hands strip; on inner pages it links home.
 const { home = false } = Astro.props;
 const Title = home ? 'h1' : 'p';
 ---
 
 <header>
-  {home ? <Banner /> : <Mark />}
+  <Strip link={!home} />
   <div class="title">
     <Title class="site-title">{home ? SITE_TITLE : <a href={url('/')}>{SITE_TITLE}</a>}</Title>
     <p class="muted">
@@ -35,8 +34,8 @@ const Title = home ? 'h1' : 'p';
     min-width: 0;
   }
 
-  header :global(figure) {
-    margin-block: 0 0.75em;
+  header :global(.strip) {
+    margin-block-end: 0.5em;
   }
 
   .title {

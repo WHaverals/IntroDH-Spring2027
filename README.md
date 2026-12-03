@@ -68,7 +68,7 @@ Each item is a row: the name links to the source, the note beside it says what i
 
 ## Pictures
 
-`scripts/dither.py` (Python 3, Pillow, NumPy) turns the four-panel HUM image into the 2×2 mark and the 1×4 banner, one ink per panel, and a photo into a single-ink portrait; each has a light and a dark version. Files are dithered at 2× the CSS size and saved 3× nearest-upscaled, so they are crisp at 1×, 2× and 3× screens (Twoism's trick).
+`scripts/dither.py` (Python 3, Pillow, NumPy) turns the four-panel HUM image into the 1×4 strip that heads every page (660×96 CSS px, each panel a centred landscape band) and the 2×2 mark (kept for later use), one ink per panel, and a photo into a single-ink portrait; each has a light and a dark version. Files are dithered at 2× the CSS size and saved 3× nearest-upscaled, so they are crisp at 1×, 2× and 3× screens (Twoism's trick).
 
 ```sh
 python3 -I scripts/dither.py public [path/to/portrait.jpg]
