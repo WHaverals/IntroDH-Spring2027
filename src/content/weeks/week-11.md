@@ -6,16 +6,19 @@ sessions:
     type: lab
     title: How a prompt becomes an answer
     readings:
+      - cite: 'Lee, Timothy B., and Sean Trott. "Large Language Models, Explained with a Minimum of Math and Jargon." *Understanding AI*, July 27, 2023.'
+        url: https://www.understandingai.org/p/large-language-models-explained-with
       - cite: 'Klein, Lauren, Meredith Martin, André Brock, Maria Antoniak, Melanie Walsh, Jessica Marie Johnson, Lauren Tilton, and David Mimno. "Provocations from the Humanities for Generative AI Research." arXiv:2502.19190, version 2, January 2026.'
         url: https://arxiv.org/abs/2502.19190
       - cite: 'Bender, Emily M., Timnit Gebru, Angelina McMillan-Major, and Shmargaret Shmitchell. "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" In *Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT ''21)*, 610–23. New York: ACM, 2021.'
         url: https://doi.org/10.1145/3442188.3445922
+        optional: true
       - cite: 'Karpathy, Andrej. "Deep Dive into LLMs like ChatGPT." Video lecture, 2025.'
         url: https://www.youtube.com/watch?v=7xTGNNLPyMI
         optional: true
     prep:
+      - 'Read Lee and Trott first, for how a model works: word vectors, then the transformer, then training. The lab walks the same path with tools.'
       - 'Read Klein, Martin, Brock et al. on Perusall and look for one thing: the one of their eight provocations that our audits this term have shown best. Post one comment that names the provocation and the audit, and one reply to a classmate.'
-      - 'Read Bender et al. for the argument their title makes, and where you think it has aged, or has not.'
       - 'Bring your laptop, and check that you can open [Google Colab](https://colab.research.google.com/).'
     notes:
       - 'Audit 4 opens the hour, with a difference: the pair runs Klein et al. through Princeton ChatGPT twice, with the plain prompt and with a careful one, and marks both summaries.'

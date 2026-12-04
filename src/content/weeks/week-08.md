@@ -30,8 +30,8 @@ sessions:
       - cite: 'Holmes, David I., and Judit Kardos. "Who Was the Author? An Introduction to Stylometry." *Chance* 16, no. 2 (2003): 5–8.'
       - cite: 'Dederer, Claire. "The Fan." In *Monsters: A Fan''s Dilemma*. New York: Alfred A. Knopf, 2023.'
         optional: true
-      - cite: 'Eder, Maciej, Jan Rybicki, and Mike Kestemont. "Stylometry with R: A Package for Computational Text Analysis." *The R Journal* 8, no. 1 (2016): 107–21.'
-        url: https://journal.r-project.org/articles/RJ-2016-007/
+      - cite: 'Eder, Maciej. "Does Size Matter? Authorship Attribution, Small Samples, Big Problem." *Digital Scholarship in the Humanities* 30, no. 2 (2015): 167–82.'
+        url: https://doi.org/10.1093/llc/fqt066
         optional: true
     prep:
       - 'Read Juola for what he actually measured: four kinds of evidence, not one.'

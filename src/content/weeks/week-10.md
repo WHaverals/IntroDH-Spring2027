@@ -1,6 +1,6 @@
 ---
 week: 10
-title: Images, and the studio
+title: Images, and a working session
 sessions:
   - date: 2027-04-06
     type: lab
@@ -19,7 +19,7 @@ sessions:
     due: 'Perusall comment and reply by Mon Apr 5, 11:59 pm; tool task 6 on Canvas by Fri Apr 9, 11:59 pm'
   - date: 2027-04-08
     type: lab
-    title: Studio
+    title: Working session
     prep:
       - 'Bring your group''s data and its README. By Wednesday night the README in your folder should say where the object came from, what you did to it, what you left out, and on what terms others may reuse it; it is what we work on together.'
     notes:
@@ -27,4 +27,4 @@ sessions:
     due: 'Your group''s README, as it stands, in the class repository by Wed Apr 7, 11:59 pm'
 ---
 
-Images, and the studio. On Tuesday computers look at your photographs: what a model sees in an image, what it names, and what it misses. On Thursday there is no new method and no reading: each group works on its own data, and the README that will travel with it.
+Images, and a working session. On Tuesday computers look at your photographs: what a model sees in an image, what it names, and what it misses. On Thursday there is no new method and no reading: each group works on its own data, and the README that will travel with it.
