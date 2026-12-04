@@ -15,7 +15,7 @@ export const COURSE = {
   email: 'wouter.haverals@princeton.edu',
   firstDay: '2027-01-26',
   lastDay: '2027-04-22',
-  recess: { label: 'Spring recess', from: '2027-03-13', to: '2027-03-21' },
+  recess: { label: 'Spring recess', from: '2027-03-06', to: '2027-03-14' },
 };
 
 export const NAV = [

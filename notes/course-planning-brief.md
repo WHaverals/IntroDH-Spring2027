@@ -13,7 +13,7 @@ You are helping me, the instructor, redesign the schedule and contents of **Intr
 
 ## The course
 
-- 12 weeks, Tuesdays and Thursdays, 10:40 to 12:00, 26 January to 22 April 2027, spring recess 13 to 21 March. 15 students, mostly sophomores and juniors from the humanities with an interest in computer science; keen, and quick to notice when they are being talked down to.
+- 12 weeks, Tuesdays and Thursdays, 10:40 to 12:00, 26 January to 22 April 2027, spring recess 6 to 14 March. 15 students, mostly sophomores and juniors from the humanities with an interest in computer science; keen, and quick to notice when they are being talked down to.
 - Tools taught in earlier editions: OpenRefine, Transkribus, Voyant, jsLDA, Stylo, Flourish, Gephi, Python in Google Colab, Markdown and GitHub. Some of these can take less time than they did; ask me which, and propose what the time buys instead.
 - Week 1 currently carries Fall 2024 content as a sample; weeks 2 and 3 are partial; weeks 4 to 12 are placeholders. Treat the whole arc as open.
 
