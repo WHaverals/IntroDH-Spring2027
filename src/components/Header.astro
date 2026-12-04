@@ -18,7 +18,7 @@ const Title = home ? 'h1' : 'p';
   <div class="title">
     <Title class="site-title">{home ? SITE_TITLE : <a href={url('/')}>{SITE_TITLE}</a>}</Title>
     <p class="muted">
-      {COURSE.codes.join(' · ')} — {COURSE.university}, {COURSE.term}
+      {COURSE.codes.join('\u00a0· ')} — {COURSE.university}, {COURSE.term}
     </p>
   </div>
   <Nav />

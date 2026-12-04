@@ -333,8 +333,8 @@ groups:
   - name: HackMD
     url: "https://hackmd.io/"
     note: "Shared online Markdown editor for notes written together in real time."
-- title: Software and support at Princeton University 🐯
-  short: Princeton 🐯
+- title: Software and support at Princeton University
+  short: Princeton
   items:
   - name: Princeton Software Center
     url: "https://oit.princeton.edu/services/software-licenses"

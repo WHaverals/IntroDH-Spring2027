@@ -396,8 +396,8 @@ groups:
   - name: TidyTuesday
     url: "https://github.com/rfordatascience/tidytuesday"
     note: One cleaned dataset a week since 2018, on topics from food and sport to museums and pop culture, each with a readme, a data dictionary and the cleaning script.
-- title: Datasets curated and maintained at Princeton University 🐯
-  short: Princeton 🐯
+- title: Datasets curated and maintained at Princeton University
+  short: Princeton
   items:
   - name: "Princeton University's Center for Digital Humanities (CDH)"
     url: "https://cdh.princeton.edu/"

@@ -19,7 +19,7 @@ const sections = (await getCollection('resources')).sort((a, b) => a.data.order 
           <dd class="muted">
             {titled.map((g, i) => (
               <>
-                {i > 0 && ' · '}
+                {i > 0 && '\u00a0· '}
                 <a href={url(`/resources/${section.id}/#${fragment(g.title!)}`)}>{g.short ?? g.title}</a>
               </>
             ))}
@@ -39,8 +39,11 @@ const sections = (await getCollection('resources')).sort((a, b) => a.data.order 
   dd a {
     color: var(--theme-sub-text);
     text-decoration: none;
+  }
 
-    &:hover {
+  /* a pointer's hover only: on touch screens a tapped link would keep it */
+  @media (hover: hover) and (pointer: fine) {
+    dd a:hover {
       color: var(--theme-text);
       text-decoration: underline;
       text-decoration-thickness: 1px;

@@ -42,4 +42,11 @@ const { title, description, image, home = false } = Astro.props;
   main {
     margin-block: 3.5em 0;
   }
+
+  /* paper has no navigation line to clear; the room keeps a one-page page on one page */
+  @media print {
+    main {
+      margin-block-start: 2em;
+    }
+  }
 </style>

@@ -358,7 +358,7 @@ Eight research agents checked the 55 entries of `tools.md` and looked for what i
 
 Old: Text Analysis · Content Management Systems · Text Digitization · Data Visualization · Mapping and Spatial Analysis · Image Analysis · Bibliographic Tools (7).
 
-Proposed, in the order of a project: Digitizing and Collecting Sources (11) · Cleaning and Structuring Data (5) · Encoding and Annotation (6) · Text Analysis (12) · Networks (6) · Mapping and Spatial Analysis (12) · Images, Sound and Video (12) · Charts and Timelines (6) · Machine Learning and Language Models (5) · Publishing and Exhibits (10) · Managing and Citing Research (4) · Working Environment (9) · Software and support at Princeton University 🐯 (10).
+Proposed, in the order of a project: Digitizing and Collecting Sources (11) · Cleaning and Structuring Data (5) · Encoding and Annotation (6) · Text Analysis (12) · Networks (6) · Mapping and Spatial Analysis (12) · Images, Sound and Video (12) · Charts and Timelines (6) · Machine Learning and Language Models (5) · Publishing and Exhibits (10) · Managing and Citing Research (4) · Working Environment (9) · Software and support at Princeton University (10).
 
 Why: the course teaches OpenRefine, jsLDA, Flourish, Colab, Markdown and GitHub, none of which were on the page; Networks has its own week; "Content Management Systems" held static site generators, which are not CMSs; "Bibliographic Tools" held Tropy, which is not; web archiving, annotation, sound and video, and the LLM session had no home. The Princeton group mirrors the one on the Datasets page.
 
@@ -422,7 +422,7 @@ Carried over from the draft when it was applied on 3 December 2026, with the URL
 - **Publishing and Exhibits.** Maybe: Ed. https://minicomp.github.io/ed/ (Jekyll theme for minimal editions; last commit 2023); Eleventy https://www.11ty.dev/ and Quarto https://quarto.org/ (more static site generators). Trimmed: Wax https://minicomp.github.io/wax/; Hugo https://gohugo.io/.
 - **Managing and Citing Research.** Maybe: Better BibTeX https://retorque.re/zotero-better-bibtex/ (Zotero plugin for citing from Markdown and LaTeX); ResearchRabbit https://www.researchrabbit.ai/ (related literature by following citations; freemium); OpenAlex https://openalex.org/ (open catalogue of scholarly works; a dataset more than a tool).
 - **Working Environment.** Maybe: Quarto https://quarto.org/ (notebooks and Markdown to web pages, PDFs or slides); Posit Cloud https://posit.cloud/ (RStudio in the browser; limited free tier). Trimmed: Thonny https://thonny.org/.
-- **Software and support at Princeton University 🐯.** Maybe: CDH Transcribe Lab https://cdh.princeton.edu/projects/transcribe-lab/ (CDH's open infrastructure for handwritten text recognition). Trimmed: Adroit and MyAdroit https://researchcomputing.princeton.edu/systems/adroit.
+- **Software and support at Princeton University.** Maybe: CDH Transcribe Lab https://cdh.princeton.edu/projects/transcribe-lab/ (CDH's open infrastructure for handwritten text recognition). Trimmed: Adroit and MyAdroit https://researchcomputing.princeton.edu/systems/adroit.
 
 ### Flags for you
 

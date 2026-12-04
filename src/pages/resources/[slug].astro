@@ -28,7 +28,7 @@ const titled = entry.data.groups.filter((g) => g.title);
     {
       sections.map((s, i) => (
         <>
-          {i > 0 && ' · '}
+          {i > 0 && '\u00a0· '}
           <a href={url(`/resources/${s.id}/`)} aria-current={s.id === entry.id ? 'page' : undefined}>
             {s.data.title}
           </a>
@@ -42,7 +42,7 @@ const titled = entry.data.groups.filter((g) => g.title);
         <span class="label">Groups</span>{' '}
         {titled.map((g, i) => (
           <>
-            {i > 0 && <span class="sep"> · </span>}
+            {i > 0 && <span class="sep">{'\u00a0· '}</span>}
             <a href={`#${fragment(g.title!)}`}>{g.short ?? g.title}</a>
           </>
         ))}
@@ -112,9 +112,18 @@ const titled = entry.data.groups.filter((g) => g.title);
     color: var(--theme-sub-text);
     text-decoration: none;
 
-    &:hover,
     &[aria-current],
     &.here {
+      color: var(--theme-text);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+  }
+
+  /* a pointer's hover only: on touch screens a tapped link would keep it and look like the mark */
+  @media (hover: hover) and (pointer: fine) {
+    .index a:hover {
       color: var(--theme-text);
       text-decoration: underline;
       text-decoration-thickness: 1px;

@@ -8,8 +8,11 @@ const folder = source?.endsWith('/');
 ---
 
 <footer>
-  <p>
-    [↗]: {LINKS.map(({ label, href }) => <><a target="_blank" rel="me" href={href}>{label}</a>, </>)}<a
+  <p class="no-print">
+    [↗]: {LINKS.map(({ label, href }) => (
+      // a new tab for the web links, not for the email address (it would open an empty one)
+      <><a target={href.startsWith('mailto:') ? undefined : '_blank'} rel="me" href={href}>{label}</a>, </>
+    ))}<a
       href={url('/rss.xml')}>RSS</a
     >
   </p>
@@ -20,7 +23,7 @@ const folder = source?.endsWith('/');
   </p>
   {
     source && (
-      <p class="small">
+      <p class="small no-print">
         {folder ? 'This page is built from the Markdown files in' : 'This page is a Markdown file:'}{' '}
         <a href={`${REPO}/${folder ? 'tree' : 'blob'}/main/${source}`}>{source}</a>.
       </p>
@@ -48,5 +51,12 @@ const folder = source?.endsWith('/');
     width: 25%;
 
     border-top: 1px solid var(--theme-sub-text);
+  }
+
+  /* on paper only the licence line is left (the links and the source line are no-print) */
+  @media print {
+    footer {
+      margin-top: 1.5em;
+    }
   }
 </style>

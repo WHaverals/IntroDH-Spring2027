@@ -400,6 +400,11 @@ hr {
     text-decoration: none;
   }
 
+  /* names in a label | value list (the resources) stay ink, as on screen, not the grey label's */
+  .rows > dt a {
+    color: var(--theme-text);
+  }
+
   /* Open every session in print (Chromium 131+, Safari 18.4+; older browsers get the beforeprint script) */
   ::details-content {
     content-visibility: visible;

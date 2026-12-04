@@ -4,5 +4,12 @@ import { url } from '@/lib/url';
 ---
 
 <BaseLayout title="Not found">
+  <h1>Not found</h1>
   <p>Nothing here. <a href={url('/')}><span aria-hidden="true">↩</span> Home</a></p>
 </BaseLayout>
+
+<style>
+  h1 {
+    margin-block-end: 1em;
+  }
+</style>
