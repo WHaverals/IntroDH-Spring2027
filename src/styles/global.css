@@ -545,6 +545,61 @@ body {
   }
 }
 
+/* The schedule's box. A session's materials sit in its drawer (Session.astro); a week's box holds
+   both its sessions (Week.astro). On wide screens either goes into a ruled box in the right
+   margin, below the weeks rail, with its title cut into the top edge and "more ↓" into the
+   bottom edge while the materials run on (data-more). The page script keeps one box open and
+   sets --panel-top. */
+.materials {
+  display: grid;
+  row-gap: 0.4em;
+}
+
+.panel-title,
+.panel-more,
+.week-panel {
+  display: none;
+}
+
+@media screen and (width >= 1200px) {
+  :is(details.session[open] > .body, .week-panel:not([hidden])) {
+    display: block;
+    position: fixed;
+    top: var(--panel-top, 28em);
+    inset-inline: var(--rail-start) 3em;
+    max-width: 44em;
+    margin: 0;
+    padding: 1.25em 1.5em 1em;
+    border: 1px solid var(--theme-sub-text);
+    background: var(--theme-bg);
+  }
+
+  :is(details.session[open] > .body, .week-panel) > .materials {
+    max-height: calc(100vh - var(--panel-top, 28em) - 2em - 2.5em);
+    overflow: auto;
+  }
+
+  :is(details.session[open] > .body, .week-panel) > :is(.panel-title, .panel-more) {
+    position: absolute;
+    margin: 0;
+    padding: 0 0.5ch;
+    background: var(--theme-bg);
+    color: var(--theme-sub-text);
+  }
+
+  :is(details.session[open] > .body, .week-panel) > .panel-title {
+    display: block;
+    top: -0.8em;
+    inset-inline-start: 1ch;
+  }
+
+  :is(details.session[open] > .body, .week-panel)[data-more] > .panel-more {
+    display: block;
+    bottom: -0.8em;
+    inset-inline-end: 1ch;
+  }
+}
+
 /* The schedule's "today" line, placed by the page script */
 .today {
   display: grid;

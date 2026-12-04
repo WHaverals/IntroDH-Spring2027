@@ -1,7 +1,7 @@
 ---
+import SessionMaterials from '@/components/SessionMaterials.astro';
 import { SESSION_TYPES } from '@/consts';
 import { formatSession } from '@/lib/date';
-import { inline } from '@/lib/inline';
 import { sessionId, type Session } from '@/lib/schedule';
 
 export interface Props {
@@ -12,19 +12,6 @@ export interface Props {
 const { session, open = false } = Astro.props;
 const { label, hue } = SESSION_TYPES[session.type];
 const id = sessionId(session);
-const empty = !session.slides && !session.readings.length && !session.prep.length && !session.due && !session.notes.length && !session.location;
-
-// Link the title of a citation (the part in quotation marks, else the italic part), not the whole line.
-const readingHtml = (r: Session['readings'][number]) => {
-  const html = inline(r.cite);
-  if (!r.url || html.includes('<a ')) return html;
-  const link = (s: string) => `<a href="${r.url}">${s}</a>`;
-  const quoted = html.match(/[“"]([^”"]+)[”"]/);
-  if (quoted) return html.replace(quoted[0], link(quoted[0]));
-  const italic = html.match(/<em>.+?<\/em>/);
-  if (italic) return html.replace(italic[0], link(italic[0]));
-  return link(html);
-};
 ---
 
 <details class="session" {id} {open}>
@@ -41,38 +28,7 @@ const readingHtml = (r: Session['readings'][number]) => {
   <div class="body">
     <p class="panel-title">{formatSession(session.date)} · {session.title}</p>
     <div class="materials">
-    {session.location && <p><span class="muted">Where:</span> <span set:html={inline(session.location)} /></p>}
-    {session.slides && <p><a href={session.slides}>Slides</a></p>}
-    {
-      session.readings.length > 0 && (
-        <>
-          <p class="muted">Read:</p>
-          <ul>
-            {session.readings.map((r) => (
-              <li>
-                <span set:html={readingHtml(r)} />
-                {r.optional && <span class="muted"> (optional)</span>}
-              </li>
-            ))}
-          </ul>
-        </>
-      )
-    }
-    {
-      session.prep.length > 0 && (
-        <>
-          <p class="muted">Prepare:</p>
-          <ul>
-            {session.prep.map((p) => (
-              <li set:html={inline(p)} />
-            ))}
-          </ul>
-        </>
-      )
-    }
-    {session.notes.map((n) => <p set:html={inline(n)} />)}
-    {session.due && <p class="due" set:html={`Due: ${inline(session.due)}`} />}
-    {empty && <p class="muted">Materials to come.</p>}
+      <SessionMaterials {session} />
     </div>
     <p class="panel-more" aria-hidden="true">more ↓</p>
   </div>
@@ -130,70 +86,6 @@ const readingHtml = (r: Session['readings'][number]) => {
 
   .body {
     margin: 0.5em 0 1.5em 3ch;
-  }
-
-  .materials {
-    display: grid;
-    row-gap: 0.4em;
-  }
-
-  .panel-title,
-  .panel-more {
-    display: none;
-  }
-
-  /* Wide screens: the open session's materials in a ruled box in the right margin, below the
-     weeks rail, with the session's date and title cut into the box's top edge. The page script
-     keeps one session open at a time and sets --panel-top. */
-  @media screen and (width >= 1200px) {
-    details[open] > .body {
-      position: fixed;
-      top: var(--panel-top, 28em);
-      inset-inline: var(--rail-start) 3em;
-      max-width: 44em;
-      margin: 0;
-      padding: 1.25em 1.5em 1em;
-      border: 1px solid var(--theme-sub-text);
-      background: var(--theme-bg);
-    }
-
-    details[open] > .body > .materials {
-      max-height: calc(100vh - var(--panel-top, 28em) - 2em - 2.5em);
-      overflow: auto;
-    }
-
-    details[open] > .body > .panel-title {
-      display: block;
-      position: absolute;
-      top: -0.8em;
-      inset-inline-start: 1ch;
-      margin: 0;
-      padding: 0 0.5ch;
-      background: var(--theme-bg);
-      color: var(--theme-sub-text);
-    }
-
-    /* "more ↓" on the bottom edge while the materials run on below it (data-more, set by the
-       schedule script) */
-    details[open] > .body[data-more] > .panel-more {
-      display: block;
-      position: absolute;
-      bottom: -0.8em;
-      inset-inline-end: 1ch;
-      margin: 0;
-      padding: 0 0.5ch;
-      background: var(--theme-bg);
-      color: var(--theme-sub-text);
-    }
-  }
-
-  .body ul {
-    margin: 0;
-    padding-inline-start: 3ch;
-  }
-
-  .body li + li {
-    margin-block-start: 0.3em;
   }
 
   @media (width <= 640px) {

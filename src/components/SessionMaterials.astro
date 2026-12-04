@@ -1,0 +1,69 @@
+---
+// A session's materials (where, slides, readings, preparation, notes, due), shown in its drawer
+// (Session.astro) and, for a whole week, in the week's box in the margin (Week.astro).
+import { inline } from '@/lib/inline';
+import type { Session } from '@/lib/schedule';
+
+export interface Props {
+  session: Session;
+}
+
+const { session } = Astro.props;
+const empty = !session.slides && !session.readings.length && !session.prep.length && !session.due && !session.notes.length && !session.location;
+
+// Link the title of a citation (the part in quotation marks, else the italic part), not the whole line.
+const readingHtml = (r: Session['readings'][number]) => {
+  const html = inline(r.cite);
+  if (!r.url || html.includes('<a ')) return html;
+  const link = (s: string) => `<a href="${r.url}">${s}</a>`;
+  const quoted = html.match(/[“"]([^”"]+)[”"]/);
+  if (quoted) return html.replace(quoted[0], link(quoted[0]));
+  const italic = html.match(/<em>.+?<\/em>/);
+  if (italic) return html.replace(italic[0], link(italic[0]));
+  return link(html);
+};
+---
+
+{session.location && <p><span class="muted">Where:</span> <span set:html={inline(session.location)} /></p>}
+{session.slides && <p><a href={session.slides}>Slides</a></p>}
+{
+  session.readings.length > 0 && (
+    <>
+      <p class="muted">Read:</p>
+      <ul>
+        {session.readings.map((r) => (
+          <li>
+            <span set:html={readingHtml(r)} />
+            {r.optional && <span class="muted"> (optional)</span>}
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+{
+  session.prep.length > 0 && (
+    <>
+      <p class="muted">Prepare:</p>
+      <ul>
+        {session.prep.map((p) => (
+          <li set:html={inline(p)} />
+        ))}
+      </ul>
+    </>
+  )
+}
+{session.notes.map((n) => <p set:html={inline(n)} />)}
+{session.due && <p class="due" set:html={`Due: ${inline(session.due)}`} />}
+{empty && <p class="muted">Materials to come.</p>}
+
+<style>
+  ul {
+    margin: 0;
+    padding-inline-start: 3ch;
+  }
+
+  li + li {
+    margin-block-start: 0.3em;
+  }
+</style>
