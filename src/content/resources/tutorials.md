@@ -51,6 +51,9 @@ groups:
 - title: Command Line, Git and Regular Expressions
   short: Git and regex
   items:
+  - name: "GitHub: Creating new files"
+    url: "https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files"
+    note: "GitHub's own page on adding a file to a repository in the browser, with no software to install: how you add your object card to the class repository in week 2."
   - name: "Library Carpentry: The Unix Shell"
     url: "https://librarycarpentry.github.io/lc-shell/"
     note: "Six short episodes on the command line, ending with counting and mining text files; the best shell lesson for this audience."
@@ -135,6 +138,9 @@ groups:
   - name: Transformer Explainer
     url: "https://poloclub.github.io/transformer-explainer/"
     note: "A page that runs a small GPT-2 in your browser: type a sentence and watch tokens, attention and next-word probabilities."
+  - name: Tiktokenizer
+    url: "https://tiktokenizer.vercel.app/"
+    note: "Paste a text and see how a language model cuts it into tokens, with the token count; a menu switches between the tokenizers of different models, GPT-4o's among them. We use it in week 11."
   - name: Deep Dive into LLMs like ChatGPT
     url: "https://www.youtube.com/watch?v=7xTGNNLPyMI"
     note: "Andrej Karpathy's long lecture for a general audience on everything behind a chatbot, from training data to hallucinations (2025). [How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw) is the practical companion."
@@ -228,15 +234,15 @@ groups:
 - title: Encoding, Transcribing and Publishing
   short: Encoding and publishing
   items:
+  - name: Getting Started with Markdown
+    url: "https://programminghistorian.org/en/lessons/getting-started-with-markdown"
+    note: "A Programming Historian lesson on Markdown, the plain-text format of the object cards and READMEs in this course: headings, lists, links and emphasis, written and previewed in the browser."
   - name: Introduction to Encoding Texts in TEI
     url: "https://programminghistorian.org/en/lessons/encoding-texts-tei-1"
     note: "A Programming Historian first lesson in TEI, in English since December 2025: what markup is, the skeleton of a TEI file, encoding a short text in the free VS Code editor."
   - name: TEI by Example
     url: "https://teibyexample.org/exist/"
     note: "Eight tutorial modules on TEI, from the header to poetry, drama and primary sources, each with examples, quizzes and exercises; last revised 2020 and still correct."
-  - name: "Transkribus: Getting started"
-    url: "https://help.transkribus.org/getting-started"
-    note: "The official beginner's guide to the Transkribus web app, from uploading and transcribing to text recognition and model training. The free plan gives about fifty pages a month."
   - name: Automatic Text Recognition Made Easy
     url: "https://campus.dariah.eu/resources/hosted/automatic-text-recognition-atr-video-1-getting-started"
     note: "A DARIAH-Campus course (2024), text and short videos, on the whole OCR and handwriting-recognition workflow, shown in eScriptorium but written to carry over to Transkribus."

@@ -7,8 +7,8 @@ sessions:
     title: Inside the machine
     location: 'Makerspace, Lewis Library (time to be confirmed)'
     readings:
-      - cite: 'Kernighan, Brian W. "What''s in a Computer?" In *Understanding the Digital World: What You Need to Know about Computers, the Internet, Privacy, and Security*, 2nd ed. Princeton, NJ: Princeton University Press, 2021.'
-      - cite: 'Kirschenbaum, Matthew G. "Extreme Inscription: A Grammatology of the Hard Drive." In *Mechanisms: New Media and the Forensic Imagination*. Cambridge, MA: MIT Press, 2008.'
+      - cite: 'Kernighan, Brian W. "What''s in a Computer?" In *Understanding the Digital World: What You Need to Know about Computers, the Internet, Privacy, and Security*, 11–22. Princeton, NJ: Princeton University Press, 2017.'
+      - cite: 'Kirschenbaum, Matthew G. "‘Every Contact Leaves a Trace’: Storage, Inscription, and Computer Forensics." In *Mechanisms: New Media and the Forensic Imagination*, 25–29, 58–67. Cambridge, MA: MIT Press, 2008.'
     prep:
       - 'Find out where your group''s photographs from the reading room are right now: on which phone, in which cloud, on whose servers, in which country. Write it down in two lines; it is the question you bring to the machine.'
       - 'Read Kernighan for how a computer is built. Then read the pages of Kirschenbaum set on Perusall and look for one thing: a place where he shows that a file is a physical mark somewhere, and says where. Post one comment where you find it, and one reply to a classmate.'

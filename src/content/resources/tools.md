@@ -6,12 +6,12 @@ groups:
 - title: Digitizing and Collecting Sources
   short: Digitizing
   items:
-  - name: Transkribus
-    url: "https://www.transkribus.org/"
-    note: "A platform for recognizing, transcribing and searching handwritten and printed historical documents."
   - name: eScriptorium
     url: "https://escriptorium.inria.fr/"
-    note: "Open-source web application for segmenting, transcribing and training handwriting recognition models; built on Kraken, and the free alternative to Transkribus."
+    note: "Open-source web application for segmenting, transcribing and training handwriting recognition models, built on Kraken. The course uses Princeton's own instance in week 4; the address and your account come before the lab."
+  - name: Transkribus
+    url: "https://www.transkribus.org/"
+    note: "A platform for recognizing, transcribing and searching handwritten and printed historical documents. This course uses eScriptorium instead."
   - name: Kraken
     url: "https://kraken.re/main/index.html"
     note: "Open-source OCR and HTR engine that specializes in non-Latin alphabets, including right-to-left and vertical scripts; command line, or through eScriptorium."

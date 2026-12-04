@@ -405,6 +405,9 @@ groups:
   - name: "Princeton University's Special Collections"
     url: "https://dpul.princeton.edu/"
     note: "Digitized materials from Princeton's Special Collections and the digital humanities projects built on them; the library's [database finder](https://libguides.princeton.edu/az/databases) lists its other databases."
+  - name: Princeton University Library Finding Aids
+    url: "https://findingaids.princeton.edu/"
+    note: "Descriptions of Princeton's archives and manuscript collections, box by box and folder by folder, with call numbers and notes on access and use. Most of what it lists is not digitized: this is where the object cards in week 2 begin."
   - name: Princeton Prosody Archive
     url: "https://prosody.princeton.edu/"
     note: A collection of digitized texts for the study of prosody.
