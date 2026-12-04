@@ -7,7 +7,7 @@ import { currentWeek, getWeeks, sessionId } from '@/lib/schedule';
 
 const weeks = await getWeeks();
 const current = currentWeek(weeks);
-const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TYPES[t]);
+const legend = (['discussion', 'lab', 'present', 'guest', 'field-trip'] as const).map((t) => SESSION_TYPES[t]);
 ---
 
 <BaseLayout title="Schedule" description="Week by week: sessions, readings and what is due.">
