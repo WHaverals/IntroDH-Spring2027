@@ -2,11 +2,13 @@
 // reader is on (.here): the section just chosen, held until the reader scrolls away from it, and
 // otherwise the section whose top last passed a line a third of the way down the window (at the
 // end of the page, the last section, which may never reach that line). Below 1200px the index
-// is a line at the top of the page and marks nothing. Used by the schedule and resources pages.
+// is a line at the top of the page and marks nothing. Used by the schedule and resources pages;
+// onHere, if given, hears every change of the entry the reader is on (the schedule opens that
+// week into its sessions).
 
 export const wide = matchMedia('(width >= 1200px)');
 
-export function followRail(sections: HTMLElement[], index: Element | null) {
+export function followRail(sections: HTMLElement[], index: Element | null, onHere?: (section?: HTMLElement) => void) {
   const links = new Map(sections.map((s) => [s, index?.querySelector<HTMLElement>(`a[href="#${CSS.escape(s.id)}"]`)]));
   let here: HTMLElement | undefined;
   let held: { section: HTMLElement; y: number } | undefined;
@@ -16,6 +18,7 @@ export function followRail(sections: HTMLElement[], index: Element | null) {
     if (here) links.get(here)?.classList.remove('here');
     here = section;
     if (section) links.get(section)?.classList.add('here');
+    onHere?.(section);
   };
 
   const hold = (section?: HTMLElement) => {

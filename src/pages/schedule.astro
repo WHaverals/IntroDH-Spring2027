@@ -97,13 +97,35 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
 
   // The weeks index underlines the week the reader is on (src/lib/rail.ts): the week of the
   // session open in the box, the week just clicked or reached with j/k, and, once the reader
-  // scrolls, the week at the top of the window. The week in progress says "← this week" (above).
-  const { hold, spy, onPick } = followRail(weeks, document.querySelector('.weeks-index'));
-
-  // The box sits just below the weeks rail, whatever its height.
+  // scrolls, the week at the top of the window. That week also opens into its sessions (.subs),
+  // drawn as a directory's files. The week in progress says "← this week" (above).
   const rail = document.querySelector<HTMLElement>('.weeks-index');
+  const openInIndex = (week?: HTMLElement) =>
+    rail?.querySelectorAll<HTMLElement>('.subs').forEach((s) => s.classList.toggle('open', s.dataset.week === week?.id));
+  const { hold, spy, onPick } = followRail(weeks, rail, openInIndex);
+
+  // The session in the box has its line underlined (.on), seen whenever its week is open.
+  const markInIndex = (d?: HTMLDetailsElement) =>
+    rail?.querySelectorAll<HTMLElement>('.subs a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${d?.id}`));
+
+  // The box sits below the weeks rail, with room for the tallest week opened into its sessions,
+  // so it stays put whichever week is open there.
+  let tallest = 0;
+  const measure = () => {
+    if (!rail || !wide.matches) return;
+    tallest = 0;
+    rail.querySelectorAll<HTMLElement>('.subs').forEach((s) => {
+      const open = s.classList.contains('open');
+      s.classList.add('open');
+      tallest = Math.max(tallest, s.getBoundingClientRect().height);
+      s.classList.toggle('open', open);
+    });
+  };
   const place = () => {
-    if (rail && wide.matches) document.body.style.setProperty('--panel-top', `${Math.round(rail.getBoundingClientRect().bottom) + 24}px`);
+    if (!rail || !wide.matches) return;
+    const open = rail.querySelector<HTMLElement>('.subs.open');
+    const bottom = rail.getBoundingClientRect().bottom - (open?.getBoundingClientRect().height ?? 0) + tallest;
+    document.body.style.setProperty('--panel-top', `${Math.round(bottom) + 24}px`);
   };
 
   // The box scrolls when a session's materials are longer than the window allows; "more ↓" on its
@@ -115,15 +137,6 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
   };
   const fitAll = () => sessionsOf(document).forEach(fit);
 
-  // In the weeks index, the week of the session in the box opens into its sessions, and that
-  // session's line is underlined (no session: every week folded).
-  const showInIndex = (d?: HTMLDetailsElement) => {
-    const week = d && weekOf(d);
-    rail?.querySelectorAll<HTMLElement>('.subs').forEach((s) => s.classList.toggle('open', s.dataset.week === week?.id));
-    rail?.querySelectorAll<HTMLElement>('.subs a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${d?.id}`));
-    place();
-  };
-
   // Wide screens show one session at a time in the box in the right margin: the next one of the
   // current week by default, the one just opened otherwise. Escape closes it.
   const settle = (keep?: HTMLDetailsElement) => {
@@ -131,14 +144,14 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     const open = sessionsOf(document).filter((d) => d.open);
     const keeper = keep ?? open.find((d) => Date.parse(d.id) >= today) ?? open.at(-1);
     open.forEach((d) => d !== keeper && (d.open = false));
-    showInIndex(keeper);
+    markInIndex(keeper);
     if (keeper) hold(weekOf(keeper));
   };
 
   sessionsOf(document).forEach((d) => {
     d.addEventListener('toggle', () => {
       if (d.open) settle(d);
-      else if (wide.matches && !sessionsOf(document).some((x) => x.open)) showInIndex();
+      else if (wide.matches && !sessionsOf(document).some((x) => x.open)) markInIndex();
       fit(d);
     });
     d.querySelector('.materials')?.addEventListener('scroll', () => fit(d), { passive: true });
@@ -186,7 +199,7 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     if (e.key === 'Escape') {
       if (wide.matches) {
         sessionsOf(document).forEach((d) => (d.open = false));
-        showInIndex();
+        markInIndex();
       }
       if (keys) keys.hidden = true;
     } else if (e.key === '?') {
@@ -204,9 +217,10 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     }
   });
 
+  measure();
   place();
-  addEventListener('resize', () => (place(), fitAll()));
-  wide.addEventListener('change', () => (settle(), fitAll()));
+  addEventListener('resize', () => (measure(), place(), fitAll()));
+  wide.addEventListener('change', () => (measure(), place(), settle(), fitAll()));
 
   // A link straight to a session (…/schedule/#2027-02-09) opens it; one to a week
   // (…/schedule/#week-7) does what a click in the index does.
