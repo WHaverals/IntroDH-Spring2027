@@ -2,7 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Week from '@/components/Week.astro';
 import { SESSION_TYPES } from '@/consts';
-import { currentWeek, getWeeks } from '@/lib/schedule';
+import { formatSession } from '@/lib/date';
+import { currentWeek, getWeeks, sessionId } from '@/lib/schedule';
 
 const weeks = await getWeeks();
 const current = currentWeek(weeks);
@@ -24,6 +25,11 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
         <a href={`#week-${w.data.week}`} aria-current={w.id === current?.id ? 'date' : undefined}>
           <span class="n">{w.data.week}</span><span class="t"> · {w.data.title}</span>
         </a>
+        <span class="subs" data-week={`week-${w.data.week}`}>
+          {w.data.sessions.map((s) => (
+            <a href={`#${sessionId(s)}`}>{formatSession(s.date)} · {s.title}</a>
+          ))}
+        </span>
       </>
     ))}
   </p>
@@ -94,61 +100,83 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
   // scrolls, the week at the top of the window. The week in progress says "← this week" (above).
   const { hold, spy, onPick } = followRail(weeks, document.querySelector('.weeks-index'));
 
-  // Wide screens show one box in the right margin: a session (the next one of the current week by
-  // default, the one just opened otherwise) or, after a click on a week, the whole week with both
-  // its sessions. One session is open at a time there; Escape closes the box.
-  const panels = weeks.map((w) => w.querySelector<HTMLElement>('.week-panel')).filter((p) => p !== null);
+  // The box sits just below the weeks rail, whatever its height.
+  const rail = document.querySelector<HTMLElement>('.weeks-index');
+  const place = () => {
+    if (rail && wide.matches) document.body.style.setProperty('--panel-top', `${Math.round(rail.getBoundingClientRect().bottom) + 24}px`);
+  };
 
-  // The box scrolls when its materials are longer than the window allows; "more ↓" on its bottom
-  // edge (data-more) says so until the end is reached.
-  const fit = (box: HTMLElement | null | undefined, shown: boolean) => {
+  // The box scrolls when a session's materials are longer than the window allows; "more ↓" on its
+  // bottom edge (data-more) says so until the end is reached.
+  const fit = (d: HTMLDetailsElement) => {
+    const box = d.querySelector<HTMLElement>(':scope > .body');
     const m = box?.querySelector<HTMLElement>(':scope > .materials');
-    if (box && m) box.toggleAttribute('data-more', wide.matches && shown && m.scrollHeight - m.scrollTop - m.clientHeight > 2);
+    if (box && m) box.toggleAttribute('data-more', wide.matches && d.open && m.scrollHeight - m.scrollTop - m.clientHeight > 2);
   };
-  const fitSession = (d: HTMLDetailsElement) => fit(d.querySelector<HTMLElement>(':scope > .body'), d.open);
-  const fitAll = () => {
-    sessionsOf(document).forEach(fitSession);
-    panels.forEach((p) => fit(p, !p.hidden));
+  const fitAll = () => sessionsOf(document).forEach(fit);
+
+  // In the weeks index, the week of the session in the box opens into its sessions, and that
+  // session's line is underlined (no session: every week folded).
+  const showInIndex = (d?: HTMLDetailsElement) => {
+    const week = d && weekOf(d);
+    rail?.querySelectorAll<HTMLElement>('.subs').forEach((s) => s.classList.toggle('open', s.dataset.week === week?.id));
+    rail?.querySelectorAll<HTMLElement>('.subs a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${d?.id}`));
+    place();
   };
 
-  // The week's box: shown for the week given, hidden for every other (no week: all hidden).
-  const showWeek = (week?: HTMLElement) =>
-    panels.forEach((p) => {
-      p.hidden = !week?.contains(p);
-      fit(p, !p.hidden);
-    });
-
+  // Wide screens show one session at a time in the box in the right margin: the next one of the
+  // current week by default, the one just opened otherwise. Escape closes it.
   const settle = (keep?: HTMLDetailsElement) => {
     if (!wide.matches) return;
     const open = sessionsOf(document).filter((d) => d.open);
     const keeper = keep ?? open.find((d) => Date.parse(d.id) >= today) ?? open.at(-1);
     open.forEach((d) => d !== keeper && (d.open = false));
-    if (keeper) {
-      showWeek();
-      hold(weekOf(keeper));
-    }
+    showInIndex(keeper);
+    if (keeper) hold(weekOf(keeper));
   };
 
   sessionsOf(document).forEach((d) => {
     d.addEventListener('toggle', () => {
       if (d.open) settle(d);
-      fitSession(d);
+      else if (wide.matches && !sessionsOf(document).some((x) => x.open)) showInIndex();
+      fit(d);
     });
-    d.querySelector('.materials')?.addEventListener('scroll', () => fitSession(d), { passive: true });
+    d.querySelector('.materials')?.addEventListener('scroll', () => fit(d), { passive: true });
   });
-  panels.forEach((p) => p.querySelector('.materials')?.addEventListener('scroll', () => fit(p, !p.hidden), { passive: true }));
 
-  // A week from the index: jump to it. On wide screens its box shows both sessions; on narrower
-  // screens its sessions open inline.
+  // A week from the index: jump to it and open its session (the next one in the week in
+  // progress, else the first) in the box, the week opened in the index beside it. On narrower
+  // screens all its sessions open inline.
+  const pick = (week: HTMLElement) => {
+    const sessions = sessionsOf(week);
+    if (week === current && inRange(week)) return sessions.find((d) => Date.parse(d.id) >= today) ?? sessions.at(-1);
+    return sessions[0];
+  };
   const go = (week: HTMLElement, focus = true) => {
+    const keeper = pick(week);
     if (wide.matches) {
-      sessionsOf(document).forEach((d) => (d.open = false));
-      showWeek(week);
+      if (keeper) keeper.open = true;
+      settle(keeper);
     } else sessionsOf(week).forEach((d) => (d.open = true));
     week.scrollIntoView();
-    if (focus) sessionsOf(week)[0]?.querySelector('summary')?.focus({ preventScroll: true });
+    if (focus) keeper?.querySelector('summary')?.focus({ preventScroll: true });
   };
   onPick(go);
+
+  // A session from the index: it alone in the box, its row brought into view if it is not.
+  rail?.querySelectorAll<HTMLAnchorElement>('.subs a').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const d = document.getElementById(a.getAttribute('href')?.slice(1) ?? '');
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !(d instanceof HTMLDetailsElement)) return;
+      e.preventDefault();
+      if (location.hash !== `#${d.id}`) history.pushState(null, '', `#${d.id}`);
+      d.open = true;
+      settle(d);
+      d.scrollIntoView({ block: 'nearest' });
+      d.querySelector('summary')?.focus({ preventScroll: true });
+      hold(weekOf(d));
+    }),
+  );
 
   // Keys: j and k move between sessions, Enter opens or closes the focused one (the browser's
   // own behaviour on a summary), Escape closes, ? shows the line that says so.
@@ -156,8 +184,10 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || (e.target as Element | null)?.closest?.('input, textarea, select')) return;
     if (e.key === 'Escape') {
-      if (wide.matches) sessionsOf(document).forEach((d) => (d.open = false));
-      showWeek();
+      if (wide.matches) {
+        sessionsOf(document).forEach((d) => (d.open = false));
+        showInIndex();
+      }
       if (keys) keys.hidden = true;
     } else if (e.key === '?') {
       if (keys) keys.hidden = !keys.hidden;
@@ -174,18 +204,9 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     }
   });
 
-  // The panel sits just below the weeks rail, whatever its height.
-  const rail = document.querySelector<HTMLElement>('.weeks-index');
-  const place = () => {
-    if (rail && wide.matches) document.body.style.setProperty('--panel-top', `${Math.round(rail.getBoundingClientRect().bottom) + 24}px`);
-  };
   place();
   addEventListener('resize', () => (place(), fitAll()));
-  wide.addEventListener('change', () => {
-    showWeek();
-    settle();
-    fitAll();
-  });
+  wide.addEventListener('change', () => (settle(), fitAll()));
 
   // A link straight to a session (…/schedule/#2027-02-09) opens it; one to a week
   // (…/schedule/#week-7) does what a click in the index does.

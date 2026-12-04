@@ -465,7 +465,8 @@ body {
   text-decoration: none;
 }
 
-.rail a.here {
+.rail a.here,
+.rail a.on {
   color: var(--theme-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -486,9 +487,10 @@ body {
   content: ':';
 }
 
-/* titles beside the numbers, and "← this week": in the margin only */
+/* titles beside the numbers, "← this week", and a week's sessions: in the margin only */
 .rail .t,
-.rail .now {
+.rail .now,
+.rail .subs {
   display: none;
 }
 
@@ -528,7 +530,7 @@ body {
     color: var(--theme-sub-text);
   }
 
-  .rail a:last-child::before {
+  .rail > a:last-of-type::before {
     content: '└──\00a0';
   }
 
@@ -543,27 +545,52 @@ body {
     text-indent: 0;
     color: var(--theme-sub-text);
   }
+
+  /* The week whose session is in the box opens into its sessions (.subs.open, set by the
+     schedule script), drawn as a directory's files; the one in the box is underlined (.on). */
+  .rail .subs.open {
+    display: block;
+  }
+
+  .rail .subs a {
+    padding-inline-start: 8ch;
+    text-indent: -8ch;
+  }
+
+  .rail .subs a::before {
+    content: '│\00a0\00a0\00a0├──\00a0';
+  }
+
+  .rail .subs a:last-child::before {
+    content: '│\00a0\00a0\00a0└──\00a0';
+  }
+
+  /* under the last week no branch runs on below */
+  .rail > a:last-of-type + .subs a::before {
+    content: '\00a0\00a0\00a0\00a0├──\00a0';
+  }
+
+  .rail > a:last-of-type + .subs a:last-child::before {
+    content: '\00a0\00a0\00a0\00a0└──\00a0';
+  }
 }
 
-/* The schedule's box. A session's materials sit in its drawer (Session.astro); a week's box holds
-   both its sessions (Week.astro). On wide screens either goes into a ruled box in the right
-   margin, below the weeks rail, with its title cut into the top edge and "more ↓" into the
-   bottom edge while the materials run on (data-more). The page script keeps one box open and
-   sets --panel-top. */
+/* The schedule's box. A session's materials sit in its drawer (Session.astro). On wide screens
+   the open session's go into a ruled box in the right margin, below the weeks rail, with its
+   date and title cut into the top edge and "more ↓" into the bottom edge while the materials run
+   on (data-more). The page script keeps one session open and sets --panel-top. */
 .materials {
   display: grid;
   row-gap: 0.4em;
 }
 
 .panel-title,
-.panel-more,
-.week-panel {
+.panel-more {
   display: none;
 }
 
 @media screen and (width >= 1200px) {
-  :is(details.session[open] > .body, .week-panel:not([hidden])) {
-    display: block;
+  details.session[open] > .body {
     position: fixed;
     top: var(--panel-top, 28em);
     inset-inline: var(--rail-start) 3em;
@@ -574,12 +601,12 @@ body {
     background: var(--theme-bg);
   }
 
-  :is(details.session[open] > .body, .week-panel) > .materials {
+  details.session[open] > .body > .materials {
     max-height: calc(100vh - var(--panel-top, 28em) - 2em - 2.5em);
     overflow: auto;
   }
 
-  :is(details.session[open] > .body, .week-panel) > :is(.panel-title, .panel-more) {
+  details.session[open] > .body > :is(.panel-title, .panel-more) {
     position: absolute;
     margin: 0;
     padding: 0 0.5ch;
@@ -587,13 +614,13 @@ body {
     color: var(--theme-sub-text);
   }
 
-  :is(details.session[open] > .body, .week-panel) > .panel-title {
+  details.session[open] > .body > .panel-title {
     display: block;
     top: -0.8em;
     inset-inline-start: 1ch;
   }
 
-  :is(details.session[open] > .body, .week-panel)[data-more] > .panel-more {
+  details.session[open] > .body[data-more] > .panel-more {
     display: block;
     bottom: -0.8em;
     inset-inline-end: 1ch;

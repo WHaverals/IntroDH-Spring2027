@@ -2,9 +2,8 @@
 import { render } from 'astro:content';
 
 import Session from '@/components/Session.astro';
-import SessionMaterials from '@/components/SessionMaterials.astro';
-import { COURSE, SESSION_TYPES } from '@/consts';
-import { formatRange, formatSession } from '@/lib/date';
+import { COURSE } from '@/consts';
+import { formatRange } from '@/lib/date';
 import { weekRange, type Week } from '@/lib/schedule';
 
 export interface Props {
@@ -32,29 +31,6 @@ const hasDescription = week.body?.trim().length;
   }
   <div class="sessions">
     {week.data.sessions.map((session) => <Session {session} open={current} />)}
-  </div>
-  <!-- The whole week in the box in the margin, when the week is chosen in the index (wide
-       screens only; the schedule script removes hidden). -->
-  <div class="week-panel" hidden>
-    <p class="panel-title">Week {week.data.week} · {week.data.title}</p>
-    <div class="materials">
-      {
-        week.data.sessions.map((session) => {
-          const { label, hue } = SESSION_TYPES[session.type];
-          return (
-            <div class="part">
-              <p class="part-title">
-                <span class="muted">{formatSession(session.date)}</span>{' '}
-                <span class={`type type-${hue}`}>{label}</span> {session.title}
-                {session.cancelled && <span class="muted"> (cancelled)</span>}
-              </p>
-              <SessionMaterials {session} />
-            </div>
-          );
-        })
-      }
-    </div>
-    <p class="panel-more" aria-hidden="true">more ↓</p>
   </div>
 </section>
 {
@@ -97,25 +73,5 @@ const hasDescription = week.body?.trim().length;
   .recess {
     margin-block: 3em;
     padding-inline-start: 3ch;
-  }
-
-  /* In the week's box: each session under its own row (date, type, title), a hairline between */
-  .part {
-    display: grid;
-    row-gap: 0.4em;
-  }
-
-  .part + .part {
-    margin-block-start: 0.75em;
-    padding-block-start: 1em;
-    border-block-start: 1px solid color-mix(in srgb, var(--theme-sub-text) 45%, transparent);
-  }
-
-  .part-title {
-    margin-block-end: 0.25em;
-  }
-
-  .type {
-    font-weight: 600;
   }
 </style>
