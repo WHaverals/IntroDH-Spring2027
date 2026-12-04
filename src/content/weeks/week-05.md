@@ -7,7 +7,7 @@ sessions:
     title: Inside the machine
     location: 'Makerspace, Lewis Library (time to be confirmed)'
     readings:
-      - cite: 'Kernighan, Brian W. "What''s in a Computer?" In *Understanding the Digital World: What You Need to Know about Computers, the Internet, Privacy, and Security*, 11–22. Princeton, NJ: Princeton University Press, 2017.'
+      - cite: 'Kernighan, Brian W. "What Is a Computer?" In *Understanding the Digital World: What You Need to Know about Computers, the Internet, Privacy, and Security*, 2nd ed., 11–24. Princeton, NJ: Princeton University Press, 2021.'
       - cite: 'Kirschenbaum, Matthew G. "‘Every Contact Leaves a Trace’: Storage, Inscription, and Computer Forensics." In *Mechanisms: New Media and the Forensic Imagination*, 25–29, 58–67. Cambridge, MA: MIT Press, 2008.'
     prep:
       - 'Find out where your group''s photographs from the reading room are right now: on which phone, in which cloud, on whose servers, in which country. Write it down in two lines; it is the question you bring to the machine.'
