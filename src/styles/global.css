@@ -362,21 +362,42 @@ hr {
    the inline index line and the inline drawers. ===== */
 body {
   --rail-start: 53em; /* 6em page padding + 44em text column + 3em gap */
-  --margin-top: 5em;
+  --margin-top: 5em; /* the rail's top, and where a week lands when the index jumps to it */
 }
 
-/* An index line ("Weeks: 1 2 3 …", "Groups: Start · Python …") that becomes a tree in the margin */
+@media (width <= 640px) {
+  body {
+    --margin-top: 2.5em;
+  }
+}
+
+/* An index line ("Weeks: 1 2 3 …", "Groups: Start · Python …") that becomes a tree in the margin.
+   The entry the reader is on is underlined (.here, set by the schedule script); the week in
+   progress takes the gold of the today line. */
 .rail a {
   color: var(--theme-sub-text);
   text-decoration: none;
 }
 
-.rail a:hover,
-.rail a[aria-current] {
+.rail a.here {
   color: var(--theme-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+/* a pointer's hover only: on touch screens a tapped link would keep it and look like the mark */
+@media (hover: hover) and (pointer: fine) {
+  .rail a:hover {
+    color: var(--theme-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+.rail a[aria-current='date'] {
+  color: var(--theme-attention);
 }
 
 .rail .label::after {
