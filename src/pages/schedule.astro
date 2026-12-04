@@ -36,6 +36,8 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
 </BaseLayout>
 
 <script>
+  import { followRail, wide } from '@/lib/rail';
+
   // The build marks the week that was current when the site was built; a static site may be
   // weeks old by the time it is read, so pick the real current week here (same rule as
   // currentWeek() in src/lib/schedule.ts: from the Sunday before to the Sunday after).
@@ -67,8 +69,15 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     });
   }
 
-  // A "today" line between the sessions of the week in progress (not in recess or before term).
+  // A "today" line between the sessions of the week in progress (not in recess or before term),
+  // and "← this week" after it in the weeks index (shown in the margin only).
   if (current && inRange(current)) {
+    const thisWeek = document.createElement('span');
+    thisWeek.className = 'now';
+    thisWeek.setAttribute('aria-hidden', 'true'); // aria-current="date" already says it
+    thisWeek.textContent = '← this week';
+    document.querySelector(`.weeks-index a[href="#${current.id}"]`)?.append(thisWeek);
+
     const line = document.createElement('p');
     line.className = 'today';
     line.innerHTML = '<span>today</span>';
@@ -78,39 +87,12 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     else sessions.at(-1)?.after(line);
   }
 
-  const wide = matchMedia('(width >= 1200px)');
   const weekOf = (el: Element) => el.closest<HTMLElement>('section.week') ?? undefined;
 
-  // The weeks index underlines the week the reader is on: the week of the session open in the
-  // box, the week just clicked or reached with j/k, and, once the reader scrolls, the week at
-  // the top of the window. The week in progress is gold (aria-current="date"). Wide screens
-  // only: below 1200px the index is a line at the top of the page and marks this week alone.
-  const links = new Map(weeks.map((w) => [w, document.querySelector<HTMLElement>(`.weeks-index a[href="#${w.id}"]`)]));
-  let here: HTMLElement | undefined;
-  let held: { week: HTMLElement; y: number } | undefined;
-  const mark = (week?: HTMLElement) => {
-    if (week === here) return;
-    if (here) links.get(here)?.classList.remove('here');
-    here = week;
-    if (week) links.get(week)?.classList.add('here');
-  };
-  // A week the reader chose stays marked until they scroll away from it.
-  const hold = (week?: HTMLElement) => {
-    if (!week || !wide.matches) return;
-    held = { week, y: scrollY };
-    mark(week);
-  };
-  const spy = () => {
-    if (!wide.matches) return mark();
-    if (held && Math.abs(scrollY - held.y) < 2) return mark(held.week);
-    held = undefined;
-    // The week whose heading last passed a line a third of the way down; at the end of the page
-    // the last week, which may never reach that line.
-    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    mark(end ? weeks.at(-1) : (weeks.findLast((w) => w.getBoundingClientRect().top <= innerHeight / 3) ?? weeks[0]));
-  };
-  let frame = 0;
-  addEventListener('scroll', () => (frame ||= requestAnimationFrame(() => ((frame = 0), spy()))), { passive: true });
+  // The weeks index underlines the week the reader is on (src/lib/rail.ts): the week of the
+  // session open in the box, the week just clicked or reached with j/k, and, once the reader
+  // scrolls, the week at the top of the window. The week in progress says "← this week" (above).
+  const { hold, spy, onPick } = followRail(weeks, document.querySelector('.weeks-index'));
 
   // Wide screens show the open session in the right margin, so only one is open at a time:
   // the next one of the current week by default, the one just opened otherwise. Escape closes it.
@@ -121,7 +103,21 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     open.forEach((d) => d !== keeper && (d.open = false));
     if (keeper) hold(weekOf(keeper));
   };
-  sessionsOf(document).forEach((d) => d.addEventListener('toggle', () => d.open && settle(d)));
+
+  // The box scrolls when a session's materials are longer than the window allows; "more ↓" on its
+  // bottom edge (data-more) says so until the end is reached.
+  const fit = (d: HTMLDetailsElement) => {
+    const box = d.querySelector<HTMLElement>(':scope > .body');
+    const m = box?.querySelector<HTMLElement>('.materials');
+    if (box && m) box.toggleAttribute('data-more', wide.matches && d.open && m.scrollHeight - m.scrollTop - m.clientHeight > 2);
+  };
+  sessionsOf(document).forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) settle(d);
+      fit(d);
+    });
+    d.querySelector('.materials')?.addEventListener('scroll', () => fit(d), { passive: true });
+  });
 
   // A week from the index: jump to it and open its session (the next one in the week in
   // progress, else the first) in the box; on narrower screens open all its sessions inline.
@@ -138,16 +134,8 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     } else sessionsOf(week).forEach((d) => (d.open = true));
     week.scrollIntoView();
     if (focus) keeper?.querySelector('summary')?.focus({ preventScroll: true });
-    hold(week);
   };
-  links.forEach((a, week) =>
-    a?.addEventListener('click', (e) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      if (location.hash !== `#${week.id}`) history.pushState(null, '', `#${week.id}`);
-      go(week);
-    }),
-  );
+  onPick(go);
 
   // Keys: j and k move between sessions, Enter opens or closes the focused one (the browser's
   // own behaviour on a summary), Escape closes, ? shows the line that says so.
@@ -178,8 +166,8 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
     if (rail && wide.matches) document.body.style.setProperty('--panel-top', `${Math.round(rail.getBoundingClientRect().bottom) + 24}px`);
   };
   place();
-  addEventListener('resize', () => (place(), spy()));
-  wide.addEventListener('change', () => (settle(), spy()));
+  addEventListener('resize', () => (place(), sessionsOf(document).forEach(fit)));
+  wide.addEventListener('change', () => (settle(), sessionsOf(document).forEach(fit)));
 
   // A link straight to a session (…/schedule/#2027-02-09) opens it; one to a week
   // (…/schedule/#week-7) does what a click in the index does.
@@ -187,8 +175,10 @@ const legend = (['discussion', 'lab', 'present'] as const).map((t) => SESSION_TY
   if (target instanceof HTMLDetailsElement) {
     target.open = true;
     settle(target);
-  } else if (target && weeks.includes(target)) go(target, false);
-  else settle();
+  } else if (target && weeks.includes(target)) {
+    go(target, false);
+    hold(target);
+  } else settle();
   spy();
 </script>
 

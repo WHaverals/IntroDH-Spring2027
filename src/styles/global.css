@@ -275,6 +275,82 @@ hr {
   border-inline-start: 4px solid var(--theme-code-block);
 }
 
+/* Tables like the .rows lists: headings grey and left-aligned, a hairline between rows, the
+   first lines of a row level, 2ch between columns. On the pages that use PageLayout, cells
+   carry their column heading as data-label (src/lib/table-labels.ts): Date and Due cells keep
+   to one line, and wide tables stack on phones (below). */
+.prose table {
+  --rule: color-mix(in srgb, var(--theme-sub-text) 45%, transparent);
+  width: 100%;
+  margin-block: 1.5em;
+  border-collapse: collapse;
+  hyphens: manual;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5em 2ch 0.5em 0;
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.prose :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.prose th {
+  padding-block-start: 0;
+  color: var(--theme-sub-text);
+  font-weight: 400;
+}
+
+.prose tbody tr {
+  border-block-start: 1px solid var(--rule);
+}
+
+.prose td:is([data-label='Date'], [data-label='Due']) {
+  white-space: nowrap;
+}
+
+/* Phones: a table of four or more columns becomes label | value rows, one row per block, its
+   number (the cell under an empty heading) on top. Labels up to 4 characters fit the 6ch. */
+@media (width <= 640px) {
+  .prose table:has(th:nth-child(4)) {
+    & thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    & :is(tbody, tr, td) {
+      display: block;
+    }
+
+    & tr {
+      padding-block: 0.5em;
+    }
+
+    & td {
+      padding: 0.15em 0 0.15em 6ch;
+    }
+
+    & td::before {
+      content: attr(data-label);
+      float: left;
+      width: 6ch;
+      margin-inline-start: -6ch;
+      color: var(--theme-sub-text);
+    }
+
+    & td[data-label=''] {
+      padding-inline-start: 0;
+      font-weight: 600;
+    }
+  }
+}
+
 .prose code {
   padding: 0.2rem 0.33rem;
   margin-inline: -0.125em;
@@ -335,8 +411,13 @@ hr {
     visibility: hidden;
   }
 
-  section.week {
-    break-inside: avoid-page;
+  /* Weeks are longer than a page, so they may break, but not between a heading, a session's row
+     or a "Read:" label and the lines under it. (Keeping list items whole as well made Chromium
+     move whole sessions to the next page.) */
+  section.week h2,
+  details.session > summary,
+  .body p.muted {
+    break-after: avoid;
   }
 }
 
@@ -373,7 +454,7 @@ body {
 
 /* An index line ("Weeks: 1 2 3 …", "Groups: Start · Python …") that becomes a tree in the margin.
    The entry the reader is on is underlined (.here, set by the schedule script); the week in
-   progress takes the gold of the today line. */
+   progress says so in words (.now), not in a colour, since the inks mean session types. */
 .rail a {
   color: var(--theme-sub-text);
   text-decoration: none;
@@ -396,16 +477,13 @@ body {
   }
 }
 
-.rail a[aria-current='date'] {
-  color: var(--theme-attention);
-}
-
 .rail .label::after {
   content: ':';
 }
 
-/* titles beside the numbers: in the margin only */
-.rail .t {
+/* titles beside the numbers, and "← this week": in the margin only */
+.rail .t,
+.rail .now {
   display: none;
 }
 
@@ -451,6 +529,14 @@ body {
 
   .rail .t {
     display: inline;
+  }
+
+  /* grey and outside the underline (an inline-block is not decorated), kept on one line */
+  .rail .now {
+    display: inline-block;
+    margin-inline-start: 2ch;
+    text-indent: 0;
+    color: var(--theme-sub-text);
   }
 }
 

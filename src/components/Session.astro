@@ -74,6 +74,7 @@ const readingHtml = (r: Session['readings'][number]) => {
     {session.due && <p class="due" set:html={`Due: ${inline(session.due)}`} />}
     {empty && <p class="muted">Materials to come.</p>}
     </div>
+    <p class="panel-more" aria-hidden="true">more ↓</p>
   </div>
 </details>
 
@@ -136,7 +137,8 @@ const readingHtml = (r: Session['readings'][number]) => {
     row-gap: 0.4em;
   }
 
-  .panel-title {
+  .panel-title,
+  .panel-more {
     display: none;
   }
 
@@ -165,6 +167,19 @@ const readingHtml = (r: Session['readings'][number]) => {
       position: absolute;
       top: -0.8em;
       inset-inline-start: 1ch;
+      margin: 0;
+      padding: 0 0.5ch;
+      background: var(--theme-bg);
+      color: var(--theme-sub-text);
+    }
+
+    /* "more ↓" on the bottom edge while the materials run on below it (data-more, set by the
+       schedule script) */
+    details[open] > .body[data-more] > .panel-more {
+      display: block;
+      position: absolute;
+      bottom: -0.8em;
+      inset-inline-end: 1ch;
       margin: 0;
       padding: 0 0.5ch;
       background: var(--theme-bg);

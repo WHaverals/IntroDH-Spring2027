@@ -77,6 +77,26 @@ const titled = entry.data.groups.filter((g) => g.title);
   }
 </BaseLayout>
 
+<script>
+  import { followRail } from '@/lib/rail';
+
+  // The groups index underlines the group the reader is on (src/lib/rail.ts). A click lands the
+  // group's heading level with the index and moves focus to the group's first link.
+  const groups = [...document.querySelectorAll<HTMLElement>('section.group[id]')];
+  const { hold, spy, onPick } = followRail(groups, document.querySelector('.index.rail'));
+  onPick((group) => {
+    group.scrollIntoView();
+    group.querySelector('a')?.focus({ preventScroll: true });
+  });
+
+  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target && groups.includes(target)) {
+    target.scrollIntoView();
+    hold(target);
+  }
+  spy();
+</script>
+
 <style>
   h1 {
     margin-block-end: 0.75em;
@@ -93,7 +113,8 @@ const titled = entry.data.groups.filter((g) => g.title);
     text-decoration: none;
 
     &:hover,
-    &[aria-current] {
+    &[aria-current],
+    &.here {
       color: var(--theme-text);
       text-decoration: underline;
       text-decoration-thickness: 1px;
@@ -111,6 +132,11 @@ const titled = entry.data.groups.filter((g) => g.title);
 
   .group + .group {
     margin-block-start: 2.5em;
+  }
+
+  /* a group jumped to lands level with the groups index in the margin */
+  .group {
+    scroll-margin-block-start: var(--margin-top);
   }
 
   h2 {

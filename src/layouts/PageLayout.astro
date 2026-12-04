@@ -1,17 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { labelTables } from '@/lib/table-labels';
 
 // Used by the Markdown/MDX pages in src/pages (layout: ../layouts/PageLayout.astro)
 const { frontmatter } = Astro.props;
 const title: string = frontmatter?.title ?? Astro.props.title;
 const description: string | undefined = frontmatter?.description ?? Astro.props.description;
+// table cells get their column heading as data-label (src/lib/table-labels.ts)
+const body = labelTables(await Astro.slots.render('default'));
 ---
 
 <BaseLayout {title} {description}>
   <h1>{title}</h1>
-  <article class="prose">
-    <slot />
-  </article>
+  <article class="prose" set:html={body} />
 </BaseLayout>
 
 <style>
