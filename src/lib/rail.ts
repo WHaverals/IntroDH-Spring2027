@@ -53,5 +53,11 @@ export function followRail(sections: HTMLElement[], index: Element | null, onHer
       }),
     );
 
-  return { hold, spy, onPick };
+  // Forget the held entry and mark by position (a page reloaded part-way down).
+  const release = () => {
+    held = undefined;
+    spy();
+  };
+
+  return { hold, spy, release, onPick };
 }
